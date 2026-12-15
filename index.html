@@ -8,7 +8,7 @@
     <!-- WhatsApp & Social Media Brand Preview -->
     <meta property="og:site_name" content="ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)">
     <meta property="og:title" content="🇮🇳 ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ನಿಮ್ಮ ಊರಿನ ಎಲ್ಲಾ ಸೇವೆಗಳು & ಅಂಗಡಿಗಳು">
-    <meta property="og:description" content="ಪೆಟ್ರೋಲ್ ಬಂಕ್, ಬಟ್ಟೆ ಅಂಗಡಿ, ಶಾಲಾ ಕಾಲೇಜು ಪುಸ್ತಕಗಳು, ಹಾಸ್ಪಿಟಲ್, ಹೋಟೆಲ್, ಎಲೆಕ್ಟ್ರಿಕಲ್, ದಿನಸಿ, ಕೃಷಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಎಲ್ಲಾ ಸೇವೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತ ದೂರದೊಂದಿಗೆ ನೋಡಿ!">
+    <meta property="og:description" content="ಪೆಟ್ರೋಲ್ ಬಂಕ್, ಬಟ್ಟೆ ಅಂಗಡಿ, ಶಾಲಾ ಕಾಲೇಜು ಪುಸ್ತಕಗಳು, ಉದ್ಯೋಗ, ಮನೆ ಬಾಡಿಗೆ, ಹಾಸ್ಪಿಟಲ್, ಹೋಟೆಲ್, ದಿನಸಿ, ಕೃಷಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಎಲ್ಲಾ ಸೇವೆಗಳು.">
     <meta property="og:type" content="website">
     <!-- PWA App Meta Tags -->
     <meta name="theme-color" content="#064e3b">
@@ -81,64 +81,95 @@
                             LIVE
                         </span>
                     </div>
-                    <p id="uiAppSubtitle" class="text-[11px] text-emerald-100 truncate">ಮಾಲೀಕರಿಂದ ನೇರ ಗ್ರಾಹಕರಿಗೆ (Owner to Customer) • 1 - 1000 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ</p>
+                    <p id="uiAppSubtitle" class="text-[11px] text-emerald-100 truncate"><span id="uiOwnerToCust">ಮಾಲೀಕರಿಂದ ನೇರ ಗ್ರಾಹಕರಿಗೆ</span> • <span id="activeRegionBadge" class="text-amber-300 font-bold">ಕರ್ನಾಟಕ (ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು)</span></p>
                 </div>
             </div>
 
-            <!-- Right Controls -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <select id="quickLangSelect" onchange="changeLanguage(this.value)" aria-label="Select Language" class="bg-emerald-900/95 text-amber-200 border border-amber-400/50 rounded-xl px-2 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <option value="kn">ಕನ್ನಡ</option>
-                    <option value="en">English</option>
-                    <option value="hi">हिन्दी</option>
-                    <option value="ta">தமிழ்</option>
-                    <option value="te">తెలుగు</option>
-                    <option value="ml">മലയാളം</option>
-                    <option value="mr">मराठी</option>
-                    <option value="ur">اردو</option>
-                    <option value="gu">ગુજરાતી</option>
-                    <option value="bn">বাংলা</option>
-                </select>
+            <!-- Right Controls: Language + Notification Bell + User Profile Avatar + Free Post + 3 Dots -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Quick Language Switcher -->
+                <button type="button" onclick="openLanguageModal()" id="uiLangPillBtn" class="bg-emerald-900/90 hover:bg-emerald-800 text-amber-300 border border-amber-400/50 font-extrabold px-2 py-2 rounded-xl text-[11px] flex items-center gap-1 transition">
+                    <i class="fa-solid fa-language"></i>
+    <!-- Super App Header (Clean Amazon / Flipkart / PhonePe Style - No Crowding!) -->
+    <header class="bg-gradient-to-br from-emerald-950 via-green-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b-2 border-amber-400/60">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Logo & Full Visible Title -->
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-400 p-0.5 shadow-lg shrink-0">
+                    <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center p-1">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="44" cy="18" r="8" fill="#FBBF24"/>
+                            <path d="M4 46C14 32 28 32 40 46H4Z" fill="#059669"/>
+                            <path d="M24 46C36 30 50 30 60 46H24Z" fill="#10B981"/>
+                            <path d="M16 44V35L23 29L30 35V44H16Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M14 36L23 28L32 36" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 48H58" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="uiAppTitle" class="text-xl sm:text-2xl font-black tracking-tight text-white">
+                            ನಮ್ಮ ಗ್ರಾಮ
+                        </h1>
+                        <span class="text-[9px] font-extrabold uppercase bg-amber-400 text-emerald-950 px-1.5 py-0.5 rounded shrink-0">
+                            INDIA
+                        </span>
+                    </div>
+                    <p id="uiAppSubtitle" class="text-[11px] text-emerald-100 truncate"><span id="uiOwnerToCust">ಮಾಲೀಕರಿಂದ ನೇರ ಗ್ರಾಹಕರಿಗೆ</span> • <span id="activeRegionBadge" class="text-amber-300 font-bold">ಕರ್ನಾಟಕ</span></p>
+                </div>
+            </div>
 
-                <button onclick="openModal('free')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-2.5 sm:px-3 py-2 rounded-xl shadow-md flex items-center gap-1 text-xs border border-emerald-200">
-                    <i class="fa-solid fa-camera text-emerald-600"></i>
-                    <span id="uiFreePostBtn">ಪೋಸ್ಟ್ ಮಾಡಿ</span>
+            <!-- Clean Right Header Controls: Only Bell + 3 Dots Menu (No Overlapping!) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Notification Bell Button -->
+                <button type="button" onclick="openNotificationsModal()" aria-label="Notifications" class="relative w-10 h-10 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 border border-amber-400/50 flex items-center justify-center text-amber-300 transition">
+                    <i class="fa-solid fa-bell text-base"></i>
+                    <span id="notifBadgeCount" class="hidden absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center">0</span>
                 </button>
 
-                <!-- 3 Dots Menu -->
-                <div class="relative">
-                    <button onclick="toggleThreeDotsMenu()" aria-label="App Menu" class="w-9 h-9 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-600/60 flex items-center justify-center text-white text-base transition">
+                <!-- Clean 3 Dots Menu Button (Always Visible) -->
+                <div id="threeDotsWrapper" class="relative">
+                    <button type="button" onclick="toggleThreeDotsMenu(event)" aria-label="Three Dots Menu" class="w-10 h-10 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 flex items-center justify-center text-lg font-black transition shadow">
                         <i class="fa-solid fa-ellipsis-vertical"></i>
                     </button>
 
-                    <div id="threeDotsDropdown" class="hidden absolute right-0 mt-2 w-64 bg-white text-gray-800 rounded-2xl shadow-2xl border border-emerald-200 py-2 z-50 text-xs font-semibold">
-                        <button onclick="openProfileModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-emerald-900 font-extrabold bg-emerald-50/70">
-                            <i class="fa-solid fa-user-circle text-emerald-700 w-4 text-center text-sm"></i>
-                            <span>ನನ್ನ ಪ್ರೊಫೈಲ್ & ನನ್ನ ಪೋಸ್ಟ್‌ಗಳು</span>
+                    <div id="threeDotsDropdown" class="hidden absolute right-0 mt-2 w-72 bg-white text-gray-800 rounded-2xl shadow-2xl border border-emerald-200 py-2 z-50 text-xs font-semibold max-h-[82vh] overflow-y-auto">
+                        <div class="px-4 py-2 text-[10px] font-extrabold uppercase text-emerald-800 border-b border-gray-100 flex items-center justify-between">
+                            <span>🇮🇳 ನಮ್ಮ ಗ್ರಾಮ ಮೆನು (Menu)</span>
+                            <span id="authStatusBadge" class="text-emerald-700">Guest</span>
+                        </div>
+                        <button type="button" onclick="openLanguageModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-950 font-bold">
+                            <i class="fa-solid fa-language text-amber-600 w-4 text-center text-sm"></i>
+                            <span id="uiMenuLang">🌐 ಭಾಷೆ ಬದಲಿಸಿ (<span id="uiCurrentLangCode">ಕನ್ನಡ</span>)</span>
                         </button>
-                        <button onclick="openBannerAdBookingModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-800 font-bold">
-                            <i class="fa-solid fa-crown text-amber-500 w-4 text-center"></i>
-                            <span>ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಪೋಸ್ಟ್ (₹99 - ₹299)</span>
+                        <button type="button" onclick="openSettingsModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-blue-50 flex items-center gap-3 text-blue-950 font-bold">
+                            <i class="fa-solid fa-sliders text-blue-600 w-4 text-center text-sm"></i>
+                            <span id="uiMenuRegion">⚙️ ರಾಜ್ಯ, ಜಿಲ್ಲೆ, App Lock & Preferences</span>
                         </button>
-                        <button onclick="detectUserGPS(true); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-emerald-800 font-bold">
-                            <i class="fa-solid fa-location-crosshairs text-red-500 w-4 text-center"></i>
-                            <span>ನನ್ನ ಲೊಕೇಶನ್ ಪತ್ತೆಹಚ್ಚಿ (Auto GPS)</span>
+                        <button type="button" onclick="openOffersModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-rose-50 flex items-center gap-3 text-rose-900 font-bold">
+                            <i class="fa-solid fa-gift text-rose-600 w-4 text-center text-sm"></i>
+                            <span>🎁 ಆಫರ್‌ಗಳು & ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ (Offers & Cashback)</span>
                         </button>
-                        <button onclick="openLanguageModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3">
-                            <i class="fa-solid fa-language text-emerald-600 w-4 text-center"></i>
-                            <span>ಭಾಷೆ ಬದಲಿಸಿ (10 Languages)</span>
+                        <button type="button" onclick="openReferEarnModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-green-50 flex items-center gap-3 text-green-900 font-bold">
+                            <i class="fa-solid fa-share-nodes text-green-600 w-4 text-center text-sm"></i>
+                            <span>📲 ಇನ್ವೈಟ್ ಮಾಡಿ & ಹಣ ಗಳಿಸಿ (Invite & Earn)</span>
                         </button>
-                        <button onclick="openComplaintModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-800 font-bold">
-                            <i class="fa-solid fa-triangle-exclamation text-amber-600 w-4 text-center"></i>
-                            <span>ಕಂಪ್ಲೇಂಟ್ / ದೂರು ನೀಡಿ (Complaint)</span>
-                        </button>
-                        <button onclick="openSupportModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3">
+                        <button type="button" onclick="openSupportModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-emerald-950 font-bold border-t border-gray-100">
                             <i class="fa-solid fa-headset text-amber-600 w-4 text-center"></i>
-                            <span>ಕಸ್ಟಮರ್ ಸಪೋರ್ಟ್ (Support)</span>
+                            <span>🎧 Help & Support (24/7 ಸಹಾಯವಾಣಿ)</span>
                         </button>
-                        <button onclick="shareAppWhatsApp(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-[#128C7E]">
-                            <i class="fa-brands fa-whatsapp w-4 text-center text-sm"></i>
-                            <span>ಆಪ್ ಶೇರ್ ಮಾಡಿ (Share App)</span>
+                        <button type="button" onclick="openComplaintModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-900 font-bold">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 w-4 text-center"></i>
+                            <span>⚠️ ಕಂಪ್ಲೇಂಟ್ / ದೂರು ದಾಖಲಿಸಿ</span>
+                        </button>
+                        <button type="button" onclick="openPrivacyPolicyModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-gray-50 flex items-center gap-3 text-gray-800 font-bold border-t border-gray-100">
+                            <i class="fa-solid fa-file-shield text-emerald-700 w-4 text-center"></i>
+                            <span>🔒 ಪ್ರೈವಸಿ ಪಾಲಿಸಿ (Privacy Policy)</span>
+                        </button>
+                        <button type="button" onclick="openTermsModal(); closeThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-gray-50 flex items-center gap-3 text-gray-800 font-bold">
+                            <i class="fa-solid fa-file-contract text-blue-700 w-4 text-center"></i>
+                            <span>📜 ಟರ್ಮ್ಸ್ & ಕಂಡೀಷನ್ಸ್ (Terms & Conditions)</span>
                         </button>
                     </div>
                 </div>
@@ -150,50 +181,57 @@
             <div class="flex gap-2">
                 <div class="relative flex-1">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
-                    <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ: ಪ್ರಿಂಟರ್, ಜೆರಾಕ್ಸ್, ಕಾಲೇಜ್ ID, ಶಾಲಾ ಪುಸ್ತಕ, ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್, ತರಕಾರಿ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs sm:text-sm shadow-inner">
+                    <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ: ಪ್ರಿಂಟರ್, ಜೆರಾಕ್ಸ್, ಕಾಲೇಜ್ ID, ಶಾಲಾ ಪುಸ್ತಕ, ಉದ್ಯೋಗ, ಮನೆ ಬಾಡಿಗೆ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs sm:text-sm shadow-inner">
                 </div>
-                <button onclick="detectUserGPS(true)" title="Use Live GPS Location" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow shrink-0">
+                <button type="button" onclick="detectUserGPS(true)" title="Use Live GPS Location" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow shrink-0">
                     <i class="fa-solid fa-location-crosshairs"></i>
-                    <span class="hidden sm:inline">GPS ದೂರ</span>
+                    <span id="uiGpsBtnText" class="hidden sm:inline">GPS ದೂರ</span>
                 </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                <!-- 6-Digit Pincode Auto-Village & Address Detector -->
+                <div class="relative flex items-center bg-white rounded-xl overflow-hidden shadow-inner border border-amber-300">
+                    <span class="pl-2.5 text-emerald-800 font-black text-xs">📮</span>
+                    <input type="text" id="quickPincodeInput" maxlength="6" inputmode="numeric" onkeyup="handleQuickPincodeLookup(this.value)" placeholder="ಪಿನ್‌ಕೋಡ್ (ಉದಾ: 572201)" class="w-full py-2 px-2 text-emerald-950 font-extrabold text-xs focus:outline-none">
+                    <span id="quickPinSpinner" class="hidden pr-2 text-[10px] font-bold text-amber-600">...</span>
+                </div>
+
                 <div class="relative">
                     <select id="baseVillageSelect" onchange="onBaseVillageChange()" class="w-full py-2 px-3 rounded-xl text-emerald-950 bg-amber-200 font-extrabold text-xs focus:outline-none focus:ring-2 focus:ring-white">
-                        <option value="all">📍 ನಿಮ್ಮ ಹಳ್ಳಿ / ನಗರ ಆಯ್ಕೆಮಾಡಿ (Auto-Distance)</option>
-                        <optgroup label="ತಿಪಟೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಹಳ್ಳಿಗಳು">
-                            <option value="parvagondanahalli">ಪರ್ವಗೊಂಡನಹಳ್ಳಿ (ತಿಪಟೂರು)</option>
+                        <option value="all">📍 ನಿಮ್ಮ ಹಳ್ಳಿ / ನಗರ ಆಯ್ಕೆಮಾಡಿ</option>
+                        <optgroup label="ತಿಪಟೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಹಳ್ಳಿಗಳು (572201 / 572202)">
+                            <option value="parvagondanahalli">ಪರ್ವಗೊಂಡನಹಳ್ಳಿ / ಬರುವಗೊಂಡನಹಳ್ಳಿ (572201)</option>
                             <option value="sarthavalli">ಸಾರ್ಥವಳ್ಳಿ (ಪರ್ವಗೊಂಡನಹಳ್ಳಿ ಪಕ್ಕ)</option>
                             <option value="parisamudra">ಪರಿಸಮುದ್ರ (ಪರ್ವಗೊಂಡನಹಳ್ಳಿ ಪಕ್ಕ)</option>
                             <option value="aluru_tiptur">ಆಲೂರು (ತಿಪಟೂರು)</option>
                             <option value="muniyappana_aladamara">ಮುನಿಯಪ್ಪನ ಆಲದ ಮರ</option>
-                            <option value="tiptur_town">ತಿಪಟೂರು ನಗರ (Tiptur Town)</option>
+                            <option value="tiptur_town">ತಿಪಟೂರು ನಗರ (572201)</option>
                         </optgroup>
-                        <optgroup label="ಕಿತ್ತೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಗ್ರಾ.ಪಂ">
+                        <optgroup label="ಕಿತ್ತೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಗ್ರಾ.ಪಂ (591115)">
                             <option value="kittur_town">ಕಿತ್ತೂರು ಪಟ್ಟಣ (Kittur)</option>
                             <option value="mk_hubli">ಎಂ.ಕೆ. ಹುಬ್ಬಳ್ಳಿ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
                             <option value="doddawad">ದೊಡ್ಡವಾಡ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
                             <option value="kadrolli">ಕಾದ್ರೋಳ್ಳಿ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
                         </optgroup>
-                        <optgroup label="ಗುಬ್ಬಿ ತಾಲೂಕು & ಸುತ್ತಮುತ್ತ">
+                        <optgroup label="ಗುಬ್ಬಿ ತಾಲೂಕು & ಸುತ್ತಮುತ್ತ (572216)">
                             <option value="gubbi_town">ಗುಬ್ಬಿ ಪಟ್ಟಣ (Gubbi)</option>
                             <option value="chelur_gubbi">ಚೇಳೂರು (ಗುಬ್ಬಿ ತಾಲೂಕು)</option>
                             <option value="nittur_gubbi">ನಿಟ್ಟೂರು (ಗುಬ್ಬಿ ತಾಲೂಕು)</option>
                         </optgroup>
                     </select>
                 </div>
-                <input type="text" id="talukInput" onkeyup="filterListings()" placeholder="🏘️ ಭಾರತದ ಯಾವುದೇ ಊರು / ತಾಲೂಕು / ಜಿಲ್ಲೆ ಹುಡುಕಿ..." class="w-full py-2 px-3 rounded-xl text-gray-800 bg-white/95 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <input type="text" id="talukInput" onkeyup="filterListings()" placeholder="🏘️ ಊರು / ತಾಲೂಕು / ಜಿಲ್ಲೆ..." class="w-full py-2 px-3 rounded-xl text-gray-800 bg-white/95 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
 
                 <select id="radiusFilter" onchange="filterListings()" class="w-full py-2 px-3 rounded-xl text-gray-800 bg-white/95 font-bold text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <option value="all">📏 ದೂರದ ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ (1 ಕಿ.ಮೀ - 1000+ ಕಿ.ಮೀ)</option>
+                    <option value="all">📏 ದೂರದ ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ (1 - 1000 ಕಿ.ಮೀ)</option>
                     <option value="1">📏 1 ಕಿ.ಮೀ ಒಳಗೆ (Within 1 km)</option>
                     <option value="5">📏 5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (Within 5 km)</option>
                     <option value="10">📏 10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (Within 10 km)</option>
                     <option value="50">📏 50 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 50 km)</option>
                     <option value="100">📏 100 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 100 km)</option>
                     <option value="500">📏 500 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 500 km)</option>
-                    <option value="1000">📏 1000 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (All India 1000 km)</option>
+                    <option value="1000">📏 1000 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (All India)</option>
                 </select>
             </div>
 
@@ -204,61 +242,14 @@
         </div>
     </header>
 
-    <!-- Grand Interactive Live Banner Carousel & Self-Post Banner Studio (₹149 / ₹249 / ₹299) -->
+    <!-- Grand Interactive Live Banner Carousel -->
     <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-3 space-y-2.5">
-        <!-- Dynamic Live User Banners Container -->
         <div id="liveUserBannersContainer" class="space-y-2.5"></div>
 
-        <!-- Default Grand Banner Ad CTA (Affordable ₹149 / ₹249 / ₹299) -->
-        <div class="banner-shine bg-gradient-to-r from-indigo-950 via-purple-900 to-rose-900 text-white border-2 border-amber-400 rounded-2xl p-3.5 sm:p-4 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-indigo-950 flex items-center justify-center text-xl font-black shrink-0 shadow-md">
-                    <i class="fa-solid fa-bullhorn"></i>
+        <div class="banner-shine bg-gradient-to-r from-indigo-950 via-purple-900 to-emerald-950 text-white rounded-2xl p-3.5 sm:p-4 border-2 border-amber-400/80 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-amber-400 text-indigo-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">⭐ ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಸ್ಟುಡಿಯೋ</span>
+                    <span class="text-[11px] text-amber-200 font-bold">₹99 (2 ತಿಂಗಳು) • ₹149 (4 ತಿಂಗಳು) • ₹249 (6 ತಿಂಗಳು) • ₹299 (1 ವರ್ಷ)</span>
                 </div>
-                <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-[10px] font-extrabold uppercase bg-amber-400 text-indigo-950 px-2 py-0.5 rounded-full">🌟 VIP TOP BANNER</span>
-                        <span class="text-xs sm:text-base font-black text-amber-200">ನಿಮ್ಮ ಅಂಗಡಿ / ಸೇವೆಯ ಬ್ಯಾನರ್ ಇಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಿ!</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-purple-100 mt-0.5">
-                        ಜನಸ್ನೇಹಿ ದರ: ಕೇವಲ <strong class="text-amber-300">₹99 (2 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹149 (4 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹249 (6 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹299 (1 ವರ್ಷ)</strong> — ಈಗಲೇ ನೀವೇ ಪೋಸ್ಟ್ ಮಾಡಿ!
-                    </p>
-                </div>
-            </div>
-            <button onclick="openBannerAdBookingModal()" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-indigo-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md shrink-0 w-full sm:w-auto transition transform active:scale-95">
-                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ಬ್ಯಾನರ್ ಪೋಸ್ಟ್ ಮಾಡಿ (₹99+)
-            </button>
-        </div>
-    </div>
-
-    <!-- All-India Comprehensive Categories (Including Jobs, Real Estate & Custom + Button) -->
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-3">
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-emerald-200">
-            <div class="flex items-center justify-between mb-2">
-                <span id="uiExploreTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">ಎಲ್ಲಾ ವಿಭಾಗಗಳು & ದಿನನಿತ್ಯದ ಸೇವೆಗಳು (All Services & Shops)</span>
-                <span id="gpsStatusPill" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
-                    📍 ಸ್ವಯಂಚಾಲಿತ ದೂರ ಸಕ್ರಿಯವಾಗಿದೆ
-                </span>
-            </div>
-            <div class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-16 gap-1.5 text-center">
-                <button onclick="setCategory('all', this)" class="cat-tile active-tile bg-emerald-800 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 transition shadow-xs">
-                    <span class="text-base">🇮🇳</span>
-                    <span class="text-[10px] font-bold leading-tight">ಎಲ್ಲಾ (All)</span>
-                </button>
-                <button onclick="setCategory('education', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
-                    <span class="text-base">📚</span>
-                    <span class="text-[10px] font-bold leading-tight">ಶಾಲೆ-ಕಾಲೇಜು ಪುಸ್ತಕ & ಸ್ಟೇಷನರಿ</span>
-                </button>
-                <button onclick="setCategory('xerox_print', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
-                    <span class="text-base">🖨️</span>
-                    <span class="text-[10px] font-bold leading-tight">ಪ್ರಿಂಟರ್, ಜೆರಾಕ್ಸ್ & ಕಾಲೇಜ್ ID</span>
-                </button>
-                <button onclick="setCategory('jobs', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
-                    <span class="text-base">💼</span>
-                    <span class="text-[10px] font-bold leading-tight">ಉದ್ಯೋಗ & ಕೆಲಸಗಾರರು (Jobs)</span>
-                </button>
-                <button onclick="setCategory('realestate', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
-                    <span class="text-base">🏡</span>
-                    <span class="text-[10px] font-bold leading-tight">ಮನೆ ಬಾಡಿಗೆ & ಜಮೀನು ಮಾರಾಟ</span>
-                </button>
-                <button onclick="setCategory('petrol', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-ce
+                <h2 id="uiBannerStudioHeading" class="text-sm sm:text-base font-extrabold text-white">ನಿಮ್ಮ ಅಂಗಡಿ, ಶಾಲೆ-ಕಾಲೇಜು ಬುಕ್ ಸ್ಟೋರ್ ಅಥವಾ ವ್ಯಾಪಾರದ 
