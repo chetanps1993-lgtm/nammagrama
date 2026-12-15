@@ -1,23 +1,29 @@
-
+```html
 <!DOCTYPE html>
 <html lang="kn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - All India Direct Village to City Market</title>
+    <title>ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ಹಳ್ಳಿಯಿಂದ ನಗರದವರೆಗೆ ಎಲ್ಲಾ ಸೇವೆಗಳು</title>
+    <!-- WhatsApp & Social Media Brand Preview -->
+    <meta property="og:site_name" content="ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)">
+    <meta property="og:title" content="🇮🇳 ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ನಿಮ್ಮ ಊರಿನ ಎಲ್ಲಾ ಸೇವೆಗಳು & ಅಂಗಡಿಗಳು">
+    <meta property="og:description" content="ಪೆಟ್ರೋಲ್ ಬಂಕ್, ಬಟ್ಟೆ ಅಂಗಡಿ, ಶಾಲಾ ಕಾಲೇಜು ಪುಸ್ತಕಗಳು, ಹಾಸ್ಪಿಟಲ್, ಹೋಟೆಲ್, ಎಲೆಕ್ಟ್ರಿಕಲ್, ದಿನಸಿ, ಕೃಷಿ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಎಲ್ಲಾ ಸೇವೆಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತ ದೂರದೊಂದಿಗೆ ನೋಡಿ!">
+    <meta property="og:type" content="website">
     <!-- PWA App Meta Tags -->
     <meta name="theme-color" content="#064e3b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Namma Grama">
+    <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
     <link rel="manifest" href="manifest.json">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { 
-            font-family: 'Noto Sans Kannada', sans-serif; 
+            font-family: 'Noto Sans Kannada', 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Malayalam', sans-serif; 
             background-color: #f2f7f3;
             background-image: radial-gradient(#d1fae5 1px, transparent 1px);
             background-size: 20px 20px;
@@ -29,910 +35,230 @@
             50% { border-color: #d97706; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
         }
         .featured-card { animation: pulse-border 2.5s infinite; }
+        @keyframes shine-sweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+        .banner-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-shine::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+            animation: shine-sweep 3.5s infinite;
+            pointer-events: none;
+        }
     </style>
 </head>
-<body class="text-gray-800 pb-20">
+<body class="text-gray-800 pb-24">
 
-    <!-- Super Brand Header: ನಮ್ಮ ಗ್ರಾಮ (Namma Grama - All India) -->
+    <!-- Super App Header -->
     <header class="bg-gradient-to-br from-emerald-950 via-green-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b-2 border-amber-400/60">
-        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-400 p-0.5 shadow-lg shrink-0">
-                    <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center relative overflow-hidden p-1">
-                        <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Logo & Title -->
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-emerald-400 p-0.5 shadow-lg shrink-0">
+                    <div class="w-full h-full bg-emerald-950 rounded-[14px] flex items-center justify-center p-1">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="44" cy="18" r="8" fill="#FBBF24"/>
                             <path d="M4 46C14 32 28 32 40 46H4Z" fill="#059669"/>
                             <path d="M24 46C36 30 50 30 60 46H24Z" fill="#10B981"/>
                             <path d="M16 44V35L23 29L30 35V44H16Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
                             <path d="M14 36L23 28L32 36" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <rect x="21" y="38" width="4" height="6" fill="#92400E"/>
-                            <path d="M44 45V33M44 38C39 38 36 34 36 30C40 30 44 33 44 38ZM44 36C49 36 52 32 52 28C48 28 44 31 44 36Z" fill="#34D399" stroke="#ECFDF5" stroke-width="1.2"/>
                             <path d="M6 48H58" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
                         </svg>
                     </div>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent">
+                <div class="truncate">
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="uiAppTitle" class="text-lg sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-amber-100 to-amber-300 bg-clip-text text-transparent truncate">
                             ನಮ್ಮ ಗ್ರಾಮ
                         </h1>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-emerald-950 px-2 py-0.5 rounded-md">
-                            ALL INDIA
+                        <span class="text-[9px] font-extrabold uppercase bg-amber-400 text-emerald-950 px-1.5 py-0.5 rounded">
+                            LIVE
                         </span>
                     </div>
-                    <div class="flex items-center gap-2 mt-0.5">
-                        <span class="inline-flex items-center gap-1 text-[10px] bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-500/40">
-                            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping"></span> ಭಾರತದ ನೇರ ಸಂತೆ
-                        </span>
-                        <p class="text-xs text-emerald-100 font-medium">Village to City Direct Market</p>
-                    </div>
+                    <p id="uiAppSubtitle" class="text-[11px] text-emerald-100 truncate">ಮಾಲೀಕರಿಂದ ನೇರ ಗ್ರಾಹಕರಿಗೆ (Owner to Customer) • 1 - 1000 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ</p>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openAdminModal()" class="bg-red-600 hover:bg-red-500 text-white border border-red-300/50 font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow-md transition">
-                    <i class="fa-solid fa-shield-halved"></i> <span>ಅಡ್ಮಿನ್</span>
-                    <span id="pendingBadgeCount" class="hidden bg-amber-300 text-emerald-950 text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+            <!-- Right Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <select id="quickLangSelect" onchange="changeLanguage(this.value)" aria-label="Select Language" class="bg-emerald-900/95 text-amber-200 border border-amber-400/50 rounded-xl px-2 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <option value="kn">ಕನ್ನಡ</option>
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ml">മലയാളം</option>
+                    <option value="mr">मराठी</option>
+                    <option value="ur">اردو</option>
+                    <option value="gu">ગુજરાતી</option>
+                    <option value="bn">বাংলা</option>
+                </select>
+
+                <button onclick="openModal('free')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-2.5 sm:px-3 py-2 rounded-xl shadow-md flex items-center gap-1 text-xs border border-emerald-200">
+                    <i class="fa-solid fa-camera text-emerald-600"></i>
+                    <span id="uiFreePostBtn">ಪೋಸ್ಟ್ ಮಾಡಿ</span>
                 </button>
-                <button onclick="openModal('free')" class="bg-white hover:bg-emerald-50 text-emerald-900 font-bold px-3 py-2 rounded-xl shadow-md flex items-center space-x-1 transition transform active:scale-95 text-xs border border-emerald-200">
-                    <i class="fa-solid fa-circle-plus text-emerald-600"></i>
-                    <span>ಉಚಿತ ಪೋಸ್ಟ್</span>
-                </button>
-                <button onclick="openModal('featured')" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-gray-950 font-extrabold px-3 py-2 rounded-xl shadow-md flex items-center space-x-1 transition transform active:scale-95 text-xs">
-                    <i class="fa-solid fa-star text-amber-900"></i>
-                    <span>ಪ್ರೀಮಿಯಂ</span>
-                </button>
+
+                <!-- 3 Dots Menu -->
+                <div class="relative">
+                    <button onclick="toggleThreeDotsMenu()" aria-label="App Menu" class="w-9 h-9 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-600/60 flex items-center justify-center text-white text-base transition">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+
+                    <div id="threeDotsDropdown" class="hidden absolute right-0 mt-2 w-64 bg-white text-gray-800 rounded-2xl shadow-2xl border border-emerald-200 py-2 z-50 text-xs font-semibold">
+                        <button onclick="openProfileModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-emerald-900 font-extrabold bg-emerald-50/70">
+                            <i class="fa-solid fa-user-circle text-emerald-700 w-4 text-center text-sm"></i>
+                            <span>ನನ್ನ ಪ್ರೊಫೈಲ್ & ನನ್ನ ಪೋಸ್ಟ್‌ಗಳು</span>
+                        </button>
+                        <button onclick="openBannerAdBookingModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-800 font-bold">
+                            <i class="fa-solid fa-crown text-amber-500 w-4 text-center"></i>
+                            <span>ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಪೋಸ್ಟ್ (₹99 - ₹299)</span>
+                        </button>
+                        <button onclick="detectUserGPS(true); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-emerald-800 font-bold">
+                            <i class="fa-solid fa-location-crosshairs text-red-500 w-4 text-center"></i>
+                            <span>ನನ್ನ ಲೊಕೇಶನ್ ಪತ್ತೆಹಚ್ಚಿ (Auto GPS)</span>
+                        </button>
+                        <button onclick="openLanguageModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3">
+                            <i class="fa-solid fa-language text-emerald-600 w-4 text-center"></i>
+                            <span>ಭಾಷೆ ಬದಲಿಸಿ (10 Languages)</span>
+                        </button>
+                        <button onclick="openComplaintModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-amber-50 flex items-center gap-3 text-amber-800 font-bold">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 w-4 text-center"></i>
+                            <span>ಕಂಪ್ಲೇಂಟ್ / ದೂರು ನೀಡಿ (Complaint)</span>
+                        </button>
+                        <button onclick="openSupportModal(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3">
+                            <i class="fa-solid fa-headset text-amber-600 w-4 text-center"></i>
+                            <span>ಕಸ್ಟಮರ್ ಸಪೋರ್ಟ್ (Support)</span>
+                        </button>
+                        <button onclick="shareAppWhatsApp(); toggleThreeDotsMenu();" class="w-full px-4 py-2.5 text-left hover:bg-emerald-50 flex items-center gap-3 text-[#128C7E]">
+                            <i class="fa-brands fa-whatsapp w-4 text-center text-sm"></i>
+                            <span>ಆಪ್ ಶೇರ್ ಮಾಡಿ (Share App)</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- All India State, District, Taluk & Radius Filter Bar -->
-        <div class="max-w-5xl mx-auto px-4 pb-3.5 space-y-2.5">
-            <div class="relative w-full">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
-                <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ (Search): ತೆಂಗಿನ ಸಸಿ, ಹಸು, ತರಕಾರಿ, ಟ್ರ್ಯಾಕ್ಟರ್, ತಾಲೂಕು, ಗ್ರಾಮ, PIN..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-sm shadow-inner">
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                <select id="stateFilter" onchange="onStateChange()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
-                    <option value="all">🇮🇳 ಎಲ್ಲಾ ರಾಜ್ಯಗಳು (All States)</option>
-                    <option value="Karnataka">ಕರ್ನಾಟಕ (Karnataka)</option>
-                    <option value="Maharashtra">ಮಹಾರಾಷ್ಟ್ರ (Maharashtra)</option>
-                    <option value="Tamil Nadu">ತಮಿಳುನಾಡು (Tamil Nadu)</option>
-                    <option value="Andhra Pradesh">ಆಂಧ್ರಪ್ರದೇಶ (Andhra Pradesh)</option>
-                    <option value="Telangana">ತೆಲಂಗಾಣ (Telangana)</option>
-                    <option value="Kerala">ಕೇರಳ (Kerala)</option>
-                    <option value="Gujarat">ಗುಜರಾತ್ (Gujarat)</option>
-                    <option value="Rajasthan">ರಾಜಸ್ಥಾನ (Rajasthan)</option>
-                    <option value="Madhya Pradesh">ಮಧ್ಯಪ್ರದೇಶ (Madhya Pradesh)</option>
-                    <option value="Uttar Pradesh">ಉತ್ತರ ಪ್ರದೇಶ (Uttar Pradesh)</option>
-                    <option value="Punjab">ಪಂಜಾಬ್ (Punjab)</option>
-                    <option value="Haryana">ಹರಿಯಾಣ (Haryana)</option>
-                    <option value="West Bengal">ಪಶ್ಚಿಮ ಬಂಗಾಳ (West Bengal)</option>
-                    <option value="Bihar">ಬಿಹಾರ (Bihar)</option>
-                    <option value="Odisha">ಒಡಿಶಾ (Odisha)</option>
-                    <option value="Goa">ಗೋವಾ (Goa)</option>
-                    <option value="Assam">ಅಸ್ಸಾಂ (Assam)</option>
-                    <option value="Chhattisgarh">ಛತ್ತೀಸ್‌ಗಢ (Chhattisgarh)</option>
-                    <option value="Jharkhand">ಜಾರ್ಖಂಡ್ (Jharkhand)</option>
-                    <option value="Uttarakhand">ಉತ್ತರಾಖಂಡ (Uttarakhand)</option>
-                    <option value="Himachal Pradesh">ಹಿಮಾಚಲ ಪ್ರದೇಶ (Himachal)</option>
-                    <option value="Delhi">ದೆಹಲಿ (Delhi NCR)</option>
-                    <option value="Jammu & Kashmir">ಜಮ್ಮು & ಕಾಶ್ಮೀರ (J&K)</option>
-                    <option value="Other State">ಇತರೆ ರಾಜ್ಯಗಳು / UTs</option>
-                </select>
-
-                <select id="districtFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
-                    <option value="all">🏛️ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು (All Districts)</option>
-                </select>
-
-                <div class="relative">
-                    <input type="text" id="talukInput" onkeyup="filterListings()" placeholder="🏘️ ತಾಲೂಕು / ಗ್ರಾಮ (All Taluks)" class="w-full py-2.5 px-3 rounded-xl text-gray-800 bg-white/95 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 shadow-inner">
+        <!-- Smart Auto-Distance Search & Location Bar -->
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 pb-3 space-y-2">
+            <div class="flex gap-2">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-400"></i>
+                    <input type="text" id="searchInput" onkeyup="filterListings()" placeholder="ಹುಡುಕಿ: ಪ್ರಿಂಟರ್, ಜೆರಾಕ್ಸ್, ಕಾಲೇಜ್ ID, ಶಾಲಾ ಪುಸ್ತಕ, ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್, ತರಕಾರಿ..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-gray-800 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 text-xs sm:text-sm shadow-inner">
                 </div>
+                <button onclick="detectUserGPS(true)" title="Use Live GPS Location" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow shrink-0">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    <span class="hidden sm:inline">GPS ದೂರ</span>
+                </button>
+            </div>
 
-                <select id="radiusFilter" onchange="filterListings()" class="w-full py-2.5 px-3 rounded-xl text-emerald-950 bg-amber-300 font-extrabold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white shadow-inner">
-                    <option value="all">📍 ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ ದೂರ (All India)</option>
-                    <option value="1">📍 1 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (1 km)</option>
-                    <option value="2">📍 2 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (2 km)</option>
-                    <option value="3">📍 3 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (3 km)</option>
-                    <option value="5">📍 5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (5 km)</option>
-                    <option value="10">📍 10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (10 km)</option>
-                    <option value="25">📍 25 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (25 km)</option>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="relative">
+                    <select id="baseVillageSelect" onchange="onBaseVillageChange()" class="w-full py-2 px-3 rounded-xl text-emerald-950 bg-amber-200 font-extrabold text-xs focus:outline-none focus:ring-2 focus:ring-white">
+                        <option value="all">📍 ನಿಮ್ಮ ಹಳ್ಳಿ / ನಗರ ಆಯ್ಕೆಮಾಡಿ (Auto-Distance)</option>
+                        <optgroup label="ತಿಪಟೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಹಳ್ಳಿಗಳು">
+                            <option value="parvagondanahalli">ಪರ್ವಗೊಂಡನಹಳ್ಳಿ (ತಿಪಟೂರು)</option>
+                            <option value="sarthavalli">ಸಾರ್ಥವಳ್ಳಿ (ಪರ್ವಗೊಂಡನಹಳ್ಳಿ ಪಕ್ಕ)</option>
+                            <option value="parisamudra">ಪರಿಸಮುದ್ರ (ಪರ್ವಗೊಂಡನಹಳ್ಳಿ ಪಕ್ಕ)</option>
+                            <option value="aluru_tiptur">ಆಲೂರು (ತಿಪಟೂರು)</option>
+                            <option value="muniyappana_aladamara">ಮುನಿಯಪ್ಪನ ಆಲದ ಮರ</option>
+                            <option value="tiptur_town">ತಿಪಟೂರು ನಗರ (Tiptur Town)</option>
+                        </optgroup>
+                        <optgroup label="ಕಿತ್ತೂರು ತಾಲೂಕು & ಸುತ್ತಮುತ್ತಲ ಗ್ರಾ.ಪಂ">
+                            <option value="kittur_town">ಕಿತ್ತೂರು ಪಟ್ಟಣ (Kittur)</option>
+                            <option value="mk_hubli">ಎಂ.ಕೆ. ಹುಬ್ಬಳ್ಳಿ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
+                            <option value="doddawad">ದೊಡ್ಡವಾಡ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
+                            <option value="kadrolli">ಕಾದ್ರೋಳ್ಳಿ (ಕಿತ್ತೂರು ಸುತ್ತಮುತ್ತ)</option>
+                        </optgroup>
+                        <optgroup label="ಗುಬ್ಬಿ ತಾಲೂಕು & ಸುತ್ತಮುತ್ತ">
+                            <option value="gubbi_town">ಗುಬ್ಬಿ ಪಟ್ಟಣ (Gubbi)</option>
+                            <option value="chelur_gubbi">ಚೇಳೂರು (ಗುಬ್ಬಿ ತಾಲೂಕು)</option>
+                            <option value="nittur_gubbi">ನಿಟ್ಟೂರು (ಗುಬ್ಬಿ ತಾಲೂಕು)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <input type="text" id="talukInput" onkeyup="filterListings()" placeholder="🏘️ ಭಾರತದ ಯಾವುದೇ ಊರು / ತಾಲೂಕು / ಜಿಲ್ಲೆ ಹುಡುಕಿ..." class="w-full py-2 px-3 rounded-xl text-gray-800 bg-white/95 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+
+                <select id="radiusFilter" onchange="filterListings()" class="w-full py-2 px-3 rounded-xl text-gray-800 bg-white/95 font-bold text-xs focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <option value="all">📏 ದೂರದ ವ್ಯಾಪ್ತಿ: ಎಲ್ಲಾ (1 ಕಿ.ಮೀ - 1000+ ಕಿ.ಮೀ)</option>
+                    <option value="1">📏 1 ಕಿ.ಮೀ ಒಳಗೆ (Within 1 km)</option>
+                    <option value="5">📏 5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (Within 5 km)</option>
+                    <option value="10">📏 10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ (Within 10 km)</option>
+                    <option value="50">📏 50 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 50 km)</option>
+                    <option value="100">📏 100 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 100 km)</option>
+                    <option value="500">📏 500 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (Within 500 km)</option>
+                    <option value="1000">📏 1000 ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ (All India 1000 km)</option>
                 </select>
             </div>
 
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-                <span class="text-[11px] text-amber-200 font-bold whitespace-nowrap mr-1">ತ್ವರಿತ ವ್ಯಾಪ್ತಿ:</span>
-                <button type="button" onclick="setRadiusQuick('all', this)" class="rad-pill bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap transition">All India</button>
-                <button type="button" onclick="setRadiusQuick('1', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">1 ಕಿ.ಮೀ</button>
-                <button type="button" onclick="setRadiusQuick('2', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">2 ಕಿ.ಮೀ</button>
-                <button type="button" onclick="setRadiusQuick('3', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">3 ಕಿ.ಮೀ</button>
-                <button type="button" onclick="setRadiusQuick('5', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">5 ಕಿ.ಮೀ</button>
-                <button type="button" onclick="setRadiusQuick('10', this)" class="rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition">10 ಕಿ.ಮೀ</button>
+            <div id="nearbyVillagesBanner" class="hidden bg-emerald-950/90 border border-amber-400/50 rounded-xl px-3 py-2 text-[11px] text-amber-100 flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold text-amber-300"><i class="fa-solid fa-route mr-1"></i>ಸುತ್ತಮುತ್ತಲಿನ ಹಳ್ಳಿಗಳು & ದೂರ:</span>
+                <div id="nearbyVillagesChips" class="flex flex-wrap gap-1.5"></div>
             </div>
         </div>
     </header>
 
-    <!-- All India Welcome & Share Banner -->
-    <div class="max-w-5xl mx-auto px-4 pt-3.5 space-y-3">
-        <div class="bg-gradient-to-r from-emerald-800 via-green-800 to-teal-800 text-white rounded-2xl p-4 shadow-md border border-emerald-600/50">
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <!-- Grand Interactive Live Banner Carousel & Self-Post Banner Studio (₹149 / ₹249 / ₹299) -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-3 space-y-2.5">
+        <!-- Dynamic Live User Banners Container -->
+        <div id="liveUserBannersContainer" class="space-y-2.5"></div>
+
+        <!-- Default Grand Banner Ad CTA (Affordable ₹149 / ₹249 / ₹299) -->
+        <div class="banner-shine bg-gradient-to-r from-indigo-950 via-purple-900 to-rose-900 text-white border-2 border-amber-400 rounded-2xl p-3.5 sm:p-4 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-indigo-950 flex items-center justify-center text-xl font-black shrink-0 shadow-md">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
                 <div>
-                    <div class="inline-flex items-center gap-1.5 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">
-                        <span>🇮🇳 ಭಾರತದ ಎಲ್ಲಾ ಜಿಲ್ಲೆ & ತಾಲೂಕುಗಳ ನೇರ ಮಾರುಕಟ್ಟೆ</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-[10px] font-extrabold uppercase bg-amber-400 text-indigo-950 px-2 py-0.5 rounded-full">🌟 VIP TOP BANNER</span>
+                        <span class="text-xs sm:text-base font-black text-amber-200">ನಿಮ್ಮ ಅಂಗಡಿ / ಸೇವೆಯ ಬ್ಯಾನರ್ ಇಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಿ!</span>
                     </div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
-                        ನಮ್ಮ ಗ್ರಾಮ (Namma Grama) - ನಿಮ್ಮ ರಾಜ್ಯ, ಜಿಲ್ಲೆ ಮತ್ತು ತಾಲೂಕಿನ ಕೃಷಿ ಉತ್ಪನ್ನಗಳನ್ನು ನೇರವಾಗಿ ಖರೀದಿಸಿ & ಮಾರಾಟ ಮಾಡಿ!
-                    </h2>
-                    <p class="text-xs text-emerald-100 mt-1">
-                        ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ರೈತರು, ನರ್ಸರಿಗಳು, ಹೈನುಗಾರರು ಮತ್ತು ಗ್ರಾಹಕರ ನೇರ ಸಂಪರ್ಕ ವೇದಿಕೆ.
+                    <p class="text-[11px] sm:text-xs text-purple-100 mt-0.5">
+                        ಜನಸ್ನೇಹಿ ದರ: ಕೇವಲ <strong class="text-amber-300">₹99 (2 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹149 (4 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹249 (6 ತಿಂಗಳು)</strong> • <strong class="text-amber-300">₹299 (1 ವರ್ಷ)</strong> — ಈಗಲೇ ನೀವೇ ಪೋಸ್ಟ್ ಮಾಡಿ!
                     </p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                    <button onclick="openModal('free')" class="flex-1 sm:flex-initial bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-solid fa-plus"></i> <span>ಉಚಿತ ಜಾಹೀರಾತು</span>
-                    </button>
-                    <button onclick="shareAppWhatsApp()" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow flex items-center gap-1.5 transition whitespace-nowrap">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> <span>ಶೇರ್ ಮಾಡಿ</span>
-                    </button>
-                </div>
             </div>
-        </div>
-
-        <div class="flex space-x-2 overflow-x-auto no-scrollbar py-1">
-            <button onclick="setCategory('all', this)" class="cat-btn bg-emerald-800 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shadow-xs transition">ಎಲ್ಲಾ ವಿಭಾಗಗಳು (All)</button>
-            <button onclick="setCategory('nursery', this)" class="cat-btn bg-white text-gray-700 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border border-gray-200 transition">🌱 ನರ್ಸರಿ & ಸಸಿಗಳು</button>
-            <button onclick="setCategory('livestock', this)" class="cat-btn bg-white text-gray-700 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border border-gray-200 transition">🐄 ಹಸು, ಕುರಿ & ಕೋಳಿ</button>
-            <button onclick="setCategory('produce', this)" class="cat-btn bg-white text-gray-700 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border border-gray-200 transition">🥬 ತರಕಾರಿ, ಹಾಲು & ಬೆಳೆ</button>
-            <button onclick="setCategory('services', this)" class="cat-btn bg-white text-gray-700 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border border-gray-200 transition">🚜 ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಸೇವೆ</button>
+            <button onclick="openBannerAdBookingModal()" class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-indigo-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md shrink-0 w-full sm:w-auto transition transform active:scale-95">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ಬ್ಯಾನರ್ ಪೋಸ್ಟ್ ಮಾಡಿ (₹99+)
+            </button>
         </div>
     </div>
 
-    <!-- Main Listings Grid -->
-    <main class="max-w-5xl mx-auto px-4 mt-3">
-        <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
-            <h2 class="text-lg font-bold text-gray-800" id="resultsCount">ಲಭ್ಯವಿರುವ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು</h2>
-            <span class="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full font-semibold">
-                <i class="fa-solid fa-shield-halved text-emerald-600"></i> All India Verified Network
-            </span>
-        </div>
-
-        <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-gray-300 mt-4">
-            <i class="fa-solid fa-seedling text-4xl text-emerald-400 mb-3"></i>
-            <h3 class="text-lg font-bold text-gray-700">ಈ ಜಿಲ್ಲೆ/ತಾಲೂಕಿನಲ್ಲಿ ಇನ್ನೂ ಪೋಸ್ಟ್‌ಗಳಿಲ್ಲ</h3>
-            <p class="text-sm text-gray-500 mt-1">ನಿಮ್ಮ ಊರಿನ ಮೊದಲ ಜಾಹೀರಾತನ್ನು ನೀವೇ ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ!</p>
-        </div>
-    </main>
-
-    <!-- Brand Footer -->
-    <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-emerald-200 text-center text-xs text-gray-600">
-        <div class="flex items-center justify-center gap-2 font-extrabold text-emerald-900 text-sm mb-1">
-            <span>🇮🇳 ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)</span>
-            <span class="text-amber-500">•</span>
-            <span>All India Village to City Market</span>
-        </div>
-        <p>ಭಾರತದ ಎಲ್ಲಾ ರಾಜ್ಯಗಳು, ಜಿಲ್ಲೆಗಳು ಮತ್ತು ತಾಲೂಕುಗಳ ರೈತರು ಹಾಗೂ ಗ್ರಾಹಕರ ನೇರ ಸಂಪರ್ಕ ವೇದಿಕೆ</p>
-        <p class="mt-1">ಸಹಾಯವಾಣಿ (Helpline): <a href="tel:9591649831" class="text-emerald-700 font-bold underline">9591649831</a></p>
-    </footer>
-
-    <!-- Add New Item Modal -->
-    <div id="addModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative my-8">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h3 class="text-xl font-bold text-emerald-900 flex items-center gap-2">
-                    <i class="fa-solid fa-bullhorn text-amber-500"></i> ಹೊಸ ಜಾಹೀರಾತು ಸೇರಿಸಿ (All India)
-                </h3>
-                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+    <!-- All-India Comprehensive Categories (Including Jobs, Real Estate & Custom + Button) -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-3">
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-emerald-200">
+            <div class="flex items-center justify-between mb-2">
+                <span id="uiExploreTitle" class="text-xs sm:text-sm font-extrabold text-emerald-950">ಎಲ್ಲಾ ವಿಭಾಗಗಳು & ದಿನನಿತ್ಯದ ಸೇವೆಗಳು (All Services & Shops)</span>
+                <span id="gpsStatusPill" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+                    📍 ಸ್ವಯಂಚಾಲಿತ ದೂರ ಸಕ್ರಿಯವಾಗಿದೆ
+                </span>
             </div>
-
-            <form id="listingForm" onsubmit="addNewListing(event)" class="space-y-3 text-sm">
-                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-900 flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-emerald-700 text-sm"></i>
-                    <span><strong>ಭದ್ರತೆ:</strong> ನಕಲಿ ಪೋಸ್ಟ್ ತಡೆಯಲು ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಯ ನಂತರ ನಿಮ್ಮ ಪೋಸ್ಟ್ ಲೈವ್ ಆಗುತ್ತದೆ.</span>
-                </div>
-
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">ವಿಭಾಗ ಆಯ್ಕೆಮಾಡಿ (Category) *</label>
-                    <select id="itemCategory" required class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                        <option value="nursery">🌱 ನರ್ಸರಿ & ಸಸಿಗಳು (Nursery & Plants)</option>
-                        <option value="livestock">🐄 ಪಶುಸಂಗೋಪನೆ (Cow, Goat, Poultry)</option>
-                        <option value="produce">🥬 ಕೃಷಿ ಉತ್ಪನ್ನ (Vegetables, Milk, Grains)</option>
-                        <option value="services">🚜 ಕೃಷಿ ಸೇವೆಗಳು (Tractor, JCB, Transport)</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block font-semibold text-gray-700 mb-1">ಉತ್ಪನ್ನ / ಸೇವೆಯ ಹೆಸರು *</label>
-                    <input type="text" id="itemTitle" required maxlength="80" placeholder="ಉದಾ: ಉತ್ತಮ ತಳಿಯ ತೆಂಗಿನ ಸಸಿಗಳು / ಹಸು ಮಾರಾಟಕ್ಕಿದೆ" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಬೆಲೆ / ದರ (₹) *</label>
-                        <input type="text" id="itemPrice" required maxlength="30" placeholder="ಉದಾ: ₹120 / ಸಸಿ" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಮಾರಾಟಗಾರರ ಹೆಸರು *</label>
-                        <input type="text" id="sellerName" required maxlength="40" placeholder="ನಿಮ್ಮ ಹೆಸರು" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ರಾಜ್ಯ (State) *</label>
-                        <select id="itemState" required onchange="onFormStateChange()" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                            <option value="Karnataka">ಕರ್ನಾಟಕ (Karnataka)</option>
-                            <option value="Maharashtra">ಮಹಾರಾಷ್ಟ್ರ (Maharashtra)</option>
-                            <option value="Tamil Nadu">ತಮಿಳುನಾಡು (Tamil Nadu)</option>
-                            <option value="Andhra Pradesh">ಆಂಧ್ರಪ್ರದೇಶ (Andhra Pradesh)</option>
-                            <option value="Telangana">ತೆಲಂಗಾಣ (Telangana)</option>
-                            <option value="Kerala">ಕೇರಳ (Kerala)</option>
-                            <option value="Gujarat">ಗುಜರಾತ್ (Gujarat)</option>
-                            <option value="Rajasthan">ರಾಜಸ್ಥಾನ (Rajasthan)</option>
-                            <option value="Madhya Pradesh">ಮಧ್ಯಪ್ರದೇಶ (Madhya Pradesh)</option>
-                            <option value="Uttar Pradesh">ಉತ್ತರ ಪ್ರದೇಶ (Uttar Pradesh)</option>
-                            <option value="Punjab">ಪಂಜಾಬ್ (Punjab)</option>
-                            <option value="Haryana">ಹರಿಯಾಣ (Haryana)</option>
-                            <option value="West Bengal">ಪಶ್ಚಿಮ ಬಂಗಾಳ (West Bengal)</option>
-                            <option value="Bihar">ಬಿಹಾರ (Bihar)</option>
-                            <option value="Odisha">ಒಡಿಶಾ (Odisha)</option>
-                            <option value="Goa">ಗೋವಾ (Goa)</option>
-                            <option value="Delhi">ದೆಹಲಿ (Delhi NCR)</option>
-                            <option value="Other State">ಇತರೆ ರಾಜ್ಯಗಳು / UTs</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಜಿಲ್ಲೆ (District) *</label>
-                        <input type="text" id="itemDistrict" list="districtSuggestions" required maxlength="40" placeholder="ಜಿಲ್ಲೆಯ ಹೆಸರು (ಉದಾ: Tumakuru / Pune)" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                        <datalist id="districtSuggestions"></datalist>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ತಾಲೂಕು / ಗ್ರಾಮ (Taluk & Village) *</label>
-                        <input type="text" id="itemTaluk" required maxlength="50" placeholder="ಉದಾ: Gubbi / Tiptur / Baramati" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಮೊಬೈಲ್ ನಂಬರ್ (10 Digits) *</label>
-                        <input type="tel" id="sellerPhone" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ" class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಗ್ರಾಮ ವ್ಯಾಪ್ತಿ ದೂರ *</label>
-                        <select id="itemDistance" required class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                            <option value="1">1 ಕಿ.ಮೀ ಒಳಗೆ</option>
-                            <option value="2">2 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ</option>
-                            <option value="3">3 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ</option>
-                            <option value="5">5 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ</option>
-                            <option value="10">10 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ</option>
-                            <option value="25">25 ಕಿ.ಮೀ ಸುತ್ತಮುತ್ತ</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-gray-700 mb-1">ಹೆಚ್ಚಿನ ವಿವರಣೆ</label>
-                        <input type="text" id="itemDesc" maxlength="200" placeholder="ಗುಣಮಟ್ಟ, ತಳಿ ವಿವರ..." class="w-full border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-600">
-                    </div>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2.5">
-                    <label class="block font-bold text-amber-900">ಜಾಹೀರಾತು ಪ್ಲಾನ್ ಆಯ್ಕೆಮಾಡಿ:</label>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <label class="cursor-pointer border border-gray-300 bg-white rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50">
-                            <input type="radio" name="adPlan" value="free" checked onchange="toggleUpiSection(false)" class="accent-emerald-600">
-                            <div>
-                                <div class="font-bold text-gray-800">ಉಚಿತ ಪೋಸ್ಟ್</div>
-                                <div class="text-xs text-gray-500">₹0 (All India Free)</div>
-                            </div>
-                        </label>
-                        <label class="cursor-pointer border border-amber-400 bg-white rounded-xl p-2.5 flex items-center gap-2 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-100">
-                            <input type="radio" name="adPlan" value="featured" onchange="toggleUpiSection(true)" class="accent-amber-600">
-                            <div>
-                                <div class="font-bold text-amber-900">⭐ ಪ್ರೀಮಿಯಂ ಟಾಪ್</div>
-                                <div class="text-xs text-amber-700">₹49 ರಿಂದ (ಟಾಪ್ ಸ್ಥಾನ)</div>
-                            </div>
-                        </label>
-                    </div>
-
-                    <div id="upiPaymentBox" class="hidden pt-2 border-t border-amber-200 space-y-3">
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <button type="button" onclick="selectPremiumPlan(49, '3 ದಿನ', this)" class="plan-amt-btn bg-amber-600 text-white font-bold py-1.5 px-2 rounded-lg text-xs">₹49 / 3 ದಿನ</button>
-                            <button type="button" onclick="selectPremiumPlan(99, '7 ದಿನ', this)" class="plan-amt-btn bg-white border border-amber-300 text-amber-900 font-semibold py-1.5 px-2 rounded-lg text-xs">₹99 / 7 ದಿನ</button>
-                            <button type="button" onclick="selectPremiumPlan(199, '15 ದಿನ', this)" class="plan-amt-btn bg-white border border-amber-300 text-amber-900 font-semibold py-1.5 px-2 rounded-lg text-xs">₹199 / 15 ದಿನ</button>
-                        </div>
-
-                        <div class="bg-white p-3 rounded-xl border border-amber-300 flex flex-col sm:flex-row items-center gap-3">
-                            <div class="bg-white p-1.5 rounded-lg border-2 border-emerald-600 shrink-0 text-center">
-                                <img id="upiQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi%3A%2F%2Fpay%3Fpa%3Dchethanps1%40ybl%26pn%3DNammaGrama%26am%3D49%26cu%3DINR" alt="UPI QR" class="w-24 h-24 mx-auto rounded">
-                            </div>
-                            <div class="flex-1 text-center sm:text-left space-y-1.5 w-full">
-                                <div class="text-xs font-bold text-gray-800">UPI: <span class="font-mono text-emerald-800 select-all">chethanps1@ybl</span></div>
-                                <button type="button" onclick="copyUpiId()" class="bg-emerald-100 text-emerald-900 font-bold text-xs px-2.5 py-1 rounded-lg">UPI ಕಾಪಿ ಮಾಡಿ</button>
-                                <a id="directUpiPayBtn" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="block w-full bg-indigo-600 text-white font-bold py-2 px-3 rounded-lg text-xs text-center shadow">
-                                    <span id="displayPayAmount">₹49</span> ಪಾವತಿಸಿ (UPI App)
-                                </a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1">12 ಅಂಕಿಯ UPI UTR ಸಂಖ್ಯೆ ನಮೂದಿಸಿ *</label>
-                            <input type="text" id="upiRefInput" maxlength="12" placeholder="ಉದಾ: 412345678901" class="w-full border border-amber-300 bg-white rounded-lg px-3 py-1.5 text-xs">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeModal()" class="flex-1 bg-gray-100 text-gray-700 font-semibold py-2.5 rounded-xl">ರದ್ದುಮಾಡಿ</button>
-                    <button type="submit" id="submitBtn" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-xl shadow-md">ಪರಿಶೀಲನೆಗೆ ಕಳುಹಿಸಿ</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Admin Security Modal (PIN: 9831) -->
-    <div id="adminModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative my-8">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <h3 class="text-lg font-bold text-red-700 flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved"></i> ಅಡ್ಮಿನ್ ನಿಯಂತ್ರಣ (All India Admin)
-                </h3>
-                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
-            </div>
-
-            <div id="adminPinSection" class="space-y-3 text-center py-4">
-                <p class="text-sm font-bold text-gray-700">ಅಡ್ಮಿನ್ ಪಾಸ್‌ವರ್ಡ್ (PIN) ನಮೂದಿಸಿ</p>
-                <input type="password" id="adminPinInput" maxlength="6" placeholder="••••" class="w-40 mx-auto text-center text-lg tracking-widest border-2 border-gray-300 rounded-xl px-3 py-2 focus:border-emerald-600 focus:outline-none">
-                <div>
-                    <button onclick="verifyAdminPin()" class="bg-emerald-700 text-white font-bold px-6 py-2 rounded-xl text-sm shadow">ಲಾಗಿನ್ ಮಾಡಿ</button>
-                </div>
-            </div>
-
-            <div id="adminDashboardSection" class="hidden space-y-4">
-                <div>
-                    <h4 class="font-bold text-sm text-gray-800 mb-2">ಅನುಮೋದನೆಗೆ ಕಾಯುತ್ತಿರುವ ಪೋಸ್ಟ್‌ಗಳು:</h4>
-                    <div id="pendingListContainer" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
-                </div>
-                <div class="border-t pt-3">
-                    <h4 class="font-bold text-sm text-gray-800 mb-2">ಲೈವ್ ಇರುವ ಪೋಸ್ಟ್‌ಗಳು:</h4>
-                    <div id="liveManageContainer" class="space-y-2 max-h-48 overflow-y-auto"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium hidden items-center gap-2 z-50">
-        <i class="fa-solid fa-circle-check text-green-400"></i>
-        <span id="toastMsg">ಮಾಹಿತಿ ಸೇವ್ ಆಗಿದೆ</span>
-    </div>
-
-    <script>
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js').catch(() => {});
-        }
-
-        const ADMIN_UPI = 'chethanps1@ybl';
-        const ADMIN_PIN = '9831';
-        let selectedPlanAmount = 49;
-        let currentCategory = 'all';
-        let pendingListings = [];
-        let lastPostTimestamp = 0;
-
-        const indiaDistricts = {
-            "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"],
-            "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
-            "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupattur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
-            "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Kadapa", "Krishna", "Kurnool", "Nellore", "Prakasam", "Srikakulam", "Visakhapatnam", "Vizianagaram", "West Godavari"],
-            "Telangana": ["Adilabad", "Hyderabad", "Jagtial", "Jangaon", "Kamareddy", "Karimnagar", "Khammam", "Mahabubnagar", "Mancherial", "Medak", "Nalgonda", "Nizamabad", "Rangareddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Warangal"],
-            "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
-            "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Banaskantha", "Bharuch", "Bhavnagar", "Dahod", "Gandhinagar", "Jamnagar", "Junagadh", "Kheda", "Kutch", "Mehsana", "Morbi", "Navsari", "Panchmahal", "Patan", "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Vadodara", "Valsad"],
-            "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Kota", "Nagaur", "Pali", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
-            "Madhya Pradesh": ["Bhopal", "Chhindwara", "Dewas", "Dhar", "Gwalior", "Hoshangabad", "Indore", "Jabalpur", "Khargone", "Mandsaur", "Morena", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Shivpuri", "Ujjain", "Vidisha"],
-            "Uttar Pradesh": ["Agra", "Aligarh", "Prayagraj", "Ayodhya", "Azamgarh", "Bareilly", "Basti", "Bijnor", "Bulandshahr", "Deoria", "Etawah", "Ghaziabad", "Gorakhpur", "Jhansi", "Kanpur", "Lakhimpur Kheri", "Lucknow", "Mathura", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Saharanpur", "Shahjahanpur", "Sitapur", "Sultanpur", "Varanasi"],
-            "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Mansa", "Moga", "Patiala", "Rupnagar", "Sangrur", "Tarn Taran"],
-            "Haryana": ["Ambala", "Bhiwani", "Faridabad", "Fatehabad", "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
-            "West Bengal": ["Bankura", "Birbhum", "Cooch Behar", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Medinipur", "Purba Medinipur", "Purulia", "South 24 Parganas"],
-            "Bihar": ["Araria", "Aurangabad", "Begusarai", "Bhagalpur", "Bhojpur", "Darbhanga", "Gaya", "Gopalganj", "Katihar", "Madhubani", "Muzaffarpur", "Nalanda", "Patna", "Purnia", "Rohtas", "Samastipur", "Saran", "Sitamarhi", "Siwan", "Vaishali"],
-            "Odisha": ["Balangir", "Balasore", "Bargarh", "Bhadrak", "Cuttack", "Dhenkanal", "Ganjam", "Jajpur", "Kalahandi", "Kendrapara", "Keonjhar", "Khordha", "Koraput", "Mayurbhanj", "Puri", "Sambalpur", "Sundargarh"],
-            "Goa": ["North Goa", "South Goa"],
-            "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "South Delhi", "West Delhi"],
-            "Other State": ["Local District"]
-        };
-
-        function escapeHtml(text) {
-            if (!text) return '';
-            return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        }
-
-        function isAbusiveOrFake(title, desc, phone, seller) {
-            const combined = `${title} ${desc} ${seller}`.toLowerCase();
-            const blockedWords = ['hack', 'script', 'http://', 'https://', 'www.', 'casino', 'betting', 'rummy', 'lottery', 'sex', 'porn', 'xxx', 'fuck', 'bitch', 'scam', 'fraud'];
-            if (blockedWords.some(word => combined.includes(word))) {
-                return "ಅನಧಿಕೃತ ಲಿಂಕ್ ಅಥವಾ ಅಸಭ್ಯ ಪದಗಳನ್ನು ಬಳಸುವಂತಿಲ್ಲ!";
-            }
-            if (!/^[6-9]\d{9}$/.test(phone) || /^(\d)\1{9}$/.test(phone) || phone === '1234567890') {
-                return "ದಯವಿಟ್ಟು ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ!";
-            }
-            return null;
-        }
-
-        function shareAppWhatsApp() {
-            const appLink = window.location.href;
-            const shareMsg = encodeURIComponent(`ನಮಸ್ಕಾರ! ಭಾರತದ ಎಲ್ಲಾ ಜಿಲ್ಲೆ & ತಾಲೂಕುಗಳ *ನಮ್ಮ ಗ್ರಾಮ (Namma Grama - All India)* ಆಪ್ ಬಳಸಿ. ನರ್ಸರಿ ಗಿಡಗಳು, ಹಸು, ತರಕಾರಿ, ಹಾಲು ಮತ್ತು ಕೃಷಿ ಸೇವೆಗಳನ್ನು ಉಚಿತವಾಗಿ ಪೋಸ್ಟ್ ಮಾಡಿ ಅಥವಾ ಖರೀದಿಸಿ.\n\nಆಪ್ ಲಿಂಕ್: ${appLink}`);
-            window.open(`https://wa.me/?text=${shareMsg}`, '_blank');
-        }
-
-        const sampleListings = [
-            {
-                id: 'sample-1',
-                category: 'nursery',
-                title: 'ಉತ್ತಮ ಗುಣಮಟ್ಟದ ತಿಪಟೂರು ತಳಿಯ ತೆಂಗಿನ ಸಸಿಗಳು',
-                price: '₹110 / ಸಸಿ',
-                seller: 'ನಮ್ಮ ಗ್ರಾಮ ಹೈಟೆಕ್ ನರ್ಸರಿ',
-                phone: '9591649831',
-                state: 'Karnataka',
-                district: 'Tumakuru',
-                taluk: 'Gubbi - Chelur',
-                distance: 1,
-                desc: '1.5 ವರ್ಷದ ಆರೋಗ್ಯಕರ ತೆಂಗಿನ ಸಸಿಗಳು, ಕಸಿ ಮಾವು ಮತ್ತು ಅಡಿಕೆ ಸಸಿಗಳು ಸಗಟು ದರದಲ್ಲಿ ಲಭ್ಯ.',
-                featured: true,
-                image: 'https://images.unsplash.com/photo-1598512752271-33f913a5af13?auto=format&fit=crop&w=600&q=80'
-            },
-            {
-                id: 'sample-2',
-                category: 'livestock',
-                title: 'ಹೆಚ್ಚು ಹಾಲು ಕೊಡುವ HF ಮಿಶ್ರತಳಿ ಹಸು ಮಾರಾಟಕ್ಕಿದೆ',
-                price: '₹58,000',
-                seller: 'ಮಂಜುನಾಥ್ ಡೈರಿ ಫಾರ್ಮ್',
-                phone: '9591649831',
-                state: 'Karnataka',
-                district: 'Tumakuru',
-                taluk: 'Tiptur - Parvagondanahalli',
-                distance: 2,
-                desc: 'ಎರಡನೇ ಈತಿನ ಹಸು, ದಿನಕ್ಕೆ 18 ಲೀಟರ್ ಹಾಲು ಕೊಡುತ್ತದೆ. ಕರು ಜೊತೆಗಿದೆ.',
-                featured: true,
-                image: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=600&q=80'
-            },
-            {
-                id: 'sample-3',
-                category: 'produce',
-                title: 'Fresh Alphonso Mango & Organic Vegetables (Direct Farm)',
-                price: '₹450 / Box',
-                seller: 'Patil Agro Farm',
-                phone: '9591649831',
-                state: 'Maharashtra',
-                district: 'Pune',
-                taluk: 'Baramati',
-                distance: 3,
-                desc: 'Direct farm fresh organic vegetables and fruits available for wholesale and retail.',
-                featured: false,
-                image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80'
-            },
-            {
-                id: 'sample-4',
-                category: 'services',
-                title: 'Tractor Rotavator & Harvester Rental Service',
-                price: '₹800 / Hour',
-                seller: 'Murugan Agri Services',
-                phone: '9591649831',
-                state: 'Tamil Nadu',
-                district: 'Coimbatore',
-                taluk: 'Pollachi',
-                distance: 5,
-                desc: 'Available for ploughing, harvesting and farm transport across nearby villages.',
-                featured: false,
-                image: 'https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c18?auto=format&fit=crop&w=600&q=80'
-            }
-        ];
-
-        let allListings = [...sampleListings];
-
-        try {
-            const savedApproved = localStorage.getItem('nammagrama_india_listings');
-            if (savedApproved) {
-                const parsed = JSON.parse(savedApproved);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    allListings = [...parsed, ...sampleListings];
-                }
-            }
-            const savedPending = localStorage.getItem('nammagrama_india_pending');
-            if (savedPending) {
-                pendingListings = JSON.parse(savedPending) || [];
-            }
-        } catch (e) {}
-
-        function updatePendingBadge() {
-            const badge = document.getElementById('pendingBadgeCount');
-            if (badge) {
-                if (pendingListings.length > 0) {
-                    badge.innerText = pendingListings.length;
-                    badge.classList.remove('hidden');
-                } else {
-                    badge.classList.add('hidden');
-                }
-            }
-        }
-        updatePendingBadge();
-
-        function onStateChange() {
-            const state = document.getElementById('stateFilter').value;
-            const distSelect = document.getElementById('districtFilter');
-            distSelect.innerHTML = '<option value="all">🏛️ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳು (All Districts)</option>';
-
-            if (state !== 'all' && indiaDistricts[state]) {
-                indiaDistricts[state].forEach(d => {
-                    const opt = document.createElement('option');
-                    opt.value = d;
-                    opt.textContent = `${d} District`;
-                    distSelect.appendChild(opt);
-                });
-            } else {
-                Object.keys(indiaDistricts).forEach(st => {
-                    indiaDistricts[st].forEach(d => {
-                        const opt = document.createElement('option');
-                        opt.value = d;
-                        opt.textContent = `${d} (${st})`;
-                        distSelect.appendChild(opt);
-                    });
-                });
-            }
-            filterListings();
-        }
-
-        function onFormStateChange() {
-            const st = document.getElementById('itemState').value;
-            const datalist = document.getElementById('districtSuggestions');
-            datalist.innerHTML = '';
-            if (indiaDistricts[st]) {
-                indiaDistricts[st].forEach(d => {
-                    const opt = document.createElement('option');
-                    opt.value = d;
-                    datalist.appendChild(opt);
-                });
-            }
-        }
-        onStateChange();
-        onFormStateChange();
-
-        function renderListings(items) {
-            const grid = document.getElementById('listingsGrid');
-            const emptyState = document.getElementById('emptyState');
-            const resultsCount = document.getElementById('resultsCount');
-
-            grid.innerHTML = '';
-            const sortedItems = [...items].sort((a, b) => (b.featured === true) - (a.featured === true));
-
-            if (sortedItems.length === 0) {
-                emptyState.classList.remove('hidden');
-                resultsCount.innerText = 'ಯಾವುದೇ ಫಲಿತಾಂಶ ಕಂಡುಬಂದಿಲ್ಲ (0)';
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            resultsCount.innerText = `ಲಭ್ಯವಿರುವ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಸೇವೆಗಳು (${sortedItems.length})`;
-
-            const categoryLabels = {
-                nursery: '🌱 ನರ್ಸರಿ',
-                livestock: '🐄 ಪಶುಸಂಗೋಪನೆ',
-                produce: '🥬 ಕೃಷಿ ಉತ್ಪನ್ನ',
-                services: '🚜 ಕೃಷಿ ಸೇವೆ'
-            };
-
-            sortedItems.forEach(item => {
-                const cardBorder = item.featured ? 'border-2 border-amber-400 featured-card' : 'border border-gray-200';
-                const featuredBadge = item.featured
-                    ? `<span class="absolute top-2.5 left-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-gray-950 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow flex items-center gap-1"><i class="fa-solid fa-star"></i> ಪ್ರೀಮಿಯಂ</span>`
-                    : '';
-
-                const distText = item.distance ? `${item.distance} ಕಿ.ಮೀ ವ್ಯಾಪ್ತಿ` : 'ನಮ್ಮ ಗ್ರಾಮ';
-                const waText = encodeURIComponent(`ನಮಸ್ಕಾರ ${item.seller}, *ನಮ್ಮ ಗ್ರಾಮ (Namma Grama)* ಆಪ್‌ನಲ್ಲಿ ನಿಮ್ಮ "${item.title}" ಜಾಹೀರಾತು ನೋಡಿದೆ. ಹೆಚ್ಚಿನ ಮಾಹಿತಿ ಬೇಕಿತ್ತು.`);
-
-                const card = `
-                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between ${cardBorder}">
-                        <div>
-                            <div class="relative h-44 bg-gray-100">
-                                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80'">
-                                ${featuredBadge}
-                                <span class="absolute bottom-2.5 left-2.5 bg-emerald-950/85 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-full">
-                                    📍 ${escapeHtml(distText)}
-                                </span>
-                                <span class="absolute bottom-2.5 right-2.5 bg-black/70 text-white text-[11px] px-2.5 py-1 rounded-full">
-                                    ${categoryLabels[item.category] || 'ಸಂತೆ'}
-                                </span>
-                            </div>
-                            <div class="p-4">
-                                <h3 class="font-bold text-gray-900 text-base leading-snug line-clamp-2">${escapeHtml(item.title)}</h3>
-                                <div class="mt-2 text-lg font-extrabold text-emerald-700">${escapeHtml(item.price)}</div>
-                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2">${escapeHtml(item.desc) || 'ಹೆಚ್ಚಿನ ಮಾಹಿತಿಗಾಗಿ ನೇರವಾಗಿ ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಮಾಡಿ.'}</p>
-                                
-                                <div class="mt-3 pt-3 border-t border-gray-100 space-y-1 text-xs text-gray-600">
-                                    <div class="font-medium truncate"><i class="fa-solid fa-user text-emerald-600 mr-1"></i>${escapeHtml(item.seller)}</div>
-                                    <div class="font-bold text-emerald-800 truncate"><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${escapeHtml(item.taluk)}, ${escapeHtml(item.district)} (${escapeHtml(item.state)})</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="px-4 pb-4 pt-1 space-y-2">
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <a href="tel:${escapeHtml(item.phone)}" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs">
-                                    <i class="fa-solid fa-phone"></i> ಕರೆ ಮಾಡಿ
-                                </a>
-                                <a href="https://wa.me/91${escapeHtml(item.phone)}?text=${waText}" target="_blank" class="bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition shadow-xs">
-                                    <i class="fa-brands fa-whatsapp text-sm"></i> ವಾಟ್ಸಾಪ್
-                                </a>
-                            </div>
-                            <button onclick="reportListing('${escapeHtml(item.title)}', '${escapeHtml(item.seller)}', '${escapeHtml(item.phone)}')" class="w-full text-[11px] text-gray-400 hover:text-red-600 flex items-center justify-center gap-1 pt-0.5 transition">
-                                <i class="fa-solid fa-triangle-exclamation"></i> ನಕಲಿ / ದುರುಪಯೋಗ ದೂರು ನೀಡಿ (Report)
-                            </button>
-                        </div>
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-
-        function setRadiusQuick(radVal, btnEl) {
-            document.getElementById('radiusFilter').value = radVal;
-            document.querySelectorAll('.rad-pill').forEach(btn => {
-                btn.className = 'rad-pill bg-emerald-900/80 hover:bg-emerald-800 text-white font-bold text-[11px] px-2.5 py-1 rounded-full border border-emerald-600/60 whitespace-nowrap transition';
-            });
-            btnEl.className = 'rad-pill bg-amber-400 text-emerald-950 font-extrabold text-[11px] px-2.5 py-1 rounded-full whitespace-nowrap transition';
-            filterListings();
-        }
-
-        function setCategory(cat, btnElement) {
-            currentCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = 'cat-btn bg-white text-gray-700 hover:bg-emerald-50 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border border-gray-200 transition';
-            });
-            btnElement.className = 'cat-btn bg-emerald-800 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shadow-xs transition';
-            filterListings();
-        }
-
-        function filterListings() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const state = document.getElementById('stateFilter').value;
-            const district = document.getElementById('districtFilter').value;
-            const talukQuery = document.getElementById('talukInput').value.toLowerCase().trim();
-            const radius = document.getElementById('radiusFilter').value;
-
-            const filtered = allListings.filter(item => {
-                const matchCat = currentCategory === 'all' || item.category === currentCategory;
-                const matchState = state === 'all' || item.state === state;
-                const matchDist = district === 'all' || item.district.toLowerCase() === district.toLowerCase();
-                const matchTaluk = !talukQuery || item.taluk.toLowerCase().includes(talukQuery) || item.district.toLowerCase().includes(talukQuery);
-                const itemDist = item.distance || 1;
-                const matchRadius = radius === 'all' || itemDist <= parseFloat(radius);
-
-                const matchSearch =
-                    item.title.toLowerCase().includes(search) ||
-                    (item.desc && item.desc.toLowerCase().includes(search)) ||
-                    item.seller.toLowerCase().includes(search) ||
-                    item.taluk.toLowerCase().includes(search) ||
-                    item.district.toLowerCase().includes(search) ||
-                    item.state.toLowerCase().includes(search);
-
-                return matchCat && matchState && matchDist && matchTaluk && matchRadius && matchSearch;
-            });
-
-            renderListings(filtered);
-        }
-
-        function openModal(planType = 'free') {
-            const modal = document.getElementById('addModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.getElementsByName('adPlan').forEach(r => { if (r.value === planType) r.checked = true; });
-            toggleUpiSection(planType === 'featured');
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('addModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function toggleUpiSection(show) {
-            const box = document.getElementById('upiPaymentBox');
-            const utrInput = document.getElementById('upiRefInput');
-            if (show) {
-                box.classList.remove('hidden');
-                utrInput.setAttribute('required', 'true');
-            } else {
-                box.classList.add('hidden');
-                utrInput.removeAttribute('required');
-            }
-        }
-
-        function selectPremiumPlan(amount, label, btnElement) {
-            selectedPlanAmount = amount;
-            document.getElementById('displayPayAmount').innerText = `₹${amount}`;
-            const upiUri = `upi://pay?pa=${ADMIN_UPI}&pn=NammaGrama&am=${amount}&cu=INR`;
-            document.getElementById('directUpiPayBtn').href = upiUri;
-            document.getElementById('upiQrImage').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(upiUri)}`;
-
-            document.querySelectorAll('.plan-amt-btn').forEach(btn => {
-                btn.className = 'plan-amt-btn bg-white border border-amber-300 text-amber-900 font-semibold py-1.5 px-2 rounded-lg text-xs';
-            });
-            btnElement.className = 'plan-amt-btn bg-amber-600 text-white font-bold py-1.5 px-2 rounded-lg text-xs';
-        }
-
-        function copyUpiId() {
-            navigator.clipboard.writeText(ADMIN_UPI).then(() => showToast(`UPI ID (${ADMIN_UPI}) ಕಾಪಿ ಆಗಿದೆ!`));
-        }
-
-        function addNewListing(e) {
-            e.preventDefault();
-            const now = Date.now();
-            if (now - lastPostTimestamp < 60000) {
-                showToast("ದಯವಿಟ್ಟು 1 ನಿಮಿಷ ಕಾದು ನಂತರ ಮತ್ತೊಂದು ಪೋಸ್ಟ್ ಹಾಕಿ!");
-                return;
-            }
-
-            const category = document.getElementById('itemCategory').value;
-            const title = document.getElementById('itemTitle').value.trim();
-            const price = document.getElementById('itemPrice').value.trim();
-            const seller = document.getElementById('sellerName').value.trim();
-            const state = document.getElementById('itemState').value;
-            const district = document.getElementById('itemDistrict').value.trim();
-            const taluk = document.getElementById('itemTaluk').value.trim();
-            const phone = document.getElementById('sellerPhone').value.trim();
-            const distance = parseFloat(document.getElementById('itemDistance').value);
-            const desc = document.getElementById('itemDesc').value.trim();
-            const isFeatured = document.querySelector('input[name="adPlan"]:checked').value === 'featured';
-            const utrRef = document.getElementById('upiRefInput').value.trim();
-
-            const errorMsg = isAbusiveOrFake(title, desc, phone, seller);
-            if (errorMsg) {
-                showToast(errorMsg);
-                return;
-            }
-
-            if (isFeatured && !/^\d{12}$/.test(utrRef)) {
-                showToast("ಪ್ರೀಮಿಯಂ ಪ್ಲಾನ್‌ಗೆ ಸರಿಯಾದ 12 ಅಂಕಿಯ UPI UTR ಸಂಖ್ಯೆ ನಮೂದಿಸಿ!");
-                return;
-            }
-
-            const defaultImages = {
-                nursery: 'https://images.unsplash.com/photo-1598512752271-33f913a5af13?auto=format&fit=crop&w=600&q=80',
-                livestock: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=600&q=80',
-                produce: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80',
-                services: 'https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c18?auto=format&fit=crop&w=600&q=80'
-            };
-
-            const newItem = {
-                id: 'user-' + now,
-                category,
-                title,
-                price: price.startsWith('₹') ? price : `₹${price}`,
-                seller,
-                phone,
-                state,
-                district,
-                taluk,
-                distance,
-                desc,
-                featured: isFeatured,
-                utr: utrRef || 'FREE',
-                image: defaultImages[category]
-            };
-
-            pendingListings.unshift(newItem);
-            try { localStorage.setItem('nammagrama_india_pending', JSON.stringify(pendingListings)); } catch (err) {}
-
-            lastPostTimestamp = now;
-            updatePendingBadge();
-            closeModal();
-            document.getElementById('listingForm').reset();
-            toggleUpiSection(false);
-            showToast("ನಿಮ್ಮ ಪೋಸ್ಟ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ! ಅಡ್ಮಿನ್ ಅನುಮೋದನೆಯ ನಂತರ ಲೈವ್ ಆಗುತ್ತದೆ.");
-        }
-
-        function reportListing(title, seller, phone) {
-            const reportMsg = encodeURIComponent(`⚠️ ದೂರು (Report Misuse) - ನಮ್ಮ ಗ್ರಾಮ All India:\n\nಜಾಹೀರಾತು: ${title}\nಮಾರಾಟಗಾರ: ${seller} (${phone})\n\nಈ ಪೋಸ್ಟ್ ಪರಿಶೀಲಿಸಿ.`);
-            window.open(`https://wa.me/919591649831?text=${reportMsg}`, '_blank');
-        }
-
-        function openAdminModal() {
-            const modal = document.getElementById('adminModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.getElementById('adminPinSection').classList.remove('hidden');
-            document.getElementById('adminDashboardSection').classList.add('hidden');
-            document.getElementById('adminPinInput').value = '';
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById('adminModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function verifyAdminPin() {
-            if (document.getElementById('adminPinInput').value === ADMIN_PIN) {
-                document.getElementById('adminPinSection').classList.add('hidden');
-                document.getElementById('adminDashboardSection').classList.remove('hidden');
-                renderAdminLists();
-            } else {
-                showToast("ತಪ್ಪು ಅಡ್ಮಿನ್ ಪಿನ್ (Wrong PIN)!");
-            }
-        }
-
-        function renderAdminLists() {
-            const pendingContainer = document.getElementById('pendingListContainer');
-            const liveContainer = document.getElementById('liveManageContainer');
-
-            if (pendingListings.length === 0) {
-                pendingContainer.innerHTML = '<p class="text-xs text-gray-500 bg-gray-50 p-3 rounded-lg">ಯಾವುದೇ ಹೊಸ ಪೋಸ್ಟ್‌ಗಳು ಬಾಕಿ ಇಲ್ಲ.</p>';
-            } else {
-                pendingContainer.innerHTML = pendingListings.map((item, idx) => `
-                    <div class="border border-amber-300 bg-amber-50/50 rounded-xl p-3 text-xs space-y-1.5">
-                        <div class="font-bold text-gray-900">${escapeHtml(item.title)} (${escapeHtml(item.price)})</div>
-                        <div class="text-gray-600">${escapeHtml(item.seller)} | ${escapeHtml(item.phone)} | ${escapeHtml(item.taluk)}, ${escapeHtml(item.district)} (${escapeHtml(item.state)})</div>
-                        <div class="flex gap-2 pt-1">
-                            <button onclick="approvePending(${idx})" class="bg-emerald-600 text-white font-bold px-3 py-1 rounded-lg">✅ Approve</button>
-                            <button onclick="rejectPending(${idx})" class="bg-red-600 text-white font-bold px-3 py-1 rounded-lg">❌ Reject</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-
-            liveContainer.innerHTML = allListings.map((item, idx) => `
-                <div class="border border-gray-200 rounded-lg p-2.5 text-xs flex items-center justify-between gap-2">
-                    <div class="truncate">
-                        <span class="font-bold text-gray-800">${escapeHtml(item.title)}</span>
-                        <span class="text-gray-500 block">${escapeHtml(item.district)}, ${escapeHtml(item.state)} - ${escapeHtml(item.phone)}</span>
-                    </div>
-                    <button onclick="deleteLiveItem(${idx})" class="bg-red-100 text-red-700 font-bold px-2.5 py-1 rounded-lg shrink-0">Delete</button>
-                </div>
-            `).join('');
-        }
-
-        function approvePending(index) {
-            const approvedItem = pendingListings.splice(index, 1)[0];
-            allListings.unshift(approvedItem);
-            try {
-                localStorage.setItem('nammagrama_india_pending', JSON.stringify(pendingListings));
-                localStorage.setItem('nammagrama_india_listings', JSON.stringify(allListings.filter(i => i.id.startsWith('user-'))));
-            } catch (e) {}
-            updatePendingBadge();
-            renderAdminLists();
-            filterListings();
-            showToast("ಪೋಸ್ಟ್ ಅನುಮೋದಿಸಲಾಗಿದೆ (Approved)!");
-        }
-
-        function rejectPending(index) {
-            pendingListings.splice(index, 1);
-            try { localStorage.setItem('nammagrama_india_pending', JSON.stringify(pendingListings)); } catch (e) {}
-            updatePendingBadge();
-            renderAdminLists();
-            showToast("ಪೋಸ್ಟ್ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ!");
-        }
-
-        function deleteLiveItem(index) {
-            allListings.splice(index, 1);
-            try { localStorage.setItem('nammagrama_india_listings', JSON.stringify(allListings.filter(i => i.id.startsWith('user-')))); } catch (e) {}
-            renderAdminLists();
-            filterListings();
-            showToast("ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ!");
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastMsg').innerText = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3500);
-        }
-
-        renderListings(allListings);
-    </script>
-</body>
-</html>
-
+            <div class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-16 gap-1.5 text-center">
+                <button onclick="setCategory('all', this)" class="cat-tile active-tile bg-emerald-800 text-white p-2 rounded-xl flex flex-col items-center justify-center gap-1 transition shadow-xs">
+                    <span class="text-base">🇮🇳</span>
+                    <span class="text-[10px] font-bold leading-tight">ಎಲ್ಲಾ (All)</span>
+                </button>
+                <button onclick="setCategory('education', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
+                    <span class="text-base">📚</span>
+                    <span class="text-[10px] font-bold leading-tight">ಶಾಲೆ-ಕಾಲೇಜು ಪುಸ್ತಕ & ಸ್ಟೇಷನರಿ</span>
+                </button>
+                <button onclick="setCategory('xerox_print', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
+                    <span class="text-base">🖨️</span>
+                    <span class="text-[10px] font-bold leading-tight">ಪ್ರಿಂಟರ್, ಜೆರಾಕ್ಸ್ & ಕಾಲೇಜ್ ID</span>
+                </button>
+                <button onclick="setCategory('jobs', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
+                    <span class="text-base">💼</span>
+                    <span class="text-[10px] font-bold leading-tight">ಉದ್ಯೋಗ & ಕೆಲಸಗಾರರು (Jobs)</span>
+                </button>
+                <button onclick="setCategory('realestate', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-center justify-center gap-1 border border-emerald-200 transition">
+                    <span class="text-base">🏡</span>
+                    <span class="text-[10px] font-bold leading-tight">ಮನೆ ಬಾಡಿಗೆ & ಜಮೀನು ಮಾರಾಟ</span>
+                </button>
+                <button onclick="setCategory('petrol', this)" class="cat-tile bg-emerald-50 hover:bg-emerald-100 text-gray-800 p-2 rounded-xl flex flex-col items-ce
