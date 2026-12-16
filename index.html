@@ -11,6 +11,11 @@
     <meta name="theme-color" content="#064e3b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
+    <link id="dynamicManifestLink" rel="manifest" href="">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;700;900&family=Noto+Sans+Telugu:wght@400;700;900&family=Noto+Sans+Tamil:wght@400;700;900&family=Noto+Sans+Malayalam:wght@400;700;900&family=Noto+Sans+Gujarati:wght@400;700;900&family=Noto+Sans+Bengali:wght@400;700;900&family=Noto+Sans+Gurmukhi:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -22,6 +27,27 @@
     </style>
 </head>
 <body class="text-slate-800 pb-24">
+
+    <!-- Auto Download / Install App Top Banner -->
+    <div id="installAppTopBar" class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-emerald-950 border-b border-amber-500/50">
+        <div class="max-w-5xl mx-auto px-3 py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-emerald-950 text-amber-300 flex items-center justify-center text-xs shrink-0 shadow">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </span>
+                <div class="min-w-0">
+                    <div class="text-[11px] font-black leading-tight truncate">📲 Download Namma Grama App (Free)</div>
+                    <div class="text-[9px] font-bold text-emerald-900 truncate">Install on Mobile • Fast & Play Store Ready</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="triggerAppInstall()" class="bg-emerald-950 hover:bg-emerald-900 text-amber-300 text-[11px] font-black px-3 py-1.5 rounded-xl shadow flex items-center gap-1">
+                    <i class="fa-solid fa-download"></i> Install App
+                </button>
+                <button type="button" onclick="document.getElementById('installAppTopBar').classList.add('hidden')" class="text-emerald-950/70 hover:text-emerald-950 text-xs font-black px-1">✕</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Top Smart Header & 10-Language Switcher -->
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-green-800 text-white sticky top-0 z-40 shadow-lg border-b-2 border-amber-400/60">
@@ -242,6 +268,26 @@
             </button>
         </div>
     </nav>
+
+    <!-- 0. INSTALL APP MODAL (FOR BROWSERS WITHOUT NATIVE PROMPT & PLAY STORE INFO) -->
+    <div id="installHelpModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 space-y-3 shadow-2xl text-xs">
+            <div class="flex items-center justify-between border-b pb-2.5">
+                <h3 class="text-base font-black text-emerald-950">📲 Install Namma Grama App</h3>
+                <button type="button" onclick="closeModal('installHelpModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2 text-slate-800">
+                <div class="font-black text-emerald-950 text-sm">1. Instant Mobile App Install (Free ₹0):</div>
+                <p><strong>Android (Chrome):</strong> Tap the <strong>⋮ (3 dots)</strong> at top right ➔ Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
+                <p><strong>iPhone (Safari):</strong> Tap <strong>Share (⬆)</strong> ➔ Tap <strong>"Add to Home Screen"</strong>.</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 space-y-1.5 text-amber-950">
+                <div class="font-black text-sm">2. Google Play Store & APK:</div>
+                <p>This app is 100% <strong>PWA & Google Play Store (TWA)</strong> ready. You can also generate a Play Store AAB/APK file for free at <strong>pwabuilder.com</strong> using <code>https://nammagrama.vercel.app</code>.</p>
+            </div>
+            <button type="button" onclick="closeModal('installHelpModal')" class="w-full bg-emerald-800 text-white font-black py-2.5 rounded-xl">OK, Got It</button>
+        </div>
+    </div>
 
     <!-- 1. CREATE POST MODAL -->
     <div id="postModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -520,6 +566,76 @@
     <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-black px-4 py-2.5 rounded-full shadow-xl z-50"></div>
 
     <script>
+        // PWA Manifest & Service Worker Setup (Enables Auto Install Prompt & Google Play Store TWA/PWABuilder)
+        let deferredInstallPrompt = null;
+
+        (function setupPWAAndPlayStoreReadiness() {
+            try {
+                const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E";
+                const manifestObj = {
+                    name: "ನಮ್ಮ ಗ್ರಾಮ • Namma Grama",
+                    short_name: "Namma Grama",
+                    description: "Our Village, Our Pride — Local Business, Services, Farming, Transport & Jobs.",
+                    start_url: window.location.origin + "/",
+                    scope: "/",
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#064e3b",
+                    theme_color: "#064e3b",
+                    categories: ["business", "shopping", "lifestyle"],
+                    icons: [
+                        { src: svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                        { src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                document.getElementById('dynamicManifestLink').href = URL.createObjectURL(manifestBlob);
+
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+                        self.addEventListener('install', e => self.skipWaiting());
+                        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                        self.addEventListener('fetch', e => {});
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (e) {}
+
+            // Hide top install bar if already running as installed standalone app
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+                const bar = document.getElementById('installAppTopBar');
+                if (bar) bar.classList.add('hidden');
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const bar = document.getElementById('installAppTopBar');
+            if (bar) bar.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const bar = document.getElementById('installAppTopBar');
+            if (bar) bar.classList.add('hidden');
+            showToast('🎉 Namma Grama App Installed!');
+        });
+
+        async function triggerAppInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    document.getElementById('installAppTopBar').classList.add('hidden');
+                }
+            } else {
+                document.getElementById('installHelpModal').classList.remove('hidden');
+            }
+        }
+
         const ADMIN_PIN = '9831';
         const STORAGE_LISTINGS = 'nammagrama_v5_clean_listings';
         const STORAGE_PROFILE = 'nammagrama_user_profile';
