@@ -1,0 +1,26 @@
+{
+  "name": "ನಮ್ಮ ಗ್ರಾಮ • Namma Grama",
+  "short_name": "Namma Grama",
+  "description": "Our Village, Our Pride — Local Business, Services, Farming, Transport & Jobs.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "categories": ["business", "shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
