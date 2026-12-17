@@ -407,6 +407,7 @@
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-2">
                             <div class="text-[11px] font-black text-slate-800">📷 Scan QR / Barcode to Pay ₹<span id="premQrAmountLabel">49</span></div>
                             <img id="premiumQrImg" src="" alt="UPI QR Code" class="w-40 h-40 mx-auto rounded-xl border border-slate-300 bg-white p-1 shadow-sm">
+                            <div class="text-[10px] font-bold text-emerald-800">Karnataka Bank • Primary UPI: <span class="font-black">chethanps1@ybl</span></div>
                             <div class="flex items-center justify-center gap-2 pt-1">
                                 <a id="premiumUpiPayBtn" href="#" class="bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-black px-3 py-2 rounded-xl shadow flex items-center gap-1">
                                     <i class="fa-solid fa-indian-rupee-sign"></i> Pay via UPI App
@@ -417,24 +418,7 @@
                             </div>
                         </div>
 
-                        <!-- Bank Transfer Details -->
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-1 text-left">
-                            <div class="text-[11px] font-black text-emerald-950 flex items-center gap-1">
-                                <i class="fa-solid fa-building-columns"></i> Bank Transfer (ಬ್ಯಾಂಕ್ ಟ್ರಾನ್ಸ್‌ಫರ್):
-                            </div>
-                            <div class="text-[11px] text-slate-800"><strong>Account Name:</strong> Chethan PS (Namma Grama)</div>
-                            <div class="text-[11px] text-slate-800"><strong>Bank:</strong> State Bank of India / Canara Bank</div>
-                            <div class="flex items-center justify-between gap-2 text-[11px]">
-                                <span><strong>A/C No:</strong> <span id="bankAcText" class="font-mono font-bold">REPLACE_WITH_AC_NO</span></span>
-                                <button type="button" onclick="copyText('REPLACE_WITH_AC_NO', 'Account No')" class="bg-white border border-emerald-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
-                            </div>
-                            <div class="flex items-center justify-between gap-2 text-[11px]">
-                                <span><strong>IFSC:</strong> <span id="bankIfscText" class="font-mono font-bold">REPLACE_IFSC</span></span>
-                                <button type="button" onclick="copyText('REPLACE_IFSC', 'IFSC Code')" class="bg-white border border-emerald-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
-                            </div>
-                        </div>
-
-                        <input type="text" id="premiumUtrInput" placeholder="Enter 12-digit UPI UTR / Bank Ref ID *" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 font-bold">
+                        <input type="text" id="premiumUtrInput" placeholder="Enter 12-digit UPI UTR / Ref ID *" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 font-bold">
                     </div>
                 </div>
 
@@ -613,45 +597,30 @@
                     <div class="text-[11px] font-bold text-slate-800">UPI ID: <span class="font-black">chethanps1@ybl</span></div>
                     <div class="flex items-center justify-center gap-2">
                         <a id="bannerUpiPayBtn" href="#" class="bg-purple-800 hover:bg-purple-900 text-white text-[11px] font-black px-3 py-2 rounded-xl shadow flex items-center gap-1">
+                <!-- QR / Barcode Scanner (UPI Only) -->
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-center space-y-2">
+                    <div class="text-[11px] font-black text-amber-950">📷 Scan QR / Barcode to Pay ₹<span id="banQrAmountLabel">49</span></div>
+                    <img id="bannerQrImg" src="" alt="Banner UPI QR Code" class="w-40 h-40 mx-auto rounded-xl border border-amber-300 bg-white p-1 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-800">Karnataka Bank • UPI ID: <span class="font-black">chethanps1@ybl</span></div>
+                    <div class="flex items-center justify-center gap-2">
+                        <a id="bannerUpiPayBtn" href="#" class="bg-purple-800 hover:bg-purple-900 text-white text-[11px] font-black px-3 py-2 rounded-xl shadow flex items-center gap-1">
                             <i class="fa-solid fa-indian-rupee-sign"></i> Pay via UPI App
                         </a>
                         <button type="button" onclick="copyUpiId()" class="bg-white border border-amber-300 text-slate-800 text-[11px] font-black px-2.5 py-2 rounded-xl">
                             Copy UPI
                         </button>
                     </div>
-
-                    <!-- Bank Transfer Details -->
-                    <div class="bg-white border border-purple-200 rounded-xl p-2.5 space-y-1 text-left">
-                        <div class="text-[11px] font-black text-purple-950 flex items-center gap-1">
-                            <i class="fa-solid fa-building-columns"></i> Bank Transfer (ಬ್ಯಾಂಕ್ ಟ್ರಾನ್ಸ್‌ಫರ್):
-                        </div>
-                        <div class="text-[11px] text-slate-800"><strong>Account Name:</strong> Chethan PS (Namma Grama)</div>
-                        <div class="text-[11px] text-slate-800"><strong>Bank:</strong> State Bank of India / Canara Bank</div>
-                        <div class="flex items-center justify-between gap-2 text-[11px]">
-                            <span><strong>A/C No:</strong> <span class="font-mono font-bold">REPLACE_WITH_AC_NO</span></span>
-                            <button type="button" onclick="copyText('REPLACE_WITH_AC_NO', 'Account No')" class="bg-purple-50 border border-purple-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 text-[11px]">
-                            <span><strong>IFSC:</strong> <span class="font-mono font-bold">REPLACE_IFSC</span></span>
-                            <button type="button" onclick="copyText('REPLACE_IFSC', 'IFSC Code')" class="bg-purple-50 border border-purple-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
-                        </div>
-                    </div>
-
-                    <input type="text" id="banUtrInput" required placeholder="Enter 12-digit UPI UTR / Bank Ref ID *" class="w-full mt-1 border border-slate-300 rounded-lg px-2.5 py-2 bg-white font-bold">
+                    <input type="text" id="banUtrInput" required placeholder="Enter 12-digit UPI UTR / Ref ID *" class="w-full mt-1 border border-slate-300 rounded-lg px-2.5 py-2 bg-white font-bold">
                 </div>
-
-                <button type="submit" class="w-full bg-purple-800 hover:bg-purple-900 text-white font-black py-3 rounded-xl text-sm">
-                    🚀 Publish Live Banner
-                </button>
             </form>
         </div>
     </div>
 
-    <!-- 5. WALLET MODAL -->
+    <!-- 5. WALLET MODAL WITH WITHDRAW TO BANK / UPI -->
     <div id="walletModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 space-y-3 shadow-2xl text-xs">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between border-b pb-2.5">
-                <h3 class="text-base font-black text-emerald-950">💰 Wallet & Referral Cashback</h3>
+                <h3 class="text-base font-black text-emerald-950">💰 Wallet & Withdraw (ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್)</h3>
                 <button type="button" onclick="closeModal('walletModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
             </div>
             <div class="bg-gradient-to-r from-emerald-900 to-green-700 text-white rounded-2xl p-4 text-center">
@@ -659,6 +628,23 @@
                 <div class="text-3xl font-black text-amber-300 mt-1">₹<span id="modalWalletBalance">0</span></div>
                 <div class="text-[10px] text-emerald-100 mt-1">1 Mobile Number = 1 Time ₹20 OTP Cashback</div>
             </div>
+
+            <!-- Withdraw Cashback to User Bank / UPI -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 space-y-2">
+                <div class="font-black text-indigo-950 flex items-center gap-1.5">
+                    <i class="fa-solid fa-building-columns text-indigo-700"></i> Withdraw to Bank / UPI (ಬ್ಯಾಂಕ್‌ಗೆ ಹಣ ಪಡೆಯಿರಿ)
+                </div>
+                <form onsubmit="submitWithdrawRequest(event)" class="space-y-2">
+                    <input type="number" id="wdAmountInput" min="20" required placeholder="Amount ₹ (ಕನಿಷ್ಠ ₹20)" class="w-full border border-indigo-200 rounded-xl px-3 py-2 bg-white font-bold">
+                    <input type="text" id="wdNameInput" required placeholder="Your Account Holder Name *" class="w-full border border-indigo-200 rounded-xl px-3 py-2 bg-white font-semibold">
+                    <input type="text" id="wdUpiOrBankInput" required placeholder="Your UPI ID (e.g. name@ybl) OR Bank A/C & IFSC *" class="w-full border border-indigo-200 rounded-xl px-3 py-2 bg-white font-semibold">
+                    <button type="submit" class="w-full bg-indigo-700 hover:bg-indigo-800 text-white font-black py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-paper-plane"></i> Request Withdraw (ವಿಥ್ಡ್ರಾ ಮಾಡಿ)
+                    </button>
+                </form>
+                <div id="withdrawHistoryBox" class="space-y-1 pt-1 text-[10px] text-slate-600"></div>
+            </div>
+
             <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 space-y-2">
                 <div id="referralLinkBox" class="bg-white border border-slate-300 rounded-xl p-2 text-[11px] font-mono break-all text-slate-800"></div>
                 <button type="button" onclick="shareReferralWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-2.5 rounded-xl flex items-center justify-center gap-1.5">
@@ -1262,50 +1248,50 @@
         }
         function fillProfileAddressViaGPS() { showToast('📍 Detecting GPS...'); }
         function detectUserGPS(notify) { if (notify) showToast('📍 GPS updated!'); }
-        function saveProfileSettings() {
-            const p = getUserProfile();
-            p.name = document.getElementById('profNameInput').value.trim();
-            p.dob = document.getElementById('profDobInput').value;
-            p.gender = document.getElementById('profGenderInput').value;
-            p.state = document.getElementById('profStateInput').value.trim();
-            p.district = document.getElementById('profDistrictInput').value.trim();
-            p.taluk = document.getElementById('profTalukInput').value.trim();
-            saveUserProfileObj(p);
-            closeModal('profileModal');
-            showToast('✅ Profile, DOB & Gender Saved!');
+        function openWalletModal() {
+            syncProfileUI();
+            renderWithdrawHistory();
+            document.getElementById('walletModal').classList.remove('hidden');
         }
 
-        function openBannerModal() {
-            selectedBannerPhotoData = '';
-            document.getElementById('banPhotoPreview').classList.add('hidden');
-            updateBannerQR();
-            document.getElementById('bannerModal').classList.remove('hidden');
-        }
-        function handleBannerPhotoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => { selectedBannerPhotoData = e.target.result; const img = document.getElementById('banPhotoPreview'); img.src = selectedBannerPhotoData; img.classList.remove('hidden'); };
-            reader.readAsDataURL(file);
-        }
-        function submitBannerAd(event) {
+        function submitWithdrawRequest(event) {
             event.preventDefault();
-            if (!selectedBannerPhotoData) { showToast('⚠️ Upload banner photo!'); return; }
-            localStorage.setItem(STORAGE_BANNER, JSON.stringify({
-                shop: document.getElementById('banShopInput').value.trim(),
-                offer: document.getElementById('banOfferInput').value.trim(),
-                phone: document.getElementById('banPhoneInput').value.trim(),
-                village: document.getElementById('banVillageInput').value.trim(),
-                photo: selectedBannerPhotoData,
-                plan: document.getElementById('banPlanSelect').value,
-                utr: document.getElementById('banUtrInput').value.trim()
-            }));
-            loadBanner();
-            closeModal('bannerModal');
-            showToast('🎉 Banner is LIVE!');
+            const p = getUserProfile();
+            const balance = Number(p.wallet || 0);
+            const amt = Number(document.getElementById('wdAmountInput').value || 0);
+            const holderName = document.getElementById('wdNameInput').value.trim();
+            const target = document.getElementById('wdUpiOrBankInput').value.trim();
+
+            if (amt < 20) { showToast('⚠️ ಕನಿಷ್ಠ ₹20 ವಿಥ್ಡ್ರಾ ಮಾಡಬಹುದು!'); return; }
+            if (amt > balance) { showToast(`⚠️ ನಿಮ್ಮ Wallet ನಲ್ಲಿ ಕೇವಲ ₹${balance} ಮಾತ್ರ ಇದೆ!`); return; }
+
+            p.wallet = balance - amt;
+            p.withdrawRequests = p.withdrawRequests || [];
+            const reqObj = { id: 'WD' + Date.now().toString().slice(-5), amount: amt, name: holderName, target, date: new Date().toLocaleDateString('en-IN'), status: 'Pending' };
+            p.withdrawRequests.unshift(reqObj);
+            saveUserProfileObj(p);
+
+            document.getElementById('wdAmountInput').value = '';
+            renderWithdrawHistory();
+            showToast(`✅ ₹${amt} Withdraw Request ಕಳುಹಿಸಲಾಗಿದೆ!`);
+
+            // Open WhatsApp to notify Owner directly
+            const waText = `ನಮಸ್ಕಾರ, ನನ್ನ Namma Grama Wallet ನಿಂದ ₹${amt} Withdraw ಮಾಡಬೇಕು.\nಹೆಸರು: ${holderName}\nಮೊಬೈಲ್: ${p.phone || 'N/A'}\nUPI / Bank: ${target}\nRef: ${reqObj.id}`;
+            window.open(`https://wa.me/919591649831?text=${encodeURIComponent(waText)}`, '_blank');
         }
 
-        function openWalletModal() { syncProfileUI(); document.getElementById('walletModal').classList.remove('hidden'); }
+        function renderWithdrawHistory() {
+            const p = getUserProfile();
+            const box = document.getElementById('withdrawHistoryBox');
+            if (!box) return;
+            const list = p.withdrawRequests || [];
+            if (list.length === 0) {
+                box.innerHTML = '';
+                return;
+            }
+            box.innerHTML = `<div class="font-black text-indigo-950 pt-1">Recent Requests:</div>` +
+                list.slice(0, 3).map(r => `<div class="bg-white border border-indigo-100 rounded-lg px-2 py-1 flex justify-between"><span>₹${r.amount} → ${escapeHtml(r.target)}</span><span class="font-black text-amber-700">${r.status}</span></div>`).join('');
+        }
         function shareReferralWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent('ನಮ್ಮ ಗ್ರಾಮ • Namma Grama — https://nammagrama.vercel.app')}`, '_blank'); }
         function openAIModal() { document.getElementById('aiModal').classList.remove('hidden'); }
         function handleAIQuery(q) {
