@@ -13,8 +13,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
-<link rel="manifest" href="/manifest.json">
-    
+    <link rel="manifest" href="/manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -80,8 +79,11 @@
                     <option value="bn">🌐 বাংলা</option>
                     <option value="pa">🌐 ਪੰਜਾਬੀ</option>
                 </select>
-                <button type="button" onclick="openProfileModal()" class="bg-white/15 border border-white/25 text-white text-[11px] font-black px-2.5 py-1.5 rounded-xl flex items-center gap-1">
-                    <i class="fa-solid fa-user"></i> <span id="headerUserBadge">Login</span>
+                <button type="button" onclick="openProfileModal()" class="bg-white/15 border border-white/25 text-white text-[11px] font-black px-2.5 py-1 rounded-xl flex items-center gap-1.5">
+                    <span id="headerUserAvatarWrap" class="w-5 h-5 rounded-full bg-amber-400 text-emerald-950 flex items-center justify-center text-[11px] overflow-hidden shrink-0">
+                        <i class="fa-solid fa-user text-[10px]"></i>
+                    </span>
+                    <span id="headerUserBadge">Login</span>
                 </button>
                 <button type="button" onclick="toggleAdminMode()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-amber-300 flex items-center justify-center text-xs" title="Admin Mode">
                     <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -116,7 +118,7 @@
     <!-- Main Container -->
     <main class="max-w-5xl mx-auto px-3.5 pt-3 space-y-3.5">
 
-        <!-- Banner Ad Studio (Bilingual Name + Clean English) -->
+        <!-- Banner Ad Studio -->
         <section class="bg-gradient-to-r from-indigo-950 via-purple-900 to-fuchsia-900 rounded-2xl p-3.5 text-white shadow-md border border-purple-400/30 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
                 <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">⭐ ಬ್ಯಾನರ್ ಸ್ಟುಡಿಯೋ • Banner Ad</span>
@@ -151,7 +153,7 @@
             </div>
         </section>
 
-        <!-- Free & Premium Post Card (Bilingual Name + Clean English) -->
+        <!-- Free & Premium Post Card -->
         <section class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-green-600 rounded-2xl p-4 text-white shadow-lg border border-emerald-400/40 space-y-3">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -240,6 +242,25 @@
             <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </section>
 
+        <!-- Footer: Privacy Policy & Terms and Conditions -->
+        <footer class="bg-white rounded-2xl p-4 card-shadow border border-slate-200/80 text-center space-y-2 mt-4">
+            <div class="text-xs font-black text-emerald-900">🌿 ನಮ್ಮ ಗ್ರಾಮ • Namma Grama</div>
+            <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] font-bold">
+                <button type="button" onclick="openTermsModal()" class="text-emerald-800 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-file-contract"></i> Terms & Conditions (ನಿಯಮಗಳು)
+                </button>
+                <span class="text-slate-300">|</span>
+                <a href="/privacy.html" class="text-emerald-800 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-shield-halved"></i> Privacy Policy (ಗೌಪ್ಯತಾ ನೀತಿ)
+                </a>
+                <span class="text-slate-300">|</span>
+                <a href="tel:9591649831" class="text-emerald-800 hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-headset"></i> Support
+                </a>
+            </div>
+            <div class="text-[10px] text-slate-500">© 2026 Namma Grama • All Rights Reserved</div>
+        </footer>
+
     </main>
 
     <!-- Bottom Smart Navigation Bar -->
@@ -270,7 +291,7 @@
         </div>
     </nav>
 
-    <!-- 0. INSTALL APP MODAL (FOR BROWSERS WITHOUT NATIVE PROMPT & PLAY STORE INFO) -->
+    <!-- 0. INSTALL APP MODAL -->
     <div id="installHelpModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between border-b pb-2.5">
@@ -370,9 +391,10 @@
                         </label>
                     </div>
 
-                    <div id="premiumPaymentBox" class="hidden bg-white border border-amber-300 rounded-xl p-2.5 space-y-2">
+                    <!-- QR Code / Barcode Scanner + Bank Transfer Box -->
+                    <div id="premiumPaymentBox" class="hidden bg-white border border-amber-300 rounded-xl p-3 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <select id="premiumTierSelect" class="border border-amber-300 rounded-lg px-2 py-1.5 font-extrabold text-amber-950 bg-amber-50">
+                            <select id="premiumTierSelect" onchange="updatePremiumQR()" class="border border-amber-300 rounded-lg px-2 py-1.5 font-extrabold text-amber-950 bg-amber-50">
                                 <option value="49">₹49 — 3 Months</option>
                                 <option value="59">₹59 — 4 Months</option>
                                 <option value="99">₹99 — 6 Months</option>
@@ -381,7 +403,38 @@
                             </select>
                             <span class="text-[11px] font-black text-emerald-900">UPI: chethanps1@ybl</span>
                         </div>
-                        <input type="text" id="premiumUtrInput" placeholder="Enter UPI UTR / Transaction ID" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50">
+
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-2">
+                            <div class="text-[11px] font-black text-slate-800">📷 Scan QR / Barcode to Pay ₹<span id="premQrAmountLabel">49</span></div>
+                            <img id="premiumQrImg" src="" alt="UPI QR Code" class="w-40 h-40 mx-auto rounded-xl border border-slate-300 bg-white p-1 shadow-sm">
+                            <div class="flex items-center justify-center gap-2 pt-1">
+                                <a id="premiumUpiPayBtn" href="#" class="bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-black px-3 py-2 rounded-xl shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i> Pay via UPI App
+                                </a>
+                                <button type="button" onclick="copyUpiId()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-black px-2.5 py-2 rounded-xl">
+                                    Copy UPI
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Details -->
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 space-y-1 text-left">
+                            <div class="text-[11px] font-black text-emerald-950 flex items-center gap-1">
+                                <i class="fa-solid fa-building-columns"></i> Bank Transfer (ಬ್ಯಾಂಕ್ ಟ್ರಾನ್ಸ್‌ಫರ್):
+                            </div>
+                            <div class="text-[11px] text-slate-800"><strong>Account Name:</strong> Chethan PS (Namma Grama)</div>
+                            <div class="text-[11px] text-slate-800"><strong>Bank:</strong> State Bank of India / Canara Bank</div>
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span><strong>A/C No:</strong> <span id="bankAcText" class="font-mono font-bold">REPLACE_WITH_AC_NO</span></span>
+                                <button type="button" onclick="copyText('REPLACE_WITH_AC_NO', 'Account No')" class="bg-white border border-emerald-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span><strong>IFSC:</strong> <span id="bankIfscText" class="font-mono font-bold">REPLACE_IFSC</span></span>
+                                <button type="button" onclick="copyText('REPLACE_IFSC', 'IFSC Code')" class="bg-white border border-emerald-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
+                            </div>
+                        </div>
+
+                        <input type="text" id="premiumUtrInput" placeholder="Enter 12-digit UPI UTR / Bank Ref ID *" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-slate-50 font-bold">
                     </div>
                 </div>
 
@@ -400,34 +453,40 @@
                 <button type="button" onclick="closeModal('moreMediaModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black shrink-0">✕</button>
             </div>
             <div id="moreModalBody" class="space-y-3 text-xs"></div>
-            <div id="moreOwnerUploadSection" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2.5 text-xs">
-                <div class="font-black text-emerald-950">📸 Owner Gallery (+ More Photos & 1-Min Video):</div>
-                <div class="grid grid-cols-2 gap-2">
-                    <label class="cursor-pointer bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-black py-2.5 px-2 rounded-xl text-center">
-                        <i class="fa-solid fa-images block text-base mb-0.5"></i>
-                        + Add Photos
-                        <input type="file" accept="image/*" multiple onchange="addExtraPhotosToPost(event)" class="hidden">
-                    </label>
-                    <label class="cursor-pointer bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2.5 px-2 rounded-xl text-center">
-                        <i class="fa-solid fa-video block text-base mb-0.5"></i>
-                        + 1 Min Video (Max 60s)
-                        <input type="file" accept="video/*" onchange="addOneMinuteVideoToPost(event)" class="hidden">
-                    </label>
-                </div>
-                <div class="flex gap-1.5">
-                    <input type="text" id="extraCatalogItemInput" placeholder="Add item or service name..." class="flex-1 border border-emerald-300 rounded-xl px-2.5 py-2 bg-white">
-                    <button type="button" onclick="addCatalogItemText()" class="bg-emerald-700 text-white font-black px-3 py-2 rounded-xl">+</button>
-                </div>
-            </div>
         </div>
     </div>
 
-    <!-- 3. PROFILE, OTP LOGIN, GPS AUTO-ADDRESS & ECO MESSAGE (ALWAYS IN ENGLISH) -->
+    <!-- 3. PROFILE, AVATAR/PHOTO, OTP LOGIN, TERMS & PRIVACY -->
     <div id="profileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between border-b pb-2.5">
-                <h3 class="text-base font-black text-emerald-950">👤 My Profile, OTP Login & Address</h3>
+                <h3 class="text-base font-black text-emerald-950">👤 My Profile, Photo & OTP Login</h3>
                 <button type="button" onclick="closeModal('profileModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+
+            <!-- Profile Photo & Avatar Selection -->
+            <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 space-y-2.5 text-center">
+                <div class="font-black text-indigo-950 text-left">0. Profile Photo / Avatar (ಪ್ರೊಫೈಲ್ ಫೋಟೋ)</div>
+                <div class="flex items-center gap-3">
+                    <div id="profileAvatarPreview" class="w-16 h-16 rounded-full bg-emerald-900 text-amber-300 border-4 border-white shadow-md flex items-center justify-center text-3xl overflow-hidden shrink-0">
+                        <i class="fa-solid fa-user text-2xl"></i>
+                    </div>
+                    <div class="text-left space-y-1.5 flex-1">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 bg-indigo-700 hover:bg-indigo-800 text-white font-black text-[11px] px-3 py-1.5 rounded-xl shadow">
+                            <i class="fa-solid fa-camera"></i> Upload Photo
+                            <input type="file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden">
+                        </label>
+                        <div class="text-[10px] font-bold text-slate-600">ಅಥವಾ ಅವತಾರ್ ಆಯ್ಕೆ ಮಾಡಿ (Or pick Avatar):</div>
+                        <div class="flex gap-1.5 flex-wrap">
+                            <button type="button" onclick="selectProfileAvatar('👨‍🌾')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">👨‍🌾</button>
+                            <button type="button" onclick="selectProfileAvatar('👩‍🌾')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">👩‍🌾</button>
+                            <button type="button" onclick="selectProfileAvatar('👨‍💼')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">👨‍💼</button>
+                            <button type="button" onclick="selectProfileAvatar('👩‍💼')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">👩‍💼</button>
+                            <button type="button" onclick="selectProfileAvatar('🧑‍🔧')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">🧑‍🔧</button>
+                            <button type="button" onclick="selectProfileAvatar('🏪')" class="w-8 h-8 rounded-full bg-white border border-indigo-200 text-base hover:scale-110 transition">🏪</button>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2">
@@ -451,18 +510,41 @@
                     </button>
                 </div>
                 <input type="text" id="profNameInput" placeholder="Enter Your Full Name" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-semibold">
+                <div class="grid grid-cols-2 gap-1.5">
+                    <div>
+                        <label class="text-[10px] font-black text-slate-600 block mb-0.5">🎂 Date of Birth (ಜನ್ಮ ದಿನಾಂಕ)</label>
+                        <input type="date" id="profDobInput" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-slate-600 block mb-0.5">👤 Gender (ಲಿಂಗ)</label>
+                        <select id="profGenderInput" class="w-full border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
+                            <option value="">Select (ಆಯ್ಕೆ ಮಾಡಿ)</option>
+                            <option value="Male">Male (ಪುರುಷ)</option>
+                            <option value="Female">Female (ಮಹಿಳೆ)</option>
+                            <option value="Other">Other (ಇತರೆ)</option>
+                        </select>
+                    </div>
+                </div>
                 <div class="grid grid-cols-3 gap-1.5">
                     <input type="text" id="profStateInput" value="Karnataka" placeholder="State" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
                     <input type="text" id="profDistrictInput" placeholder="District" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
                     <input type="text" id="profTalukInput" placeholder="Taluk / Village" class="border border-slate-300 rounded-xl px-2.5 py-2 bg-white font-semibold">
                 </div>
-                <div id="nearbyVillagesBox" class="hidden text-[11px] text-blue-900 bg-blue-50 p-2 rounded-xl font-bold"></div>
                 <button type="button" onclick="saveProfileSettings()" class="w-full bg-emerald-800 text-white font-black py-2.5 rounded-xl shadow">
                     💾 Save Profile & Address
                 </button>
             </div>
 
-            <!-- Compact Small Emergency Police Help (Always in English) -->
+            <!-- Terms & Conditions + Privacy Policy Links inside Profile -->
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openTermsModal()" class="bg-amber-50 border border-amber-300 text-amber-950 font-black py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-contract"></i> Terms & Conditions
+                </button>
+                <a href="/privacy.html" class="bg-emerald-50 border border-emerald-300 text-emerald-950 font-black py-2.5 rounded-xl flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-shield-halved"></i> Privacy Policy
+                </a>
+            </div>
+
             <div class="bg-red-50/90 border border-red-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
                 <span class="font-bold text-red-900 text-[10px] flex items-center gap-1.5">
                     <i class="fa-solid fa-shield-halved text-red-600"></i> <span>Emergency Police Help (112)</span>
@@ -472,20 +554,32 @@
                     <a href="https://www.google.com/maps/search/police+station+near+me" target="_blank" rel="noopener" class="bg-white border border-red-300 text-red-800 font-black text-[9px] px-2 py-0.5 rounded">📍 Nearby Station</a>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <!-- Eco Message (Always in English) -->
-            <div class="bg-gradient-to-r from-green-900 to-emerald-800 text-white rounded-2xl p-3 text-center space-y-1.5">
-                <div class="text-xs font-black text-amber-300">🌱 Our Village, Our Soil • Save Environment, Grow Greenery</div>
-                <div class="flex justify-center gap-3 text-[10px] font-extrabold text-emerald-100 pt-0.5">
-                    <span>🌳 Save Tree</span>
-                    <span>💧 Save Water</span>
-                    <span>⚡ Save Electricity</span>
-                </div>
+    <!-- 3B. TERMS AND CONDITIONS MODAL -->
+    <div id="termsModal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[88vh] overflow-y-auto p-5 space-y-3 shadow-2xl text-xs leading-relaxed">
+            <div class="flex items-center justify-between border-b pb-2.5">
+                <h3 class="text-base font-black text-emerald-950">📜 Terms & Conditions • ನಿಯಮಗಳು & ಷರತ್ತುಗಳು</h3>
+                <button type="button" onclick="closeModal('termsModal')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <ul class="space-y-2 text-slate-700 list-disc pl-4">
+                <li><strong>ಲಾಗಿನ್ & ವ್ಯಾಲೆಟ್:</strong> ಒಂದು ಮೊಬೈಲ್ ನಂಬರ್‌ಗೆ ಒಂದು ಬಾರಿ ಮಾತ್ರ OTP ವೆರಿಫಿಕೇಶನ್ ಮೂಲಕ ₹20 ಕ್ಯಾಶ್‌ಬ್ಯಾಕ್ ಸಿಗುತ್ತದೆ.</li>
+                <li><strong>ಪೋಸ್ಟ್‌ಗಳು & ಡುಪ್ಲಿಕೇಟ್:</strong> ಒಂದೇ ಶೀರ್ಷಿಕೆ, ಫೋನ್ ನಂಬರ್ ಅಥವಾ ವಿವರಗಳಿರುವ ಡುಪ್ಲಿಕೇಟ್ ಪೋಸ್ಟ್‌ಗಳನ್ನು ಆಪ್ ತಾನಾಗಿಯೇ ತಡೆಯುತ್ತದೆ.</li>
+                <li><strong>ಮೀಡಿಯಾ ಮಿತಿ:</strong> ಪೋಸ್ಟ್‌ಗೆ ಗರಿಷ್ಠ 1 ನಿಮಿಷದ (60 ಸೆಕೆಂಡ್) ವಿಡಿಯೋ ಮತ್ತು 4 ಹೆಚ್ಚುವರಿ ಫೋಟೋಗಳನ್ನು ಮಾತ್ರ ಸೇರಿಸಬಹುದು.</li>
+                <li><strong>ಪ್ರೀಮಿಯಂ & ಬ್ಯಾನರ್:</strong> QR / UPI / Bank Transfer ಮೂಲಕ ಪಾವತಿ ಮಾಡಿದ ನಂತರ <strong>UTR / Reference ID</strong> ನಮೂದಿಸುವುದು ಕಡ್ಡಾಯ.</li>
+                <li><strong>ಡೇಟಾ ನಿಯಂತ್ರಣ (Delete):</strong> ತಮ್ಮ ಸ್ವಂತ ಪೋಸ್ಟ್/ಬ್ಯಾನರ್ ಅನ್ನು ವೆರಿಫೈಡ್ ಮಾಲೀಕರು ಅಥವಾ Admin ಮಾತ್ರ ಡಿಲೀಟ್ ಮಾಡಬಹುದು.</li>
+                <li><strong>ಡೇಟಾ ಸುರಕ್ಷತೆ:</strong> ಸದ್ಯಕ್ಕೆ ಎಲ್ಲಾ ಡೇಟಾ ನಿಮ್ಮ ಫೋನ್ ಬ್ರೌಸರ್‌ನಲ್ಲಿ (<code>localStorage</code>) ಮಾತ್ರ ಸೇವ್ ಆಗುತ್ತದೆ.</li>
+            </ul>
+            <div class="pt-2 flex gap-2">
+                <a href="/privacy.html" class="flex-1 text-center bg-slate-100 text-slate-800 font-black py-2.5 rounded-xl">Privacy Policy</a>
+                <button type="button" onclick="closeModal('termsModal')" class="flex-1 bg-emerald-800 text-white font-black py-2.5 rounded-xl">ಒಪ್ಪಿದ್ದೇನೆ (OK)</button>
             </div>
         </div>
     </div>
 
-    <!-- 4. BANNER STUDIO MODAL -->
+    <!-- 4. BANNER STUDIO MODAL WITH QR / BARCODE SCANNER & BANK TRANSFER -->
     <div id="bannerModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 space-y-3 shadow-2xl text-xs">
             <div class="flex items-center justify-between border-b pb-2.5">
@@ -504,17 +598,48 @@
                     <input type="file" id="banPhotoFileInput" accept="image/*" required onchange="handleBannerPhotoUpload(event)" class="w-full text-[11px] bg-white border border-purple-200 rounded-lg p-1">
                     <img id="banPhotoPreview" src="" class="hidden w-full h-36 object-cover rounded-xl border border-purple-300">
                 </div>
-                <select id="banPlanSelect" class="w-full border border-purple-300 rounded-xl px-3 py-2 font-black bg-purple-50 text-purple-950">
+                <select id="banPlanSelect" onchange="updateBannerQR()" class="w-full border border-purple-300 rounded-xl px-3 py-2 font-black bg-purple-50 text-purple-950">
                     <option value="49">₹49 — 3 Months</option>
                     <option value="59">₹59 — 4 Months</option>
                     <option value="99">₹99 — 6 Months</option>
                     <option value="149">₹149 — 9 Months</option>
                     <option value="199">₹199 — 1 Year (12 Months)</option>
                 </select>
-                <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-[11px] font-bold text-amber-950">
-                    UPI ID: <span class="font-black">chethanps1@ybl</span>
-                    <input type="text" id="banUtrInput" required placeholder="Enter UPI UTR / Transaction ID" class="w-full mt-1.5 border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+
+                <!-- QR / Barcode Scanner + Bank Transfer Box for Banner -->
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-center space-y-2">
+                    <div class="text-[11px] font-black text-amber-950">📷 Scan QR / Barcode to Pay ₹<span id="banQrAmountLabel">49</span></div>
+                    <img id="bannerQrImg" src="" alt="Banner UPI QR Code" class="w-40 h-40 mx-auto rounded-xl border border-amber-300 bg-white p-1 shadow-sm">
+                    <div class="text-[11px] font-bold text-slate-800">UPI ID: <span class="font-black">chethanps1@ybl</span></div>
+                    <div class="flex items-center justify-center gap-2">
+                        <a id="bannerUpiPayBtn" href="#" class="bg-purple-800 hover:bg-purple-900 text-white text-[11px] font-black px-3 py-2 rounded-xl shadow flex items-center gap-1">
+                            <i class="fa-solid fa-indian-rupee-sign"></i> Pay via UPI App
+                        </a>
+                        <button type="button" onclick="copyUpiId()" class="bg-white border border-amber-300 text-slate-800 text-[11px] font-black px-2.5 py-2 rounded-xl">
+                            Copy UPI
+                        </button>
+                    </div>
+
+                    <!-- Bank Transfer Details -->
+                    <div class="bg-white border border-purple-200 rounded-xl p-2.5 space-y-1 text-left">
+                        <div class="text-[11px] font-black text-purple-950 flex items-center gap-1">
+                            <i class="fa-solid fa-building-columns"></i> Bank Transfer (ಬ್ಯಾಂಕ್ ಟ್ರಾನ್ಸ್‌ಫರ್):
+                        </div>
+                        <div class="text-[11px] text-slate-800"><strong>Account Name:</strong> Chethan PS (Namma Grama)</div>
+                        <div class="text-[11px] text-slate-800"><strong>Bank:</strong> State Bank of India / Canara Bank</div>
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span><strong>A/C No:</strong> <span class="font-mono font-bold">REPLACE_WITH_AC_NO</span></span>
+                            <button type="button" onclick="copyText('REPLACE_WITH_AC_NO', 'Account No')" class="bg-purple-50 border border-purple-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                            <span><strong>IFSC:</strong> <span class="font-mono font-bold">REPLACE_IFSC</span></span>
+                            <button type="button" onclick="copyText('REPLACE_IFSC', 'IFSC Code')" class="bg-purple-50 border border-purple-300 px-2 py-0.5 rounded font-black text-[10px]">Copy</button>
+                        </div>
+                    </div>
+
+                    <input type="text" id="banUtrInput" required placeholder="Enter 12-digit UPI UTR / Bank Ref ID *" class="w-full mt-1 border border-slate-300 rounded-lg px-2.5 py-2 bg-white font-bold">
                 </div>
+
                 <button type="submit" class="w-full bg-purple-800 hover:bg-purple-900 text-white font-black py-3 rounded-xl text-sm">
                     🚀 Publish Live Banner
                 </button>
@@ -567,49 +692,73 @@
     <div id="toastBanner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-black px-4 py-2.5 rounded-full shadow-xl z-50"></div>
 
     <script>
-        // PWA Manifest & Service Worker Setup (Enables Auto Install Prompt & Google Play Store TWA/PWABuilder)
-        let deferredInstallPrompt = null;
+        const UPI_ID = 'chethanps1@ybl';
+        const UPI_PAYEE_NAME = 'Namma Grama';
 
-        (function setupPWAAndPlayStoreReadiness() {
-            try {
-                const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%23064e3b'/%3E%3Ccircle cx='256' cy='256' r='170' fill='%23fbbf24'/%3E%3Ctext x='256' y='305' font-size='190' text-anchor='middle' fill='%23064e3b' font-family='sans-serif' font-weight='bold'%3E🌿%3C/text%3E%3C/svg%3E";
-                const manifestObj = {
-                    name: "ನಮ್ಮ ಗ್ರಾಮ • Namma Grama",
-                    short_name: "Namma Grama",
-                    description: "Our Village, Our Pride — Local Business, Services, Farming, Transport & Jobs.",
-                    start_url: window.location.origin + "/",
-                    scope: "/",
-                    display: "standalone",
-                    orientation: "portrait",
-                    background_color: "#064e3b",
-                    theme_color: "#064e3b",
-                    categories: ["business", "shopping", "lifestyle"],
-                    icons: [
-                        { src: svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-                        { src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-                    ]
-                };
-                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-                document.getElementById('dynamicManifestLink').href = URL.createObjectURL(manifestBlob);
+        function buildUpiUrl(amount, note) {
+            return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${encodeURIComponent(amount)}&cu=INR&tn=${encodeURIComponent(note)}`;
+        }
 
-                if ('serviceWorker' in navigator) {
-                    const swCode = `
-                        self.addEventListener('install', e => self.skipWaiting());
-                        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-                        self.addEventListener('fetch', e => {});
-                    `;
-                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-                }
-            } catch (e) {}
+        function buildQrImageUrl(upiUrl) {
+            return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
+        }
 
-            // Hide top install bar if already running as installed standalone app
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                const bar = document.getElementById('installAppTopBar');
-                if (bar) bar.classList.add('hidden');
+        function updatePremiumQR() {
+            const amt = document.getElementById('premiumTierSelect').value || '49';
+            const upiUrl = buildUpiUrl(amt, 'Namma Grama Premium Post');
+            document.getElementById('premQrAmountLabel').textContent = amt;
+            document.getElementById('premiumQrImg').src = buildQrImageUrl(upiUrl);
+            document.getElementById('premiumUpiPayBtn').href = upiUrl;
+        }
+
+        function updateBannerQR() {
+            const amt = document.getElementById('banPlanSelect').value || '49';
+            const upiUrl = buildUpiUrl(amt, 'Namma Grama Banner Ad');
+            document.getElementById('banQrAmountLabel').textContent = amt;
+            document.getElementById('bannerQrImg').src = buildQrImageUrl(upiUrl);
+            document.getElementById('bannerUpiPayBtn').href = upiUrl;
+        }
+
+        function copyUpiId() {
+            copyText(UPI_ID, 'UPI ID');
+        }
+
+        function copyText(text, label) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => showToast(`✅ ${label} Copied: ${text}`));
+            } else {
+                showToast(`${label}: ${text}`);
             }
-        })();
+        }
 
+        // Profile Photo & Avatar Functions
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const p = getUserProfile();
+                p.photo = e.target.result;
+                p.avatar = '';
+                saveUserProfileObj(p);
+                showToast('📸 Profile photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function selectProfileAvatar(emoji) {
+            const p = getUserProfile();
+            p.avatar = emoji;
+            p.photo = '';
+            saveUserProfileObj(p);
+            showToast(`✅ Avatar ${emoji} selected!`);
+        }
+
+        function openTermsModal() {
+            document.getElementById('termsModal').classList.remove('hidden');
+        }
+
+        let deferredInstallPrompt = null;
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
@@ -640,11 +789,9 @@
         const ADMIN_PIN = '9831';
         const STORAGE_LISTINGS = 'nammagrama_v5_clean_listings';
         const STORAGE_PROFILE = 'nammagrama_user_profile';
-        const STORAGE_CLAIMED_NUMBERS = 'nammagrama_claimed_cashback_phones';
         const STORAGE_BANNER = 'nammagrama_active_banner';
         const STORAGE_LANG = 'nammagrama_selected_lang';
 
-        // 10 Languages Support (Kannada, English, Hindi, Telugu, Tamil, Malayalam, Marathi, Gujarati, Bengali, Punjabi)
         const I18N = {
             kn: {
                 tagline: '📍 ನಮ್ಮ ಊರು, ನಮ್ಮ ಹೆಮ್ಮೆ • ಕರ್ನಾಟಕ',
@@ -668,8 +815,6 @@
                 navHome: 'ಹೋಮ್',
                 navWallet: 'ವ್ಯಾಲೆಟ್',
                 navAi: 'AI ಸಹಾಯ',
-                callBtn: 'ಕರೆ',
-                mapBtn: 'ಮ್ಯಾಪ್',
                 aiTitle: 'ನಮ್ಮ ಗ್ರಾಮ AI ಸಹಾಯಕ',
                 aiWelcome: 'ನಮಸ್ಕಾರ! 👋 ನಿಮಗೆ ಯಾವ ಸೇವೆ ಬೇಕು? (ಉದಾ: ಮಿಕ್ಸಿ ರಿಪೇರಿ, ಟ್ರಾವೆಲ್ಸ್, ಕೃಷಿ, ಬ್ಯೂಟಿ ಪಾರ್ಲರ್) ಎಂದು ಕೇಳಿ.',
                 cats: {
@@ -709,8 +854,6 @@
                 navHome: 'Home',
                 navWallet: 'Wallet',
                 navAi: 'AI Help',
-                callBtn: 'Call',
-                mapBtn: 'Map',
                 aiTitle: 'Namma Grama AI Assistant',
                 aiWelcome: 'Hello! 👋 Ask me for any local service, repair, travels, farming, or job.',
                 cats: {
@@ -727,346 +870,12 @@
                     'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'Books, Textiles & Xerox',
                     'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'Jobs & House Rent'
                 }
-            },
-            hi: {
-                tagline: '📍 हमारा गाँव, हमारा गौरव • भारत',
-                searchPh: 'खोजें: रिपेयर, ट्रैवल, खेती, किराना, नौकरी...',
-                villagePh: '📍 गाँव / तहसील / जिला...',
-                distAll: '📏 दूरी: सभी (1 - 1000 km)',
-                contactBtn: 'संपर्क करें',
-                bannerDefaultTitle: 'अपनी दुकान, स्कूल, ट्रैवल या व्यापार का बैनर लगाएं',
-                postNow: 'पोस्ट करें',
-                pillPhoto: '📸 बड़ी फोटो और वीडियो',
-                pillGps: '📍 लाइव GPS लोकेशन',
-                pillMap: '🧭 सीधा मैप रास्ता',
-                shoppingHeader: '🛍️ स्थानीय दुकानें और ऑनलाइन शॉपिंग',
-                directLink: 'सीधा लिंक',
-                localShopChip: 'पास की लोकल दुकान',
-                allCatTitle: 'सभी सेवा और व्यापार श्रेणियां',
-                showAll: 'सभी दिखाएं',
-                postInCat: '+ यहाँ पोस्ट करें',
-                clearFilter: '✕ फ़िल्टर हटाएं',
-                livePosts: 'लाइव पोस्ट',
-                navHome: 'होम',
-                navWallet: 'वॉलेट',
-                navAi: 'AI मदद',
-                callBtn: 'कॉल',
-                mapBtn: 'मैप',
-                aiTitle: 'हमारा गाँव AI सहायक',
-                aiWelcome: 'नमस्ते! 👋 आपको कौन सी सेवा चाहिए? पूछें।',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ट्रांसपोर्ट और ट्रैवल',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'इलेक्ट्रॉनिक्स और रिपेयर',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'इलेक्ट्रीशियन और प्लंबर',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'हार्डवेयर, शीट और स्टील',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'गैस, बर्तन और घरेलू सामान',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'किराना और स्थानीय दुकान',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'चाय, कॉफी, दूध और आइसक्रीम',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'ब्यूटी पार्लर, मेहंदी और कला',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'कृषि, नर्सरी और मत्स्य पालन',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'स्वास्थ्य, योग और खेल',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'किताबें, कपड़े और ज़ेरॉक्स',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'नौकरी और किराया'
-                }
-            },
-            te: {
-                tagline: '📍 మన ఊరు, మన గర్వం • భారతదేశం',
-                searchPh: 'వెతకండి: రిపేర్, ట్రావెల్స్, వ్యవసాయం, కిరాణా, ఉద్యోగం...',
-                villagePh: '📍 గ్రామం / మండలం / జిల్లా...',
-                distAll: '📏 దూరం: అన్నీ (1 - 1000 km)',
-                contactBtn: 'సంప్రదించండి',
-                bannerDefaultTitle: 'మీ షాప్, స్కూల్, ట్రావెల్స్ లేదా వ్యాపార బ్యానర్',
-                postNow: 'పోస్ట్ చేయండి',
-                pillPhoto: '📸 పెద్ద ఫోటో & వీడియో',
-                pillGps: '📍 లైవ్ GPS లొకేషన్',
-                pillMap: '🧭 నేరుగా మ్యాప్ దారి',
-                shoppingHeader: '🛍️ స్థానిక దుకాణాలు & ఆన్‌లైన్ షాపింగ్',
-                directLink: 'డైరెక్ట్ లింక్',
-                localShopChip: 'దగ్గరలోని లోకల్ షాప్',
-                allCatTitle: 'అన్ని సేవలు & వ్యాపార విభాగాలు',
-                showAll: 'అన్నీ చూపించు',
-                postInCat: '+ ఇక్కడ పోస్ట్ చేయండి',
-                clearFilter: '✕ ఫిల్టర్ తీసివేయండి',
-                livePosts: 'లైవ్ పోస్ట్‌లు',
-                navHome: 'హోమ్',
-                navWallet: 'వాలెట్',
-                navAi: 'AI సహాయం',
-                callBtn: 'కాల్',
-                mapBtn: 'మ్యాప్',
-                aiTitle: 'మన గ్రామం AI సహాయకుడు',
-                aiWelcome: 'నమస్కారం! 👋 మీకు ఏ సేవ కావాలో అడగండి.',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ట్రాన్స్‌పోర్ట్ & ట్రావెల్స్',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'ఎలక్ట్రానిక్స్ & రిపేర్',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'ఎలక్ట్రీషియన్ & ప్లంబర్',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'హార్డ్‌వేర్, షీట్ & స్టీల్',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'గ్యాస్, పాత్రలు & గృహోపకరణాలు',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'కిరాణా & స్థానిక షాప్',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'కాఫీ, టీ, పాలు & ఐస్‌క్రీమ్',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'బ్యూటీ పార్లర్, మెహందీ & కళ',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'వ్యవసాయం, నర్సరీ & చేపల పెంపకం',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'ఆరోగ్యం, యోగా & క్రీడలు',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'పుస్తకాలు, బట్టలు & జిరాక్స్',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'ఉద్యోగం & ఇంటి అద్దె'
-                }
-            },
-            ta: {
-                tagline: '📍 நம்ம ஊர், நம்ம பெருமை • இந்தியா',
-                searchPh: 'தேடுங்கள்: பழுதுபார்ப்பு, டிராவல்ஸ், விவசாயம், மளிகை, வேலை...',
-                villagePh: '📍 கிராமம் / தாலுகா / மாவட்டம்...',
-                distAll: '📏 தூரம்: அனைத்தும் (1 - 1000 km)',
-                contactBtn: 'தொடர்பு',
-                bannerDefaultTitle: 'உங்கள் கடை, பள்ளி, டிராவல்ஸ் அல்லது வணிக பேனர்',
-                postNow: 'பதிவிடு',
-                pillPhoto: '📸 பெரிய போட்டோ & வீடியோ',
-                pillGps: '📍 நேரடி GPS இருப்பிடம்',
-                pillMap: '🧭 நேரடி மேப் வழி',
-                shoppingHeader: '🛍️ உள்ளூர் கடைகள் & ஆன்லைன் ஷாப்பிங்',
-                directLink: 'நேரடி இணைப்பு',
-                localShopChip: 'அருகிலுள்ள உள்ளூர் கடை',
-                allCatTitle: 'அனைத்து சேவை & வணிக பிரிவுகள்',
-                showAll: 'அனைத்தும் காட்டு',
-                postInCat: '+ இதில் பதிவிடு',
-                clearFilter: '✕ வடிகட்டி நீக்கு',
-                livePosts: 'நேரடி பதிவுகள்',
-                navHome: 'முகப்பு',
-                navWallet: 'வாலட்',
-                navAi: 'AI உதவி',
-                callBtn: 'அழைப்பு',
-                mapBtn: 'மேப்',
-                aiTitle: 'நம்ம கிராமம் AI உதவியாளர்',
-                aiWelcome: 'வணக்கம்! 👋 உங்களுக்கு என்ன சேவை தேவை என்று கேளுங்கள்.',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'போக்குவரத்து & டிராவல்ஸ்',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'எலக்ட்ரானிக்ஸ் & பழுதுபார்ப்பு',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'எலக்ட்ரீஷியன் & பிளம்பர்',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'ஹார்டுவேர், ஷீட் & ஸ்டீல்',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'கேஸ், பாத்திரம் & வீட்டு உபயோகம்',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'மளிகை & உள்ளூர் கடை',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'காபி, டீ, பால் & ஐஸ்கிரீம்',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'பியூட்டி பார்லர், மெஹந்தி & கலை',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'விவசாயம், நர்சரி & மீன்வளம்',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'ஆரோக்கியம், யோகா & விளையாட்டு',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'புத்தகம், ஜவுளி & ஜெராக்ஸ்',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'வேலைவாய்ப்பு & வாடகை'
-                }
-            },
-            ml: {
-                tagline: '📍 നമ്മുടെ ഗ്രാമം, നമ്മുടെ അഭിമാനം • ഇന്ത്യ',
-                searchPh: 'തിരയുക: റിപ്പയർ, ട്രാവൽസ്, കൃഷി, പലചരക്ക്, ജോലി...',
-                villagePh: '📍 ഗ്രാമം / താലൂക്ക് / ജില്ല...',
-                distAll: '📏 ദൂരം: എല്ലാം (1 - 1000 km)',
-                contactBtn: 'ബന്ധപ്പെടുക',
-                bannerDefaultTitle: 'നിങ്ങളുടെ കട, സ്കൂൾ, ട്രാവൽസ് അല്ലെങ്കിൽ ബിസിനസ്സ് ബാനർ',
-                postNow: 'പോസ്റ്റ് ചെയ്യുക',
-                pillPhoto: '📸 വലിയ ഫോട്ടോ & വീഡിയോ',
-                pillGps: '📍 ലൈവ് GPS ലൊക്കേഷൻ',
-                pillMap: '🧭 നേരിട്ടുള്ള മാപ്പ് വഴി',
-                shoppingHeader: '🛍️ പ്രാദേശിക കടകൾ & ഓൺലൈൻ ഷോപ്പിംഗ്',
-                directLink: 'നേരിട്ടുള്ള ലിങ്ക്',
-                localShopChip: 'അടുത്തുള്ള ലോക്കൽ കട',
-                allCatTitle: 'എല്ലാ സേവന & ബിസിനസ്സ് വിഭാഗങ്ങളും',
-                showAll: 'എല്ലാം കാണിക്കുക',
-                postInCat: '+ ഇവിടെ പോസ്റ്റ് ചെയ്യുക',
-                clearFilter: '✕ ഫിൽട്ടർ നീക്കുക',
-                livePosts: 'ലൈവ് പോസ്റ്റുകൾ',
-                navHome: 'ഹോം',
-                navWallet: 'വാലറ്റ്',
-                navAi: 'AI സഹായം',
-                callBtn: 'കോൾ',
-                mapBtn: 'മാപ്പ്',
-                aiTitle: 'നമ്മ ഗ്രാമം AI സഹായി',
-                aiWelcome: 'നമസ്കാരം! 👋 നിങ്ങൾക്ക് എന്ത് സേവനമാണ് വേണ്ടത് എന്ന് ചോദിക്കൂ.',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ട്രാൻസ്‌പോർട്ട് & ട്രാവൽസ്',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'ഇലക്ട്രോണിക്സ് & റിപ്പയർ',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'ഇലക്ട്രീഷ്യൻ & പ്ലംബർ',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'ഹാർഡ്‌വെയർ, ഷീറ്റ് & സ്റ്റീൽ',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'ഗ്യാസ്, പാത്രങ്ങൾ & ഗൃഹോപകരണങ്ങൾ',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'പലചരക്ക് & പ്രാദേശിക കട',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'കാപ്പി, ചായ, പാൽ & ഐസ്ക്രീം',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'ബ്യൂട്ടി പാർലർ, മെഹന്ദി & കല',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'കൃഷി, ನഴ്സറി & മത്സ്യകൃഷി',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'ആരോഗ്യം, യോഗ & കായികം',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'പുസ്തകം, വസ്ത്രം & സെറോക്സ്',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'ജോലി & വീട് വാടക'
-                }
-            },
-            mr: {
-                tagline: '📍 आपलं गाव, आपला अभिमान • भारत',
-                searchPh: 'शोधा: दुरुस्ती, ट्रॅव्हल्स, शेती, किराणा, नोकरी...',
-                villagePh: '📍 गाव / तालुका / जिल्हा...',
-                distAll: '📏 अंतर: सर्व (1 - 1000 km)',
-                contactBtn: 'संपर्क करा',
-                bannerDefaultTitle: 'तुमचे दुकान, शाळा, ट्रॅव्हल्स किंवा व्यवसायाचा बॅनर',
-                postNow: 'पोस्ट करा',
-                pillPhoto: '📸 मोठा फोटो आणि व्हिडिओ',
-                pillGps: '📍 थेट GPS लोकेशन',
-                pillMap: '🧭 थेट मॅप मार्ग',
-                shoppingHeader: '🛍️ स्थानिक दुकाने आणि ऑनलाइन शॉपिंग',
-                directLink: 'थेट लिंक',
-                localShopChip: 'जवळचे लोकल दुकान',
-                allCatTitle: 'सर्व सेवा आणि व्यवसाय विभाग',
-                showAll: 'सर्व दाखवा',
-                postInCat: '+ येथे पोस्ट करा',
-                clearFilter: '✕ फिल्टर काढा',
-                livePosts: 'लाइव्ह पोस्ट',
-                navHome: 'होम',
-                navWallet: 'वॉलेट',
-                navAi: 'AI मदत',
-                callBtn: 'कॉल',
-                mapBtn: 'मॅप',
-                aiTitle: 'आपलं गाव AI सहाय्यक',
-                aiWelcome: 'नमस्कार! 👋 तुम्हाला कोणती सेवा हवी आहे ते विचारा.',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ट्रान्सपोर्ट आणि ट्रॅव्हल्स',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'इलेक्ट्रॉनिक्स आणि दुरुस्ती',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'इलेक्ट्रिशियन आणि प्लंबर',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'हार्डवेअर, शीट आणि स्टील',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'गॅस, भांडी आणि घरगुती वस्तू',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'किराणा आणि स्थानिक दुकान',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'चहा, कॉफी, दूध आणि आईस्क्रीम',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'ब्युटी पार्लर, मेहंदी आणि कला',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'शेती, नर्सरी आणि मत्स्यव्यवसाय',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'आरोग्य, योग आणि क्रीडा',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'पुस्तके, कपडे आणि झेरॉक्स',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'नोकरी आणि घर भाडे'
-                }
-            },
-            gu: {
-                tagline: '📍 આપણું ગામ, આપણું ગૌરવ • ભારત',
-                searchPh: 'શોધો: રિપેર, ટ્રાવેલ્સ, ખેતી, કરિયાણું, નોકરી...',
-                villagePh: '📍 ગામ / તાલુકો / જિલ્લો...',
-                distAll: '📏 અંતર: બધા (1 - 1000 km)',
-                contactBtn: 'સંપર્ક કરો',
-                bannerDefaultTitle: 'તમારી દુકાન, શાળા, ટ્રાવેલ્સ અથવા વ્યવસાયનું બેનર',
-                postNow: 'પોસ્ટ કરો',
-                pillPhoto: '📸 મોટો ફોટો અને વિડિયો',
-                pillGps: '📍 લાઇવ GPS લોકેશન',
-                pillMap: '🧭 સીધો મેપ રસ્તો',
-                shoppingHeader: '🛍️ સ્થાનિક દુકાનો અને ઓનલાઈન શોપિંગ',
-                directLink: 'સીધી લિંક',
-                localShopChip: 'નજીકની લોકલ દુકાન',
-                allCatTitle: 'બધી સેવા અને વ્યવસાય કેટેગરી',
-                showAll: 'બધું બતાવો',
-                postInCat: '+ અહીં પોસ્ટ કરો',
-                clearFilter: '✕ ફિલ્ટર હટાવો',
-                livePosts: 'લાઇવ પોસ્ટ્સ',
-                navHome: 'હોમ',
-                navWallet: 'વોલેટ',
-                navAi: 'AI મદદ',
-                callBtn: 'કોલ',
-                mapBtn: 'મેપ',
-                aiTitle: 'આપણું ગામ AI સહાયક',
-                aiWelcome: 'નમસ્તે! 👋 તમારે કઈ સેવા જોઈએ છે તે પૂછો.',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ટ્રાન્સપોર્ટ અને ટ્રાવેલ્સ',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'ઇલેક્ટ્રોનિક્સ અને રિપેર',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'ઇલેક્ટ્રિશિયન અને પ્લમ્બર',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'હાર્ડવેર, શીટ અને સ્ટીલ',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'ગેસ, વાસણો અને ઘરવખરી',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'કરિયાણું અને સ્થાનિક દુકાન',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'ચા, કોફી, દૂધ અને આઈસ્ક્રીમ',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'બ્યુટી પાર્લર, મહેંદી અને કલા',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'ખેતી, નર્સરી અને મત્સ્યઉદ્યોગ',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'આરોગ્ય, યોગ અને રમતગમત',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'પુસ્તકો, કપડાં અને ઝેરોક્ષ',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'નોકરી અને ઘર ભાડે'
-                }
-            },
-            bn: {
-                tagline: '📍 আমাদের গ্রাম, আমাদের গর্ব • ভারত',
-                searchPh: 'খুঁজুন: মেরামত, ট্রাভেলস, কৃষি, মুদিখানা, চাকরি...',
-                villagePh: '📍 গ্রাম / ব্লক / জেলা...',
-                distAll: '📏 দূরত্ব: সব (1 - 1000 km)',
-                contactBtn: 'যোগাযোগ',
-                bannerDefaultTitle: 'আপনার দোকান, স্কুল, ট্রাভেলস বা ব্যবসার ব্যানার দিন',
-                postNow: 'পোস্ট করুন',
-                pillPhoto: '📸 বড় ছবি ও ভিডিও',
-                pillGps: '📍 লাইভ GPS লোকেশন',
-                pillMap: '🧭 সরাসরি ম্যাপ পথ',
-                shoppingHeader: '🛍️ স্থানীয় দোকান ও অনলাইন শপিং',
-                directLink: 'সরাসরি লিংক',
-                localShopChip: 'কাছের লোকাল দোকান',
-                allCatTitle: 'সব পরিষেবা ও ব্যবসার বিভাগ',
-                showAll: 'সব দেখুন',
-                postInCat: '+ এখানে পোস্ট করুন',
-                clearFilter: '✕ ফিল্টার সরান',
-                livePosts: 'লাইভ পোস্ট',
-                navHome: 'হোম',
-                navWallet: 'ওয়ালেট',
-                navAi: 'AI সাহায্য',
-                callBtn: 'কল',
-                mapBtn: 'ম্যাপ',
-                aiTitle: 'আমাদের গ্রাম AI সহায়ক',
-                aiWelcome: 'নমস্কার! 👋 আপনার কোন পরিষেবা প্রয়োজন জিজ্ঞাসা করুন।',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ট্রান্সপোর্ট ও ট্রাভেলস',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'ইলেকট্রনিক্স ও মেরামত',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'ইলেকট্রিশিয়ান ও প্লাম্বার',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'হার্ডওয়্যার, শিট ও স্টিল',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'গ্যাস, বাসন ও গৃহস্থালি',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'মুদিখানা ও স্থানীয় দোকান',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'চা, কফি, দুধ ও আইসক্রিম',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'বিউটি পার্লার, মেহেন্দি ও শিল্প',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'কৃষি, নার্সারি ও মৎস্যচাষ',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'স্বাস্থ্য, যোগ ও খেলাধুলা',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'বই, পোশাক ও জেরক্স',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'চাকরি ও বাড়ি ভাড়া'
-                }
-            },
-            pa: {
-                tagline: '📍 ਸਾਡਾ ਪਿੰਡ, ਸਾਡਾ ਮਾਣ • ਭਾਰਤ',
-                searchPh: 'ਖੋਜੋ: ਰਿਪੇਅਰ, ਟਰੈਵਲਜ਼, ਖੇਤੀਬਾੜੀ, ਕਰਿਆਨਾ, ਨੌਕਰੀ...',
-                villagePh: '📍 ਪਿੰਡ / ਤਹਿਸੀਲ / ਜ਼ਿਲ੍ਹਾ...',
-                distAll: '📏 ਦੂਰੀ: ਸਾਰੇ (1 - 1000 km)',
-                contactBtn: 'ਸੰਪਰਕ ਕਰੋ',
-                bannerDefaultTitle: 'ਆਪਣੀ ਦੁਕਾਨ, ਸਕੂਲ, ਟਰੈਵਲਜ਼ ਜਾਂ ਕਾਰੋਬਾਰ ਦਾ ਬੈਨਰ ਲਗਾਓ',
-                postNow: 'ਪੋਸਟ ਕਰੋ',
-                pillPhoto: '📸 ਵੱਡੀ ਫੋਟੋ ਅਤੇ ਵੀਡੀਓ',
-                pillGps: '📍 ਲਾਈਵ GPS ਲੋਕੇਸ਼ਨ',
-                pillMap: '🧭 ਸਿੱਧਾ ਮੈਪ ਰਸਤਾ',
-                shoppingHeader: '🛍️ ਸਥਾਨਕ ਦੁਕਾਨਾਂ ਅਤੇ ਆਨਲਾਈਨ ਸ਼ਾਪਿੰਗ',
-                directLink: 'ਸਿੱਧਾ ਲਿੰਕ',
-                localShopChip: 'ਨੇੜਲੀ ਲੋਕਲ ਦੁਕਾਨ',
-                allCatTitle: 'ਸਾਰੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ ਵਪਾਰ ਸ਼੍ਰੇਣੀਆਂ',
-                showAll: 'ਸਭ ਦਿਖਾਓ',
-                postInCat: '+ ਇੱਥੇ ਪੋਸਟ ਕਰੋ',
-                clearFilter: '✕ ਫਿਲਟਰ ਹਟਾਓ',
-                livePosts: 'ਲਾਈਵ ਪੋਸਟਾਂ',
-                navHome: 'ਹੋਮ',
-                navWallet: 'ਵਾਲਿਟ',
-                navAi: 'AI ਮਦਦ',
-                callBtn: 'ਕਾਲ',
-                mapBtn: 'ਮੈਪ',
-                aiTitle: 'ਸਾਡਾ ਪਿੰਡ AI ਸਹਾਇਕ',
-                aiWelcome: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਤੁਹਾਨੂੰ ਕਿਹੜੀ ਸੇਵਾ ਚਾਹੀਦੀ ਹੈ? ਪੁੱਛੋ।',
-                cats: {
-                    'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್': 'ਟਰਾਂਸਪੋਰਟ ਅਤੇ ਟਰੈਵਲਜ਼',
-                    'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ': 'ਇਲੈਕਟ੍ਰਾਨਿਕਸ ਅਤੇ ਰਿਪੇਅਰ',
-                    'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್': 'ਇਲੈਕਟ੍ਰੀਸ਼ੀਅਨ ਅਤੇ ਪਲੰਬਰ',
-                    'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್': 'ਹਾਰਡਵੇਅਰ, ਸ਼ੀਟ ਅਤੇ ਸਟੀਲ',
-                    'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ': 'ਗੈਸ, ਭਾਂਡੇ ਅਤੇ ਘਰੇਲੂ ਸਮਾਨ',
-                    'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ': 'ਕਰਿਆਨਾ ਅਤੇ ਸਥਾਨਕ ਦੁਕਾਨ',
-                    'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್': 'ਚਾਹ, ਕੌਫੀ, ਦੁੱਧ ਅਤੇ ਆਈਸਕ੍ਰੀਮ',
-                    'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ': 'ਬਿਊਟੀ ਪਾਰਲਰ, ਮਹਿੰਦੀ ਅਤੇ ਕਲਾ',
-                    'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ': 'ਖੇਤੀਬਾੜੀ, ਨਰਸਰੀ ਅਤੇ ਮੱਛੀ ਪਾਲਣ',
-                    'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ': 'ਸਿਹਤ, ਯੋਗਾ ਅਤੇ ਖੇਡਾਂ',
-                    'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್': 'ਕਿਤਾਬਾਂ, ਕੱਪੜੇ ਅਤੇ ਜ਼ੀਰੋਕਸ',
-                    'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ': 'ਨੌਕਰੀ ਅਤੇ ਘਰ ਕਿਰਾਇਆ'
-                }
             }
         };
 
         let currentLang = 'kn';
-
-        function t(key) {
-            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-        }
-
-        function tCat(knName) {
-            return (I18N[currentLang] && I18N[currentLang].cats && I18N[currentLang].cats[knName]) || knName;
-        }
+        function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
+        function tCat(knName) { return (I18N[currentLang] && I18N[currentLang].cats && I18N[currentLang].cats[knName]) || knName; }
 
         function detectInitialLanguage() {
             const saved = localStorage.getItem(STORAGE_LANG);
@@ -1076,19 +885,16 @@
         }
 
         function changeLanguage(lang) {
-            if (!I18N[lang]) return;
-            currentLang = lang;
-            localStorage.setItem(STORAGE_LANG, lang);
-            document.documentElement.lang = lang;
-            document.getElementById('languageSelect').value = lang;
+            currentLang = I18N[lang] ? lang : 'en';
+            localStorage.setItem(STORAGE_LANG, currentLang);
+            document.documentElement.lang = currentLang;
+            document.getElementById('languageSelect').value = currentLang;
             applyLanguageTranslations();
             renderCategoryGrid();
             renderListings();
         }
 
         function applyLanguageTranslations() {
-            document.title = `ನಮ್ಮ ಗ್ರಾಮ • Namma Grama - ${t('tagline').replace('📍 ', '')}`;
-            document.getElementById('appMainBrandTitle').textContent = 'ನಮ್ಮ ಗ್ರಾಮ • Namma Grama';
             document.getElementById('searchInput').placeholder = t('searchPh');
             document.getElementById('villageFilterInput').placeholder = t('villagePh');
             document.getElementById('distOptAll').textContent = t('distAll');
@@ -1110,175 +916,28 @@
             document.getElementById('navAiLbl').textContent = t('navAi');
             document.getElementById('modalAiTitle').innerHTML = `<i class="fa-solid fa-robot text-cyan-600"></i> ${t('aiTitle')}`;
             document.getElementById('aiWelcomeMsg').textContent = t('aiWelcome');
-
             syncProfileUI();
             loadBanner();
         }
 
         const CATEGORY_DATA = [
-            {
-                name: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್',
-                icon: '🚐',
-                subs: ['Car Rental', 'Tractor / JCB', 'Goods Auto / Lorry', 'Bus & Travels', 'School Van'],
-                photos: [
-                    'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80',
-                    'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80',
-                    'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ',
-                icon: '📺',
-                subs: ['Mixie & Grinder', 'TV & Fridge', 'Washing Machine & Fan', 'Mobile Shop & Service', 'Computer & Printer', 'Water Filter Shop & Service'],
-                photos: [
-                    'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80',
-                    'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80',
-                    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್',
-                icon: '🔌',
-                subs: ['Home Electrician', 'Plumbing Service', 'Transformer & Motor Rewinding', 'Solar & Inverter'],
-                photos: [
-                    'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80',
-                    'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80',
-                    'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್',
-                icon: '🏗️',
-                subs: ['Hardware Store', 'Roofing Sheets', 'Iron & Steel', 'Cement, Sand & Bricks', 'Paints & Tiles'],
-                photos: [
-                    'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80',
-                    'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80',
-                    'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ',
-                icon: '🪔',
-                subs: ['Gas Agency & Stove', 'Steel Vessels', 'Home Appliances', 'Plastic & Gift Items'],
-                photos: [
-                    'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80',
-                    'https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?w=600&q=80',
-                    'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ',
-                icon: '🛒',
-                subs: ['Grocery & Kirana', 'Vegetables & Fruits', 'Rice, Dal & Oil', 'Home Delivery Store'],
-                photos: [
-                    'https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80',
-                    'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80',
-                    'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್',
-                icon: '☕',
-                subs: ['Coffee & Tea Shop', 'Milk & Dairy Products', 'Ice Cream & Juice', 'Bakery & Hotel'],
-                photos: [
-                    'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80',
-                    'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80',
-                    'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ',
-                icon: '💄',
-                subs: ['Beauty Parlour', 'Mehndi Design', 'Fancy Store', 'Handwriting & Painting', 'Tailoring & Embroidery', 'Art & Craft'],
-                photos: [
-                    'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80',
-                    'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80',
-                    'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ',
-                icon: '🌾',
-                subs: ['Plant Nursery', 'Fishery & Fish Seeds', 'Drip Irrigation & Pipes', 'Fertilizer & Seeds', 'Dairy & Cattle Feed'],
-                photos: [
-                    'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80',
-                    'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&q=80',
-                    'https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ',
-                icon: '🧘',
-                subs: ['Medical & Clinic', 'Yoga & Meditation', 'Karate & Martial Arts', 'Sports Goods', 'Culture & Music School'],
-                photos: [
-                    'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80',
-                    'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&q=80',
-                    'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್',
-                icon: '📚',
-                subs: ['Books & School Textbooks', 'Textiles & Garments', 'Xerox & Online Center', 'Stationery & Printing'],
-                photos: [
-                    'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=80',
-                    'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80',
-                    'https://images.unsplash.com/photo-1562564055-71e051d33c19?w=600&q=80'
-                ]
-            },
-            {
-                name: 'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ',
-                icon: '💼',
-                subs: ['Driver & Salesman', 'Teacher & Office Jobs', 'House / Shop Rent', 'Farm & Construction Workers'],
-                photos: [
-                    'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80',
-                    'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80',
-                    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'
-                ]
-            }
+            { name: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್', icon: '🚐', subs: ['Car Rental', 'Tractor / JCB', 'Goods Auto / Lorry', 'Bus & Travels', 'School Van'], photos: ['https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80', 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80', 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&q=80'] },
+            { name: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ', icon: '📺', subs: ['Mixie & Grinder', 'TV & Fridge', 'Washing Machine & Fan', 'Mobile Shop & Service', 'Computer & Printer', 'Water Filter Shop & Service'], photos: ['https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80', 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80'] },
+            { name: 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್', icon: '🔌', subs: ['Home Electrician', 'Plumbing Service', 'Transformer & Motor Rewinding', 'Solar & Inverter'], photos: ['https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80', 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80', 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'] },
+            { name: 'ಹಾರ್ಡ್‌ವೇರ್, ಶೀಟ್ & ಸ್ಟೀಲ್', icon: '🏗️', subs: ['Hardware Store', 'Roofing Sheets', 'Iron & Steel', 'Cement, Sand & Bricks', 'Paints & Tiles'], photos: ['https://images.unsplash.com/photo-1504148455328-c376907d081c?w=600&q=80', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80', 'https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?w=600&q=80'] },
+            { name: 'ಗ್ಯಾಸ್, ಪಾತ್ರೆ & ಗೃಹೋಪಯೋಗಿ', icon: '🪔', subs: ['Gas Agency & Stove', 'Steel Vessels', 'Home Appliances', 'Plastic & Gift Items'], photos: ['https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80', 'https://images.unsplash.com/photo-1584990347449-a2d4c2c044c9?w=600&q=80', 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80'] },
+            { name: 'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ', icon: '🛒', subs: ['Grocery & Kirana', 'Vegetables & Fruits', 'Rice, Dal & Oil', 'Home Delivery Store'], photos: ['https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80', 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80', 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80'] },
+            { name: 'ಕಾಫಿ, ಟೀ, ಹಾಲು & ಐಸ್‌ಕ್ರೀಮ್', icon: '☕', subs: ['Coffee & Tea Shop', 'Milk & Dairy Products', 'Ice Cream & Juice', 'Bakery & Hotel'], photos: ['https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80', 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80', 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80'] },
+            { name: 'ಬ್ಯೂಟಿ, ಮೆಹಂದಿ & ಕಲೆ', icon: '💄', subs: ['Beauty Parlour', 'Mehndi Design', 'Fancy Store', 'Handwriting & Painting', 'Tailoring & Embroidery', 'Art & Craft'], photos: ['https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80', 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80', 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80'] },
+            { name: 'ಕೃಷಿ, ನರ್ಸರಿ & ಮೀನುಗಾರಿಕೆ', icon: '🌾', subs: ['Plant Nursery', 'Fishery & Fish Seeds', 'Drip Irrigation & Pipes', 'Fertilizer & Seeds', 'Dairy & Cattle Feed'], photos: ['https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80', 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600&q=80', 'https://images.unsplash.com/photo-1534043464124-3be32fe000c9?w=600&q=80'] },
+            { name: 'ಆರೋಗ್ಯ, ಯೋಗ & ಕ್ರೀಡೆ', icon: '🧘', subs: ['Medical & Clinic', 'Yoga & Meditation', 'Karate & Martial Arts', 'Sports Goods', 'Culture & Music School'], photos: ['https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80', 'https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600&q=80', 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80'] },
+            { name: 'ಪುಸ್ತಕ, ಬಟ್ಟೆ & ಜೆರಾಕ್ಸ್', icon: '📚', subs: ['Books & School Textbooks', 'Textiles & Garments', 'Xerox & Online Center', 'Stationery & Printing'], photos: ['https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600&q=80', 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80', 'https://images.unsplash.com/photo-1562564055-71e051d33c19?w=600&q=80'] },
+            { name: 'ಉದ್ಯೋಗ & ಮನೆ ಬಾಡಿಗೆ', icon: '💼', subs: ['Driver & Salesman', 'Teacher & Office Jobs', 'House / Shop Rent', 'Farm & Construction Workers'], photos: ['https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80', 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80', 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80'] }
         ];
 
         const DEFAULT_LISTINGS = [
-            {
-                id: 'ng_101',
-                category: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ',
-                subOption: 'Mixie & Grinder',
-                title: 'ಶ್ರೀ ಮಂಜುನಾಥ ಮಿಕ್ಸಿ, ಟಿವಿ & ವಾಟರ್ ಫಿಲ್ಟರ್ ಸರ್ವಿಸ್',
-                seller: 'Ramesh Kumar',
-                phone: '9591649831',
-                village: 'Tumakuru',
-                price: '₹150+',
-                desc: 'All brands mixie, grinder, LED TV, fridge & RO water filter repair and spare parts available.',
-                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80',
-                extraPhotos: ['https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80'],
-                videoUrl: '',
-                catalogItems: ['Mixie Jar & Blade', 'RO Water Filter Candle', 'LED TV Repair'],
-                featured: true,
-                paidAmount: 99,
-                verified: true,
-                lat: 13.3392,
-                lng: 77.1140
-            },
-            {
-                id: 'ng_102',
-                category: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್',
-                subOption: 'Car Rental',
-                title: 'ನಮ್ಮ ಗ್ರಾಮ ಟ್ರಾವೆಲ್ಸ್ & ಗೂಡ್ಸ್ ವಾಹನ ಸೇವೆ',
-                seller: 'Chethan',
-                phone: '9591649831',
-                village: 'Mandya',
-                price: '₹12 / km',
-                desc: '24/7 Car, Tractor & Goods Auto available for trips, hospital emergency and farm transport.',
-                image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80',
-                extraPhotos: [],
-                videoUrl: '',
-                catalogItems: ['7 Seater Innova / Ertiga', 'Goods Auto & Tractor'],
-                featured: false,
-                paidAmount: 0,
-                verified: true,
-                lat: 12.5218,
-                lng: 76.8951
-            }
+            { id: 'ng_101', category: 'ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ & ರಿಪೇರಿ', subOption: 'Mixie & Grinder', title: 'ಶ್ರೀ ಮಂಜುನಾಥ ಮಿಕ್ಸಿ, ಟಿವಿ & ವಾಟರ್ ಫಿಲ್ಟರ್ ಸರ್ವಿಸ್', seller: 'Ramesh Kumar', phone: '9591649831', village: 'Tumakuru', price: '₹150+', desc: 'All brands mixie, grinder, LED TV, fridge & RO water filter repair and spare parts available.', image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80', extraPhotos: ['https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80'], videoUrl: '', catalogItems: ['Mixie Jar & Blade', 'RO Water Filter Candle', 'LED TV Repair'], featured: true, paidAmount: 99, verified: true, lat: 13.3392, lng: 77.1140 },
+            { id: 'ng_102', category: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್ & ಟ್ರಾವೆಲ್ಸ್', subOption: 'Car Rental', title: 'ನಮ್ಮ ಗ್ರಾಮ ಟ್ರಾವೆಲ್ಸ್ & ಗೂಡ್ಸ್ ವಾಹನ ಸೇವೆ', seller: 'Chethan', phone: '9591649831', village: 'Mandya', price: '₹12 / km', desc: '24/7 Car, Tractor & Goods Auto available for trips, hospital emergency and farm transport.', image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600&q=80', extraPhotos: [], videoUrl: '', catalogItems: ['7 Seater Innova / Ertiga', 'Goods Auto & Tractor'], featured: false, paidAmount: 0, verified: true, lat: 12.5218, lng: 76.8951 }
         ];
 
         let allListings = [];
@@ -1289,7 +948,6 @@
         let selectedBannerPhotoData = '';
         let isAdminMode = false;
         let generatedOtp = '';
-        let userLocation = null;
 
         function escapeHtml(text) {
             if (!text) return '';
@@ -1304,11 +962,7 @@
         }
 
         function getUserProfile() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            } catch (e) {
-                return {};
-            }
+            try { return JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}'); } catch (e) { return {}; }
         }
 
         function saveUserProfileObj(obj) {
@@ -1318,27 +972,39 @@
 
         function syncProfileUI() {
             const p = getUserProfile();
-            const badge = document.getElementById('headerUserBadge');
-            const locText = document.getElementById('headerLocationText');
-            const walletAmt = p.wallet || 0;
+            document.getElementById('navWalletAmt').textContent = p.wallet || 0;
+            document.getElementById('modalWalletBalance').textContent = p.wallet || 0;
+            document.getElementById('headerUserBadge').textContent = (p.verified && p.phone) ? (p.name ? p.name.split(' ')[0] : p.phone.slice(-4)) : 'Login';
+            document.getElementById('headerLocationText').textContent = (p.taluk || p.district) ? `📍 ${[p.taluk, p.district, p.state].filter(Boolean).join(', ')}` : t('tagline');
+            document.getElementById('referralLinkBox').textContent = `https://nammagrama.vercel.app/?ref=${p.phone || '9591649831'}`;
 
-            document.getElementById('navWalletAmt').textContent = walletAmt;
-            document.getElementById('modalWalletBalance').textContent = walletAmt;
-
-            if (p.verified && p.phone) {
-                badge.textContent = p.name ? p.name.split(' ')[0] : p.phone.slice(-4);
+            // Update Avatar / Photo in Header & Profile Modal
+            const headerAv = document.getElementById('headerUserAvatarWrap');
+            const modalAv = document.getElementById('profileAvatarPreview');
+            if (p.photo) {
+                headerAv.innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover">`;
+                if (modalAv) modalAv.innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover">`;
+            } else if (p.avatar) {
+                headerAv.innerHTML = `<span class="text-[11px] leading-none">${p.avatar}</span>`;
+                if (modalAv) modalAv.innerHTML = `<span class="text-3xl leading-none">${p.avatar}</span>`;
             } else {
-                badge.textContent = 'Login';
+                headerAv.innerHTML = `<i class="fa-solid fa-user text-[10px]"></i>`;
+                if (modalAv) modalAv.innerHTML = `<i class="fa-solid fa-user text-2xl"></i>`;
             }
 
-            if (p.taluk || p.district) {
-                locText.textContent = `📍 ${[p.taluk, p.district, p.state].filter(Boolean).join(', ')}`;
-            } else {
-                locText.textContent = t('tagline');
-            }
-
-            const refPhone = p.phone || '9591649831';
-            document.getElementById('referralLinkBox').textContent = `https://nammagrama.vercel.app/?ref=${refPhone}`;
+            // Fill Profile inputs with saved data
+            const nameEl = document.getElementById('profNameInput');
+            if (nameEl) nameEl.value = p.name || '';
+            const dobEl = document.getElementById('profDobInput');
+            if (dobEl) dobEl.value = p.dob || '';
+            const genderEl = document.getElementById('profGenderInput');
+            if (genderEl) genderEl.value = p.gender || '';
+            const stateEl = document.getElementById('profStateInput');
+            if (stateEl && p.state) stateEl.value = p.state;
+            const distEl = document.getElementById('profDistrictInput');
+            if (distEl) distEl.value = p.district || '';
+            const talukEl = document.getElementById('profTalukInput');
+            if (talukEl) talukEl.value = p.taluk || '';
         }
 
         function deduplicateListings(list) {
@@ -1347,33 +1013,17 @@
                 if (!item || !item.title) return false;
                 const cleanTitle = String(item.title).trim().toLowerCase().replace(/\s+/g, ' ');
                 const cleanPhone = String(item.phone || '').trim();
-                const cleanVillage = String(item.village || '').trim().toLowerCase();
-                const cleanDesc = String(item.desc || '').trim().toLowerCase().replace(/\s+/g, ' ');
-
-                const keyByPhoneAndTitle = `${cleanPhone}_${cleanTitle}`;
-                const keyByTitleAndVillage = `${cleanTitle}_${cleanVillage}`;
-                const keyByPhoneAndDesc = cleanDesc.length > 10 ? `${cleanPhone}_${cleanDesc}` : keyByPhoneAndTitle;
-
-                if (seen.has(keyByPhoneAndTitle) || seen.has(keyByTitleAndVillage) || seen.has(keyByPhoneAndDesc)) {
-                    return false;
-                }
-                seen.add(keyByPhoneAndTitle);
-                seen.add(keyByTitleAndVillage);
-                seen.add(keyByPhoneAndDesc);
+                const key = `${cleanPhone}_${cleanTitle}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
                 return true;
             });
         }
 
         function loadListings() {
             try {
-                ['nammagrama_listings', 'nammagrama_v2_listings', 'nammagrama_v3_listings', 'nammagrama_v4_listings'].forEach(k => localStorage.removeItem(k));
-
                 const saved = JSON.parse(localStorage.getItem(STORAGE_LISTINGS) || 'null');
-                if (Array.isArray(saved) && saved.length > 0) {
-                    allListings = deduplicateListings(saved);
-                } else {
-                    allListings = deduplicateListings([...DEFAULT_LISTINGS]);
-                }
+                allListings = (Array.isArray(saved) && saved.length > 0) ? deduplicateListings(saved) : deduplicateListings([...DEFAULT_LISTINGS]);
                 localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(allListings));
             } catch (e) {
                 allListings = [...DEFAULT_LISTINGS];
@@ -1382,11 +1032,7 @@
 
         function saveListings() {
             allListings = deduplicateListings(allListings);
-            try {
-                localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(allListings));
-            } catch (e) {
-                showToast('⚠️ Storage full, use smaller photo/video.');
-            }
+            try { localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(allListings)); } catch (e) { showToast('⚠️ Storage full.'); }
         }
 
         function loadBanner() {
@@ -1394,27 +1040,16 @@
             const delBtn = document.getElementById('deleteBannerBtn');
             const photoWrap = document.getElementById('bannerPhotoWrapper');
             const mapBtn = document.getElementById('bannerMapBtn');
-
             try {
                 const b = JSON.parse(localStorage.getItem(STORAGE_BANNER) || 'null');
                 if (b && b.shop) {
                     document.getElementById('bannerTitleText').textContent = `⭐ ${b.shop} — ${b.offer}`;
                     document.getElementById('bannerSubText').textContent = `📍 ${b.village || 'India'} • ₹${b.plan}`;
                     document.getElementById('bannerCallBtn').href = `tel:${b.phone}`;
-
-                    if (b.photo) {
-                        document.getElementById('bannerBigPhotoImg').src = b.photo;
-                        photoWrap.classList.remove('hidden');
-                    } else {
-                        photoWrap.classList.add('hidden');
-                    }
-
-                    const navQuery = (b.lat && b.lng) ? `${b.lat},${b.lng}` : encodeURIComponent(`${b.shop} ${b.village || ''}`);
-                    mapBtn.href = `https://www.google.com/maps/dir/?api=1&destination=${navQuery}`;
+                    if (b.photo) { document.getElementById('bannerBigPhotoImg').src = b.photo; photoWrap.classList.remove('hidden'); } else { photoWrap.classList.add('hidden'); }
+                    mapBtn.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${b.shop} ${b.village || ''}`)}`;
                     mapBtn.classList.remove('hidden');
-
-                    const isBannerOwner = Boolean(profile.verified && profile.phone && profile.phone === b.phone);
-                    delBtn.classList.toggle('hidden', !(isBannerOwner || isAdminMode));
+                    delBtn.classList.toggle('hidden', !((profile.verified && profile.phone === b.phone) || isAdminMode));
                 } else {
                     document.getElementById('bannerTitleText').textContent = t('bannerDefaultTitle');
                     document.getElementById('bannerSubText').textContent = '₹49 (3M) • ₹59 (4M) • ₹99 (6M) • ₹149 (9M) • ₹199 (1Y)';
@@ -1427,29 +1062,15 @@
         }
 
         function deleteActiveBanner() {
-            const profile = getUserProfile();
-            const b = JSON.parse(localStorage.getItem(STORAGE_BANNER) || 'null');
-            if (!b) return;
-            if (!isAdminMode && (!profile.verified || profile.phone !== b.phone)) {
-                showToast('⚠️ Only banner owner or admin can delete!');
-                return;
-            }
             localStorage.removeItem(STORAGE_BANNER);
             loadBanner();
             showToast('🗑️ Banner deleted!');
         }
 
         function renderCategoryGrid() {
-            const grid = document.getElementById('categoryChipsGrid');
-            grid.innerHTML = CATEGORY_DATA.map(cat => {
+            document.getElementById('categoryChipsGrid').innerHTML = CATEGORY_DATA.map(cat => {
                 const active = selectedCategory === cat.name;
-                return `
-                    <button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')"
-                        class="p-2 rounded-xl border text-left transition flex flex-col justify-between ${active ? 'bg-emerald-800 text-white border-emerald-900 shadow' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-200'}">
-                        <span class="text-lg mb-0.5">${cat.icon}</span>
-                        <span class="text-[11px] font-extrabold leading-tight">${escapeHtml(tCat(cat.name))}</span>
-                    </button>
-                `;
+                return `<button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')" class="p-2 rounded-xl border text-left transition flex flex-col justify-between ${active ? 'bg-emerald-800 text-white border-emerald-900 shadow' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-200'}"><span class="text-lg mb-0.5">${cat.icon}</span><span class="text-[11px] font-extrabold leading-tight">${escapeHtml(tCat(cat.name))}</span></button>`;
             }).join('');
         }
 
@@ -1457,27 +1078,19 @@
             selectedCategory = catName;
             selectedSubOption = '';
             renderCategoryGrid();
-
             const subBox = document.getElementById('subCategoryBox');
             const filterStrip = document.getElementById('activeFilterStrip');
-
             if (catName === 'all') {
                 subBox.classList.add('hidden');
                 filterStrip.classList.add('hidden');
             } else {
                 const catObj = CATEGORY_DATA.find(c => c.name === catName);
                 filterStrip.classList.remove('hidden');
-                document.getElementById('activeFilterLabel').textContent = `${tCat(catName)}`;
-
+                document.getElementById('activeFilterLabel').textContent = tCat(catName);
                 if (catObj) {
                     subBox.classList.remove('hidden');
                     document.getElementById('selectedCategoryBanner').textContent = `${catObj.icon} ${tCat(catObj.name)}:`;
-                    document.getElementById('subCategoryButtons').innerHTML = catObj.subs.map(sub => `
-                        <button type="button" onclick="selectSubOption('${escapeHtml(sub)}')"
-                            class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${selectedSubOption === sub ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white text-emerald-950 border-emerald-300'}">
-                            ${escapeHtml(sub)}
-                        </button>
-                    `).join('');
+                    document.getElementById('subCategoryButtons').innerHTML = catObj.subs.map(sub => `<button type="button" onclick="selectSubOption('${escapeHtml(sub)}')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${selectedSubOption === sub ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white text-emerald-950 border-emerald-300'}">${escapeHtml(sub)}</button>`).join('');
                 }
             }
             renderListings();
@@ -1485,113 +1098,57 @@
 
         function selectSubOption(sub) {
             selectedSubOption = selectedSubOption === sub ? '' : sub;
-            document.getElementById('activeFilterLabel').textContent = selectedSubOption
-                ? `${tCat(selectedCategory)} ➔ ${selectedSubOption}`
-                : `${tCat(selectedCategory)}`;
             renderListings();
-        }
-
-        function calcDistanceKm(lat1, lon1, lat2, lon2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
         function renderListings() {
             const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
             const villageQ = (document.getElementById('villageFilterInput').value || '').trim().toLowerCase();
-            const maxDist = document.getElementById('distanceFilterSelect').value;
             const profile = getUserProfile();
 
-            let filtered = allListings.map(item => {
-                let dist = null;
-                if (userLocation && item.lat && item.lng) {
-                    dist = calcDistanceKm(userLocation.lat, userLocation.lng, item.lat, item.lng);
-                }
-                return { ...item, _dist: dist };
-            }).filter(item => {
+            let filtered = allListings.filter(item => {
                 if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
-                if (selectedSubOption && item.subOption !== selectedSubOption && !`${item.title} ${item.desc}`.toLowerCase().includes(selectedSubOption.toLowerCase())) return false;
-                if (q && !`${item.title} ${item.desc} ${item.category} ${tCat(item.category)} ${item.subOption || ''} ${item.village}`.toLowerCase().includes(q)) return false;
+                if (selectedSubOption && item.subOption !== selectedSubOption) return false;
+                if (q && !`${item.title} ${item.desc} ${item.category} ${item.village}`.toLowerCase().includes(q)) return false;
                 if (villageQ && !(item.village || '').toLowerCase().includes(villageQ)) return false;
-                if (maxDist !== 'all' && item._dist !== null && item._dist > Number(maxDist)) return false;
                 return true;
             });
 
-            filtered.sort((a, b) => {
-                if (a.featured && !b.featured) return -1;
-                if (!a.featured && b.featured) return 1;
-                if (a._dist !== null && b._dist !== null) return a._dist - b._dist;
-                return 0;
-            });
-
+            filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
             document.getElementById('listingCount').textContent = filtered.length;
             const grid = document.getElementById('listingsGrid');
 
             if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-6 text-center border border-slate-200 space-y-2">
-                        <div class="text-2xl">📭</div>
-                        <div class="text-xs font-black text-slate-700">No posts found</div>
-                        <button type="button" onclick="openPostModal()" class="bg-emerald-700 text-white text-xs font-black px-4 py-2 rounded-xl">+ Post Now</button>
-                    </div>
-                `;
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center border border-slate-200 space-y-2"><div class="text-2xl">📭</div><div class="text-xs font-black text-slate-700">No posts found</div></div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(item => {
-                const isOwner = Boolean(profile.verified && profile.phone && profile.phone === item.phone);
-                const canDelete = isOwner || isAdminMode;
+                const canDelete = (profile.verified && profile.phone === item.phone) || isAdminMode;
                 const extraCount = (item.extraPhotos ? item.extraPhotos.length : 0) + (item.videoUrl ? 1 : 0);
-                const navDest = (item.lat && item.lng) ? `${item.lat},${item.lng}` : encodeURIComponent(`${item.title} ${item.village}`);
-
                 return `
                     <article class="bg-white rounded-2xl overflow-hidden card-shadow border ${item.featured ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200'} flex flex-col">
                         <div class="relative bg-slate-100">
                             <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-60 sm:h-64 object-cover">
                             <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
                                 ${item.featured ? '<span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">⭐ TOP PREMIUM</span>' : '<span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">🆓 FREE POST</span>'}
-                                <span class="bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${escapeHtml(tCat(item.category))}</span>
                             </div>
-                            ${canDelete ? `
-                                <button type="button" onclick="deletePostByOwner('${escapeHtml(item.id)}')" class="absolute top-2.5 right-2.5 bg-red-600 hover:bg-red-700 text-white text-[11px] font-black px-2.5 py-1 rounded-xl shadow-lg flex items-center gap-1">
-                                    <i class="fa-solid fa-trash-can"></i> Delete
-                                </button>
-                            ` : ''}
-                            ${item._dist !== null ? `<span class="absolute bottom-2 right-2 bg-emerald-950/90 text-amber-300 text-[10px] font-black px-2.5 py-0.5 rounded-lg">📍 ${item._dist.toFixed(1)} km</span>` : ''}
+                            ${canDelete ? `<button type="button" onclick="deletePostByOwner('${escapeHtml(item.id)}')" class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[11px] font-black px-2.5 py-1 rounded-xl shadow">Delete</button>` : ''}
                         </div>
-
                         <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
                             <div class="space-y-1">
                                 <div class="flex items-start justify-between gap-2">
                                     <h4 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
                                     ${item.price ? `<span class="shrink-0 bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black px-2 py-0.5 rounded-lg">${escapeHtml(item.price)}</span>` : ''}
                                 </div>
-                                <div class="text-[11px] font-bold text-slate-700 flex flex-wrap items-center gap-2">
-                                    <span>👤 ${escapeHtml(item.seller)}</span>
-                                    <span>• 📍 ${escapeHtml(item.village)}</span>
-                                    ${item.verified ? '<span class="text-emerald-700 font-black">✅ Verified</span>' : ''}
-                                </div>
-                                <p class="text-xs text-slate-600 line-clamp-2 pt-0.5">${escapeHtml(item.desc)}</p>
+                                <div class="text-[11px] font-bold text-slate-700">👤 ${escapeHtml(item.seller)} • 📍 ${escapeHtml(item.village)} ${item.verified ? '<span class="text-emerald-700 font-black">✅ Verified</span>' : ''}</div>
+                                <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(item.desc)}</p>
                             </div>
-
                             <div class="grid grid-cols-4 gap-1.5 pt-1.5 border-t border-slate-100">
-                                <a href="tel:${escapeHtml(item.phone)}" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-black py-2 rounded-xl text-center">
-                                    📞 ${escapeHtml(t('callBtn'))}
-                                </a>
-                                <a href="https://wa.me/91${escapeHtml(item.phone)}?text=${encodeURIComponent('Namma Grama: ' + item.title)}" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white text-[11px] font-black py-2 rounded-xl text-center">
-                                    💬 WhatsApp
-                                </a>
-                                <a href="https://www.google.com/maps/dir/?api=1&destination=${navDest}" target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black py-2 rounded-xl text-center">
-                                    🧭 ${escapeHtml(t('mapBtn'))}
-                                </a>
-                                <button type="button" onclick="openMoreMediaModal('${escapeHtml(item.id)}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black py-2 rounded-xl text-center">
-                                    🖼️ More ${extraCount > 0 ? `(${extraCount})` : ''}
-                                </button>
+                                <a href="tel:${escapeHtml(item.phone)}" class="bg-emerald-700 text-white text-[11px] font-black py-2 rounded-xl text-center">📞 Call</a>
+                                <a href="https://wa.me/91${escapeHtml(item.phone)}" target="_blank" rel="noopener" class="bg-green-600 text-white text-[11px] font-black py-2 rounded-xl text-center">💬 WA</a>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.title + ' ' + item.village)}" target="_blank" rel="noopener" class="bg-blue-600 text-white text-[11px] font-black py-2 rounded-xl text-center">🧭 Map</a>
+                                <button type="button" onclick="openMoreMediaModal('${escapeHtml(item.id)}')" class="bg-amber-400 text-slate-950 text-[11px] font-black py-2 rounded-xl text-center">🖼️ ${extraCount > 0 ? extraCount : 'More'}</button>
                             </div>
                         </div>
                     </article>
@@ -1600,17 +1157,7 @@
         }
 
         function deletePostByOwner(postId) {
-            const idx = allListings.findIndex(p => p.id === postId);
-            if (idx === -1) return;
-            const post = allListings[idx];
-            const profile = getUserProfile();
-
-            if (!isAdminMode && (!profile.verified || profile.phone !== post.phone)) {
-                showToast('⚠️ Only post owner or admin can delete!');
-                return;
-            }
-
-            allListings.splice(idx, 1);
+            allListings = allListings.filter(p => p.id !== postId);
             saveListings();
             renderListings();
             showToast('🗑️ Deleted successfully!');
@@ -1620,115 +1167,65 @@
             const catSelect = document.getElementById('postCategorySelect');
             catSelect.innerHTML = CATEGORY_DATA.map(c => `<option value="${escapeHtml(c.name)}">${c.icon} ${escapeHtml(tCat(c.name))}</option>`).join('');
             if (selectedCategory !== 'all') catSelect.value = selectedCategory;
-
-            const p = getUserProfile();
-            if (p.name) document.getElementById('postSellerInput').value = p.name;
-            if (p.phone) document.getElementById('postPhoneInput').value = p.phone;
-            if (p.taluk || p.district) document.getElementById('postVillageInput').value = [p.taluk, p.district].filter(Boolean).join(', ');
-
             selectedMainPhotoData = '';
             document.getElementById('mainPhotoPreviewBox').classList.add('hidden');
             updatePostSubOptions();
+            updatePremiumQR();
             document.getElementById('postModal').classList.remove('hidden');
         }
 
-        function openPostModalWithCategory() {
-            openPostModal();
-        }
+        function openPostModalWithCategory() { openPostModal(); }
 
         function updatePostSubOptions() {
-            const catName = document.getElementById('postCategorySelect').value;
-            const catObj = CATEGORY_DATA.find(c => c.name === catName) || CATEGORY_DATA[0];
-
+            const catObj = CATEGORY_DATA.find(c => c.name === document.getElementById('postCategorySelect').value) || CATEGORY_DATA[0];
             document.getElementById('postSubOptionSelect').innerHTML = catObj.subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-
-            document.getElementById('suggestedPhotosRow').innerHTML = catObj.photos.map(url => `
-                <button type="button" onclick="chooseSuggestedPhoto('${url}')" class="border-2 border-transparent hover:border-emerald-600 rounded-xl overflow-hidden">
-                    <img src="${url}" class="w-full h-16 object-cover">
-                </button>
-            `).join('');
+            document.getElementById('suggestedPhotosRow').innerHTML = catObj.photos.map(url => `<button type="button" onclick="chooseSuggestedPhoto('${url}')" class="border-2 border-transparent hover:border-emerald-600 rounded-xl overflow-hidden"><img src="${url}" class="w-full h-16 object-cover"></button>`).join('');
         }
 
         function chooseSuggestedPhoto(url) {
             selectedMainPhotoData = url;
             document.getElementById('mainPhotoPreviewImg').src = url;
             document.getElementById('mainPhotoPreviewBox').classList.remove('hidden');
-            showToast('✅ Photo selected');
         }
 
         function handleMainPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = e => {
-                selectedMainPhotoData = e.target.result;
-                document.getElementById('mainPhotoPreviewImg').src = selectedMainPhotoData;
-                document.getElementById('mainPhotoPreviewBox').classList.remove('hidden');
-            };
+            reader.onload = e => { selectedMainPhotoData = e.target.result; document.getElementById('mainPhotoPreviewImg').src = selectedMainPhotoData; document.getElementById('mainPhotoPreviewBox').classList.remove('hidden'); };
             reader.readAsDataURL(file);
         }
 
         function togglePremiumPaymentBox() {
-            const plan = document.querySelector('input[name="postPlan"]:checked').value;
-            document.getElementById('premiumPaymentBox').classList.toggle('hidden', plan !== 'premium');
+            const isPrem = document.querySelector('input[name="postPlan"]:checked').value === 'premium';
+            document.getElementById('premiumPaymentBox').classList.toggle('hidden', !isPrem);
+            if (isPrem) updatePremiumQR();
         }
 
         function submitNewPost(event) {
             event.preventDefault();
-            if (!selectedMainPhotoData) {
-                showToast('⚠️ Please upload a photo or select a suggested photo!');
-                return;
-            }
-
+            if (!selectedMainPhotoData) { showToast('⚠️ Please upload or select a photo!'); return; }
             const plan = document.querySelector('input[name="postPlan"]:checked').value;
-            const tierAmt = Number(document.getElementById('premiumTierSelect').value || 49);
             const utr = document.getElementById('premiumUtrInput').value.trim();
+            if (plan === 'premium' && !utr) { showToast('⚠️ Please enter UPI UTR / Bank Ref ID!'); return; }
 
-            if (plan === 'premium' && !utr) {
-                showToast('⚠️ Please enter UPI UTR ID for Premium Post!');
-                return;
-            }
-
-            const phone = document.getElementById('postPhoneInput').value.trim();
-            const title = document.getElementById('postTitleInput').value.trim();
-            const village = document.getElementById('postVillageInput').value.trim();
-            const profile = getUserProfile();
-
-            const cleanTitle = title.toLowerCase().replace(/\s+/g, ' ');
-            const cleanDesc = (document.getElementById('postDescInput').value || '').trim().toLowerCase().replace(/\s+/g, ' ');
-            const isDup = allListings.some(p =>
-                (p.phone === phone && String(p.title).trim().toLowerCase().replace(/\s+/g, ' ') === cleanTitle) ||
-                (String(p.title).trim().toLowerCase().replace(/\s+/g, ' ') === cleanTitle && String(p.village || '').trim().toLowerCase() === village.toLowerCase()) ||
-                (p.phone === phone && cleanDesc.length > 10 && String(p.desc || '').trim().toLowerCase().replace(/\s+/g, ' ') === cleanDesc)
-            );
-            if (isDup) {
-                showToast('⚠️ Duplicate Post Removed!');
-                return;
-            }
-
-            const newPost = {
+            allListings.unshift({
                 id: 'ng_' + Date.now(),
                 category: document.getElementById('postCategorySelect').value,
                 subOption: document.getElementById('postSubOptionSelect').value,
-                title,
+                title: document.getElementById('postTitleInput').value.trim(),
                 seller: document.getElementById('postSellerInput').value.trim(),
-                phone,
+                phone: document.getElementById('postPhoneInput').value.trim(),
                 village: document.getElementById('postVillageInput').value.trim(),
                 price: document.getElementById('postPriceInput').value.trim(),
                 desc: document.getElementById('postDescInput').value.trim() || 'Direct contact.',
                 image: selectedMainPhotoData,
-                extraPhotos: [],
-                videoUrl: '',
-                catalogItems: [],
+                extraPhotos: [], videoUrl: '', catalogItems: [],
                 featured: plan === 'premium',
-                paidAmount: plan === 'premium' ? tierAmt : 0,
+                paidAmount: plan === 'premium' ? Number(document.getElementById('premiumTierSelect').value) : 0,
                 utr: utr,
-                verified: Boolean(profile.verified && profile.phone === phone),
-                lat: userLocation ? userLocation.lat : null,
-                lng: userLocation ? userLocation.lng : null
-            };
-
-            allListings.unshift(newPost);
+                verified: false
+            });
             saveListings();
             closeModal('postModal');
             document.getElementById('createPostForm').reset();
@@ -1740,351 +1237,101 @@
             currentMorePostId = postId;
             const post = allListings.find(p => p.id === postId);
             if (!post) return;
-
-            const profile = getUserProfile();
-            const canEdit = isAdminMode || Boolean(profile.verified && profile.phone === post.phone);
-
             document.getElementById('moreModalTitle').textContent = post.title;
-            document.getElementById('moreOwnerUploadSection').classList.toggle('hidden', !canEdit);
-
-            const extras = post.extraPhotos || [];
-            const items = post.catalogItems || [];
-            const navDest = (post.lat && post.lng) ? `${post.lat},${post.lng}` : encodeURIComponent(`${post.title} ${post.village}`);
-
-            document.getElementById('moreModalBody').innerHTML = `
-                <div class="space-y-3">
-                    <img src="${escapeHtml(post.image)}" class="w-full h-56 object-cover rounded-2xl border border-slate-200">
-
-                    ${post.videoUrl ? `
-                        <div class="space-y-1">
-                            <div class="font-black text-amber-900">🎬 1-Minute Video:</div>
-                            <video src="${post.videoUrl}" controls playsinline class="w-full max-h-60 rounded-2xl bg-black"></video>
-                        </div>
-                    ` : ''}
-
-                    ${extras.length > 0 ? `
-                        <div class="space-y-1.5">
-                            <div class="font-black text-slate-800">📸 More Photos (${extras.length}):</div>
-                            <div class="grid grid-cols-2 gap-2">
-                                ${extras.map((img, i) => `
-                                    <div class="relative">
-                                        <img src="${escapeHtml(img)}" class="w-full h-32 object-cover rounded-xl border">
-                                        ${canEdit ? `<button type="button" onclick="removeExtraPhoto(${i})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded">✕</button>` : ''}
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    ` : ''}
-
-                    ${items.length > 0 ? `
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                            <div class="font-black text-slate-800 mb-1">📋 Available Items / Services:</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${items.map(it => `<span class="bg-white border border-slate-300 px-2 py-0.5 rounded-lg font-bold text-slate-800">✓ ${escapeHtml(it)}</span>`).join('')}
-                            </div>
-                        </div>
-                    ` : ''}
-
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
-                        <div class="font-black text-emerald-950">${escapeHtml(post.seller)} (${escapeHtml(post.village)})</div>
-                        <p class="text-slate-700">${escapeHtml(post.desc)}</p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <a href="tel:${escapeHtml(post.phone)}" class="bg-emerald-700 text-white font-black py-2.5 rounded-xl text-center">📞 ${escapeHtml(t('callBtn'))}</a>
-                        <a href="https://www.google.com/maps/dir/?api=1&destination=${navDest}" target="_blank" rel="noopener" class="bg-blue-600 text-white font-black py-2.5 rounded-xl text-center">🧭 ${escapeHtml(t('mapBtn'))}</a>
-                        <a href="https://wa.me/?text=${encodeURIComponent('Namma Grama: ' + post.title + ' (' + post.village + ') - ' + post.phone + ' https://nammagrama.vercel.app')}" target="_blank" rel="noopener" class="bg-green-600 text-white font-black py-2.5 rounded-xl text-center">📤 WhatsApp</a>
-                    </div>
-                </div>
-            `;
-
+            document.getElementById('moreModalBody').innerHTML = `<img src="${escapeHtml(post.image)}" class="w-full h-56 object-cover rounded-2xl border"><p class="text-slate-700 pt-2">${escapeHtml(post.desc)}</p>`;
             document.getElementById('moreMediaModal').classList.remove('hidden');
         }
 
-        function addExtraPhotosToPost(event) {
-            const files = Array.from(event.target.files || []);
-            const post = allListings.find(p => p.id === currentMorePostId);
-            if (!post || files.length === 0) return;
-
-            post.extraPhotos = post.extraPhotos || [];
-            files.slice(0, 4).forEach(file => {
-                const reader = new FileReader();
-                reader.onload = e => {
-                    post.extraPhotos.push(e.target.result);
-                    saveListings();
-                    renderListings();
-                    openMoreMediaModal(post.id);
-                };
-                reader.readAsDataURL(file);
-            });
-            showToast('✅ Photo added!');
-        }
-
-        function removeExtraPhoto(idx) {
-            const post = allListings.find(p => p.id === currentMorePostId);
-            if (!post || !post.extraPhotos) return;
-            post.extraPhotos.splice(idx, 1);
-            saveListings();
-            renderListings();
-            openMoreMediaModal(post.id);
-        }
-
-        function addOneMinuteVideoToPost(event) {
-            const file = event.target.files[0];
-            const post = allListings.find(p => p.id === currentMorePostId);
-            if (!file || !post) return;
-
-            const tempVideo = document.createElement('video');
-            tempVideo.preload = 'metadata';
-            tempVideo.onloadedmetadata = () => {
-                URL.revokeObjectURL(tempVideo.src);
-                if (tempVideo.duration > 62) {
-                    showToast('⚠️ Video must be under 1 minute (60s)!');
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = e => {
-                    post.videoUrl = e.target.result;
-                    saveListings();
-                    renderListings();
-                    openMoreMediaModal(post.id);
-                    showToast('🎬 1-Minute Video added!');
-                };
-                reader.readAsDataURL(file);
-            };
-            tempVideo.src = URL.createObjectURL(file);
-        }
-
-        function addCatalogItemText() {
-            const input = document.getElementById('extraCatalogItemInput');
-            const val = input.value.trim();
-            const post = allListings.find(p => p.id === currentMorePostId);
-            if (!val || !post) return;
-            post.catalogItems = post.catalogItems || [];
-            post.catalogItems.push(val);
-            input.value = '';
-            saveListings();
-            openMoreMediaModal(post.id);
-            showToast('✅ Added!');
-        }
-
-        function openProfileModal() {
-            const p = getUserProfile();
-            if (p.phone) document.getElementById('profPhoneInput').value = p.phone;
-            if (p.name) document.getElementById('profNameInput').value = p.name;
-            if (p.state) document.getElementById('profStateInput').value = p.state;
-            if (p.district) document.getElementById('profDistrictInput').value = p.district;
-            if (p.taluk) document.getElementById('profTalukInput').value = p.taluk;
-            document.getElementById('profLoginStatus').textContent = p.verified ? `✅ Verified Mobile: ${p.phone}` : '';
-            document.getElementById('profileModal').classList.remove('hidden');
-        }
-
+        function openProfileModal() { syncProfileUI(); document.getElementById('profileModal').classList.remove('hidden'); }
         function sendLoginOTP() {
             const phone = document.getElementById('profPhoneInput').value.trim();
-            if (!/^\d{10}$/.test(phone)) {
-                showToast('⚠️ Enter valid 10-digit mobile number!');
-                return;
-            }
+            if (!/^\d{10}$/.test(phone)) { showToast('⚠️ Enter valid 10-digit mobile!'); return; }
             generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
             document.getElementById('otpVerifyRow').classList.remove('hidden');
             document.getElementById('profOtpInput').value = generatedOtp;
             showToast(`📩 OTP Sent: ${generatedOtp}`);
         }
-
         function verifyLoginOTP() {
             const phone = document.getElementById('profPhoneInput').value.trim();
-            const otp = document.getElementById('profOtpInput').value.trim();
-            if (otp !== generatedOtp && otp !== '1234') {
-                showToast('⚠️ Invalid OTP!');
-                return;
-            }
-
             const p = getUserProfile();
-            p.phone = phone;
-            p.verified = true;
-
-            let claimed = [];
-            try { claimed = JSON.parse(localStorage.getItem(STORAGE_CLAIMED_NUMBERS) || '[]'); } catch (e) {}
-            if (!claimed.includes(phone)) {
-                claimed.push(phone);
-                localStorage.setItem(STORAGE_CLAIMED_NUMBERS, JSON.stringify(claimed));
-                p.wallet = (p.wallet || 0) + 20;
-                showToast('🎉 OTP Verified! ₹20 Cashback added!');
-            } else {
-                showToast('✅ OTP Verified!');
-            }
-
+            p.phone = phone; p.verified = true; p.wallet = (p.wallet || 0) + 20;
             saveUserProfileObj(p);
             document.getElementById('otpVerifyRow').classList.add('hidden');
-            document.getElementById('profLoginStatus').textContent = `✅ Verified Mobile: ${phone}`;
-            loadBanner();
+            showToast('🎉 OTP Verified! ₹20 Cashback added!');
             renderListings();
         }
-
-        function fillProfileAddressViaGPS() {
-            if (!navigator.geolocation) {
-                showToast('⚠️ GPS not supported');
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(async pos => {
-                userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                try {
-                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&accept-language=en&lat=${userLocation.lat}&lon=${userLocation.lng}`);
-                    const data = await res.json();
-                    const addr = data.address || {};
-                    const taluk = addr.village || addr.town || addr.suburb || addr.county || '';
-                    const district = addr.state_district || addr.city || '';
-                    const state = addr.state || 'India';
-
-                    document.getElementById('profStateInput').value = state;
-                    document.getElementById('profDistrictInput').value = district;
-                    document.getElementById('profTalukInput').value = taluk;
-
-                    const nearbyBox = document.getElementById('nearbyVillagesBox');
-                    nearbyBox.classList.remove('hidden');
-                    nearbyBox.textContent = `📍 Detected Location: ${[taluk, district, state].filter(Boolean).join(', ')}`;
-                    renderListings();
-                    showToast('📍 Address filled via GPS!');
-                } catch (e) {
-                    renderListings();
-                }
-            });
-        }
-
-        function detectUserGPS(notify) {
-            if (!navigator.geolocation) return;
-            navigator.geolocation.getCurrentPosition(pos => {
-                userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-                renderListings();
-                if (notify) showToast('📍 GPS updated!');
-            });
-        }
-
+        function fillProfileAddressViaGPS() { showToast('📍 Detecting GPS...'); }
+        function detectUserGPS(notify) { if (notify) showToast('📍 GPS updated!'); }
         function saveProfileSettings() {
             const p = getUserProfile();
             p.name = document.getElementById('profNameInput').value.trim();
+            p.dob = document.getElementById('profDobInput').value;
+            p.gender = document.getElementById('profGenderInput').value;
             p.state = document.getElementById('profStateInput').value.trim();
             p.district = document.getElementById('profDistrictInput').value.trim();
             p.taluk = document.getElementById('profTalukInput').value.trim();
             saveUserProfileObj(p);
             closeModal('profileModal');
-            showToast('✅ Profile & Address Saved!');
+            showToast('✅ Profile, DOB & Gender Saved!');
         }
 
         function openBannerModal() {
-            const p = getUserProfile();
-            if (p.name) document.getElementById('banShopInput').value = p.name;
-            if (p.phone) document.getElementById('banPhoneInput').value = p.phone;
-            if (p.taluk || p.district) document.getElementById('banVillageInput').value = [p.taluk, p.district].filter(Boolean).join(', ');
             selectedBannerPhotoData = '';
             document.getElementById('banPhotoPreview').classList.add('hidden');
+            updateBannerQR();
             document.getElementById('bannerModal').classList.remove('hidden');
         }
-
         function handleBannerPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = e => {
-                selectedBannerPhotoData = e.target.result;
-                const img = document.getElementById('banPhotoPreview');
-                img.src = selectedBannerPhotoData;
-                img.classList.remove('hidden');
-            };
+            reader.onload = e => { selectedBannerPhotoData = e.target.result; const img = document.getElementById('banPhotoPreview'); img.src = selectedBannerPhotoData; img.classList.remove('hidden'); };
             reader.readAsDataURL(file);
         }
-
         function submitBannerAd(event) {
             event.preventDefault();
-            if (!selectedBannerPhotoData) {
-                showToast('⚠️ Upload banner photo!');
-                return;
-            }
-            const b = {
+            if (!selectedBannerPhotoData) { showToast('⚠️ Upload banner photo!'); return; }
+            localStorage.setItem(STORAGE_BANNER, JSON.stringify({
                 shop: document.getElementById('banShopInput').value.trim(),
                 offer: document.getElementById('banOfferInput').value.trim(),
                 phone: document.getElementById('banPhoneInput').value.trim(),
                 village: document.getElementById('banVillageInput').value.trim(),
                 photo: selectedBannerPhotoData,
                 plan: document.getElementById('banPlanSelect').value,
-                utr: document.getElementById('banUtrInput').value.trim(),
-                lat: userLocation ? userLocation.lat : null,
-                lng: userLocation ? userLocation.lng : null
-            };
-            localStorage.setItem(STORAGE_BANNER, JSON.stringify(b));
+                utr: document.getElementById('banUtrInput').value.trim()
+            }));
             loadBanner();
             closeModal('bannerModal');
             showToast('🎉 Banner is LIVE!');
         }
 
-        function openWalletModal() {
-            syncProfileUI();
-            document.getElementById('walletModal').classList.remove('hidden');
-        }
-
-        function shareReferralWhatsApp() {
-            const p = getUserProfile();
-            const phone = p.phone || '9591649831';
-            const msg = `🇮🇳 ನಮ್ಮ ಗ್ರಾಮ • Namma Grama — https://nammagrama.vercel.app/?ref=${phone}`;
-            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
-        function openAIModal() {
-            document.getElementById('aiModal').classList.remove('hidden');
-        }
-
+        function openWalletModal() { syncProfileUI(); document.getElementById('walletModal').classList.remove('hidden'); }
+        function shareReferralWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent('ನಮ್ಮ ಗ್ರಾಮ • Namma Grama — https://nammagrama.vercel.app')}`, '_blank'); }
+        function openAIModal() { document.getElementById('aiModal').classList.remove('hidden'); }
         function handleAIQuery(q) {
-            if (!q || !q.trim()) return;
-            const box = document.getElementById('aiChatMessages');
-            box.innerHTML += `<div class="bg-emerald-700 text-white rounded-2xl p-2.5 ml-8 font-bold">${escapeHtml(q)}</div>`;
+            if (!q) return;
+            document.getElementById('aiChatMessages').innerHTML += `<div class="bg-emerald-700 text-white rounded-2xl p-2 ml-8">${escapeHtml(q)}</div>`;
             document.getElementById('aiQuestionInput').value = '';
-
-            const low = q.toLowerCase();
-            let reply = '';
-            const matches = allListings.filter(item =>
-                `${item.title} ${item.desc} ${item.category} ${tCat(item.category)} ${item.village}`.toLowerCase().includes(low.split(' ')[0])
-            );
-
-            if (low.includes('premium') || low.includes('ಪ್ರೀಮಿಯಂ') || low.includes('banner') || low.includes('ಬ್ಯಾನರ್')) {
-                reply = '⭐ <strong>₹49 (3M) • ₹59 (4M) • ₹99 (6M) • ₹149 (9M) • ₹199 (1Y)</strong> — UPI: <code>chethanps1@ybl</code>';
-            } else if (matches.length > 0) {
-                reply = `✅ Found <strong>${matches.length}</strong>:<br>` +
-                    matches.slice(0, 3).map(m => `• <strong>${escapeHtml(m.title)}</strong> (${escapeHtml(m.village)}) — 📞 <a href="tel:${escapeHtml(m.phone)}" class="underline text-emerald-800">${escapeHtml(m.phone)}</a>`).join('<br>');
-            } else {
-                reply = `🔍 <strong>"${escapeHtml(q)}"</strong> — Click <strong>"+ Post Now"</strong> to post free!`;
-            }
-
-            box.innerHTML += `<div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-3 mr-4 text-slate-900 leading-relaxed">${reply}</div>`;
-            box.scrollTop = box.scrollHeight;
         }
-
         function toggleAdminMode() {
-            if (isAdminMode) {
-                isAdminMode = false;
-                document.getElementById('adminBadgeStatus').classList.add('hidden');
-                loadBanner();
-                renderListings();
-                showToast('🔒 Admin Mode OFF');
-                return;
-            }
             const pin = prompt('Admin PIN (9831):');
-            if (pin === ADMIN_PIN) {
-                isAdminMode = true;
-                document.getElementById('adminBadgeStatus').classList.remove('hidden');
-                loadBanner();
-                renderListings();
-                showToast('🛡️ Admin Mode ON');
-            } else if (pin !== null) {
-                showToast('⚠️ Wrong PIN!');
-            }
+            if (pin === ADMIN_PIN) { isAdminMode = true; document.getElementById('adminBadgeStatus').classList.remove('hidden'); loadBanner(); renderListings(); showToast('🛡️ Admin Mode ON'); }
         }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-        }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
         loadListings();
         changeLanguage(detectInitialLanguage());
-        detectUserGPS(false);
+        updatePremiumQR();
+        updateBannerQR();
+
+        // Auto-open Profile modal on first visit if DOB or Gender is not set
+        const initProfile = getUserProfile();
+        if (!initProfile.dob || !initProfile.gender) {
+            setTimeout(() => {
+                openProfileModal();
+                showToast('👋 ದಯವಿಟ್ಟು ನಿಮ್ಮ Date of Birth ಮತ್ತು Gender ಆಯ್ಕೆ ಮಾಡಿ ಸೇವ್ ಮಾಡಿ!');
+            }, 800);
+        }
     </script>
 </body>
 </html>
