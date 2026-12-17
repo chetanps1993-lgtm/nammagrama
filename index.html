@@ -176,66 +176,80 @@
             </div>
         </section>
 
-        <!-- Smart Local & Shopping Quick Row -->
-        <section class="bg-white rounded-2xl p-2.5 card-shadow border border-slate-200/80">
-            <div class="flex items-center justify-between mb-1.5 px-1">
-                <span id="lblShoppingHeader" class="text-[11px] font-black text-slate-600">🛍️ Local Shops, Food, Travel & Shopping</span>
-                <span id="lblDirectLink" class="text-[10px] text-emerald-700 font-bold">Direct Link</span>
+        <!-- Online Shopping & Brand Cards (Big Photo Style) -->
+        <section class="bg-white rounded-2xl p-3 card-shadow border border-slate-200/80 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+                <h3 id="lblShoppingHeader" class="text-xs font-black text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bag-shopping text-emerald-700"></i>
+                    ಆನ್‌ಲೈನ್ ಶಾಪಿಂಗ್ • Online Shopping
+                </h3>
+                <span id="lblDirectLink" class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">Direct Link</span>
             </div>
-            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-                <button type="button" onclick="selectCategory('ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ')" class="shrink-0 bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>🏪</span> <span id="lblLocalShopChip">Nearby Local Shop</span>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                <button type="button" onclick="selectCategory('ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ')" class="flex flex-col items-center justify-center bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200/80 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">🏪</div>
+                    <span class="text-[10px] font-black text-emerald-950 leading-tight">Local Shop</span>
                 </button>
-                <a id="affAmazonLink" href="https://www.amazon.in" target="_blank" rel="noopener" class="shrink-0 bg-amber-50 border border-amber-200 text-slate-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>📦</span> Amazon
+                <a id="affAmazonLink" href="https://www.amazon.in" target="_blank" rel="noopener" class="flex flex-col items-center justify-center bg-amber-50/60 hover:bg-amber-100/70 border border-amber-200/70 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">📦</div>
+                    <span class="text-[10px] font-black text-slate-800 leading-tight">Amazon</span>
                 </a>
-                <a id="affFlipkartLink" href="https://www.flipkart.com" target="_blank" rel="noopener" class="shrink-0 bg-blue-50 border border-blue-200 text-blue-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>🛒</span> Flipkart
+                <a id="affFlipkartLink" href="https://www.flipkart.com" target="_blank" rel="noopener" class="flex flex-col items-center justify-center bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200/70 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">🛒</div>
+                    <span class="text-[10px] font-black text-blue-900 leading-tight">Flipkart</span>
                 </a>
-                <a id="affZomatoLink" href="https://www.zomato.com" target="_blank" rel="noopener" class="shrink-0 bg-red-50 border border-red-200 text-red-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>🍔</span> Zomato
+                <a id="affMeeshoLink" href="https://www.meesho.com" target="_blank" rel="noopener" class="flex flex-col items-center justify-center bg-pink-50/60 hover:bg-pink-100/70 border border-pink-200/70 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">👗</div>
+                    <span class="text-[10px] font-black text-pink-900 leading-tight">Meesho</span>
                 </a>
-                <a id="affSwiggyLink" href="https://www.swiggy.com" target="_blank" rel="noopener" class="shrink-0 bg-orange-50 border border-orange-200 text-orange-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>🍕</span> Swiggy
+                <a id="affZomatoLink" href="https://www.zomato.com" target="_blank" rel="noopener" class="flex flex-col items-center justify-center bg-red-50/60 hover:bg-red-100/70 border border-red-200/70 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">🍔</div>
+                    <span class="text-[10px] font-black text-red-900 leading-tight">Zomato</span>
                 </a>
-                <a id="affMeeshoLink" href="https://www.meesho.com" target="_blank" rel="noopener" class="shrink-0 bg-pink-50 border border-pink-200 text-pink-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>👗</span> Meesho
+                <a id="affSwiggyLink" href="https://www.swiggy.com" target="_blank" rel="noopener" class="flex flex-col items-center justify-center bg-orange-50/60 hover:bg-orange-100/70 border border-orange-200/70 rounded-2xl p-2.5 text-center transition">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl mb-1.5">🍕</div>
+                    <span class="text-[10px] font-black text-orange-900 leading-tight">Swiggy</span>
                 </a>
-                <a id="affBigBasketLink" href="https://www.bigbasket.com" target="_blank" rel="noopener" class="shrink-0 bg-lime-50 border border-lime-200 text-lime-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+            </div>
+
+            <!-- More Brands Light Scroll Row -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
+                <a id="affBigBasketLink" href="https://www.bigbasket.com" target="_blank" rel="noopener" class="shrink-0 bg-lime-50/70 border border-lime-200 text-lime-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>🥦</span> BigBasket
                 </a>
-                <a id="affJioMartLink" href="https://www.jiomart.com" target="_blank" rel="noopener" class="shrink-0 bg-sky-50 border border-sky-200 text-sky-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affJioMartLink" href="https://www.jiomart.com" target="_blank" rel="noopener" class="shrink-0 bg-sky-50/70 border border-sky-200 text-sky-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>🛍️</span> JioMart
                 </a>
-                <a id="affBlinkitLink" href="https://blinkit.com" target="_blank" rel="noopener" class="shrink-0 bg-yellow-50 border border-yellow-300 text-yellow-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affBlinkitLink" href="https://blinkit.com" target="_blank" rel="noopener" class="shrink-0 bg-yellow-50/70 border border-yellow-300 text-yellow-950 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>⚡</span> Blinkit
                 </a>
-                <a id="affZeptoLink" href="https://www.zeptonow.com" target="_blank" rel="noopener" class="shrink-0 bg-purple-50 border border-purple-200 text-purple-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affZeptoLink" href="https://www.zeptonow.com" target="_blank" rel="noopener" class="shrink-0 bg-purple-50/70 border border-purple-200 text-purple-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>🍇</span> Zepto
                 </a>
-                <a id="affMyntraLink" href="https://www.myntra.com" target="_blank" rel="noopener" class="shrink-0 bg-rose-50 border border-rose-200 text-rose-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affMyntraLink" href="https://www.myntra.com" target="_blank" rel="noopener" class="shrink-0 bg-rose-50/70 border border-rose-200 text-rose-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>👕</span> Myntra
                 </a>
-                <a id="affAjioLink" href="https://www.ajio.com" target="_blank" rel="noopener" class="shrink-0 bg-slate-100 border border-slate-300 text-slate-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affAjioLink" href="https://www.ajio.com" target="_blank" rel="noopener" class="shrink-0 bg-slate-50 border border-slate-200 text-slate-800 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>👠</span> Ajio
                 </a>
-                <a id="affBookMyShowLink" href="https://in.bookmyshow.com" target="_blank" rel="noopener" class="shrink-0 bg-red-50 border border-red-300 text-red-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affBookMyShowLink" href="https://in.bookmyshow.com" target="_blank" rel="noopener" class="shrink-0 bg-red-50/70 border border-red-200 text-red-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>🎬</span> BookMyShow
                 </a>
-                <a id="affRedBusLink" href="https://www.redbus.in" target="_blank" rel="noopener" class="shrink-0 bg-red-50 border border-red-200 text-red-800 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affRedBusLink" href="https://www.redbus.in" target="_blank" rel="noopener" class="shrink-0 bg-red-50/70 border border-red-200 text-red-800 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>🚌</span> RedBus
                 </a>
-                <a id="affMakeMyTripLink" href="https://www.makemytrip.com" target="_blank" rel="noopener" class="shrink-0 bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affMakeMyTripLink" href="https://www.makemytrip.com" target="_blank" rel="noopener" class="shrink-0 bg-indigo-50/70 border border-indigo-200 text-indigo-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>✈️</span> MakeMyTrip
                 </a>
-                <a id="affRechargeLink" href="https://paytm.com/recharge" target="_blank" rel="noopener" class="shrink-0 bg-cyan-50 border border-cyan-200 text-cyan-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>📱</span> Mobile Recharge
+                <a id="affRechargeLink" href="https://paytm.com/recharge" target="_blank" rel="noopener" class="shrink-0 bg-cyan-50/70 border border-cyan-200 text-cyan-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <span>📱</span> Recharge
                 </a>
-                <a id="affBillsLink" href="https://paytm.com/electricity-bill-payment" target="_blank" rel="noopener" class="shrink-0 bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                <a id="affBillsLink" href="https://paytm.com/electricity-bill-payment" target="_blank" rel="noopener" class="shrink-0 bg-amber-50/70 border border-amber-200 text-amber-950 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
                     <span>💡</span> Electricity Bill
                 </a>
-                <a id="affInsuranceLink" href="https://www.policybazaar.com" target="_blank" rel="noopener" class="shrink-0 bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-extrabold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                    <span>🛡️</span> Insurance & Loans
+                <a id="affInsuranceLink" href="https://www.policybazaar.com" target="_blank" rel="noopener" class="shrink-0 bg-emerald-50/70 border border-emerald-200 text-emerald-900 text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <span>🛡️</span> Insurance
                 </a>
             </div>
         </section>
@@ -761,6 +775,349 @@
             });
         }
 
+        // Core State & Storage Keys
+        const STORAGE_LISTINGS = 'nammagrama_v5_clean_listings';
+        const STORAGE_BANNER = 'nammagrama_active_banner';
+        const STORAGE_PROFILE = 'nammagrama_user_profile';
+        const ADMIN_PIN = '9831';
+
+        let allListings = [];
+        let selectedCategory = 'all';
+        let selectedSubOption = '';
+        let selectedMainPhotoData = '';
+        let selectedBannerPhotoData = '';
+        let isAdminMode = false;
+        let generatedOtp = '';
+
+        // 12 Main Business & Service Categories WITH PHOTOS
+        const CATEGORY_DATA = [
+            {
+                name: 'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ',
+                en: 'Grocery & Local Shop',
+                icon: '🏪',
+                image: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&q=80',
+                subs: ['ಕಿರಾಣಿ ಅಂಗಡಿ', 'ಸೂಪರ್ ಮಾರ್ಕೆಟ್', 'ತರಕಾರಿ & ಹಣ್ಣು', 'ಹಾಲು & ಡೈರಿ', 'ಬೇಕರಿ & ಸ್ವೀಟ್ಸ್'],
+                photos: ['https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&q=80', 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80']
+            },
+            {
+                name: 'ರಿಪೇರಿ & ಮೆಕ್ಯಾನಿಕ್',
+                en: 'Repair & Mechanic',
+                icon: '🔧',
+                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=400&q=80',
+                subs: ['ಮಿಕ್ಸಿ / ಫ್ಯಾನ್ / ಟಿವಿ ರಿಪೇರಿ', 'ಬೈಕ್ & ಕಾರ್ ಮೆಕ್ಯಾನಿಕ್', 'ಮೊಬೈಲ್ & ಕಂಪ್ಯೂಟರ್ ರಿಪೇರಿ', 'ಫ್ರಿಡ್ಜ್ & ಎಸಿ ಸರ್ವಿಸ್', 'ಪಂಪ್ & ಮೋಟರ್ ರಿಪೇರಿ'],
+                photos: ['https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=400&q=80', 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=400&q=80']
+            },
+            {
+                name: 'ಎಲೆಕ್ಟ್ರಿಷಿಯನ್ & ಪ್ಲಂಬರ್',
+                en: 'Electrician & Plumber',
+                icon: '💡',
+                image: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&q=80',
+                subs: ['ಮನೆ ವೈರಿಂಗ್', 'ಪ್ಲಂಬಿಂಗ್ & ಪೈಪ್', 'ಪೇಂಟಿಂಗ್ ಕೆಲಸ', 'ಕಾರ್ಪೆಂಟರ್ / ಮರಗೆಲಸ', 'ಸಿಸಿಟಿವಿ & ಇನ್ವರ್ಟರ್'],
+                photos: ['https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&q=80', 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&q=80']
+            },
+            {
+                name: 'ಕೃಷಿ & ನರ್ಸರಿ',
+                en: 'Farming & Nursery',
+                icon: '🌾',
+                image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&q=80',
+                subs: ['ಬೀಜ & ಗೊಬ್ಬರ', 'ಟ್ರ್ಯಾಕ್ಟರ್ / JCB ಬಾಡಿಗೆ', 'ನರ್ಸರಿ ಸಸಿಗಳು', 'ಹನಿ ನೀರಾವರಿ', 'ಹೈನುಗಾರಿಕೆ & ಪಶು ಆಹಾರ'],
+                photos: ['https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&q=80', 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=400&q=80']
+            },
+            {
+                name: 'ಟ್ರಾವೆಲ್ಸ್ & ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್',
+                en: 'Travels & Transport',
+                icon: '🚕',
+                image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80',
+                subs: ['ಕಾರ್ & ಟ್ಯಾಕ್ಸಿ ಬಾಡಿಗೆ', 'ಆಟೋ & ಪ್ಯಾಸೆಂಜರ್', 'ಗೂಡ್ಸ್ / ಟೆಂಪೋ / ಲಾರಿ', 'ಬಸ್ ಬುಕಿಂಗ್', 'ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್'],
+                photos: ['https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=400&q=80', 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&q=80']
+            },
+            {
+                name: 'ಕಟ್ಟಡ & ಹಾರ್ಡ್‌ವೇರ್',
+                en: 'Construction & Hardware',
+                icon: '🏗️',
+                image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80',
+                subs: ['ಸಿಮೆಂಟ್, ಕಬ್ಬಿಣ & ಮರಳು', 'ಮೇಸ್ತ್ರಿ & ಗಾರೆ ಕೆಲಸ', 'ಟೈಲ್ಸ್ & ಗ್ರಾನೈಟ್', 'ಪೇಂಟ್ಸ್ & ಹಾರ್ಡ್‌ವೇರ್', 'ವೆಲ್ಡಿಂಗ್ & ಫ್ಯಾಬ್ರಿಕೇಶನ್'],
+                photos: ['https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80', 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&q=80']
+            },
+            {
+                name: 'ಆಸ್ಪತ್ರೆ & ಮೆಡಿಕಲ್',
+                en: 'Hospital & Medical',
+                icon: '🏥',
+                image: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=400&q=80',
+                subs: ['ಕ್ಲಿನಿಕ್ & ಡಾಕ್ಟರ್', 'ಮೆಡಿಕಲ್ ಸ್ಟೋರ್ / ಫಾರ್ಮಸಿ', 'ಲ್ಯಾಬ್ & ಸ್ಕ್ಯಾನಿಂಗ್', 'ಆಂಬ್ಯುಲೆನ್ಸ್ ಸೇವೆ', 'ಪಶು ವೈದ್ಯರು'],
+                photos: ['https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=400&q=80', 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&q=80']
+            },
+            {
+                name: 'ಉದ್ಯೋಗ & ಕೆಲಸಗಳು',
+                en: 'Jobs & Work',
+                icon: '💼',
+                image: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80',
+                subs: ['ಅಂಗಡಿ ಕೆಲಸ', 'ಡ್ರೈವರ್ ಕೆಲಸ', 'ಫ್ಯಾಕ್ಟರಿ / ಕಂಪನಿ ಕೆಲಸ', 'ಮನೆ ಕೆಲಸ / ಕೇರ್ ಟೇಕರ್', 'ಪಾರ್ಟ್ ಟೈಮ್ ಕೆಲಸ'],
+                photos: ['https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=400&q=80']
+            },
+            {
+                name: 'ಹೋಟೆಲ್ & ಕ್ಯಾಟರಿಂಗ್',
+                en: 'Hotel & Catering',
+                icon: '🍽️',
+                image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80',
+                subs: ['ಟಿಫಿನ್ & ಊಟದ ಹೋಟೆಲ್', 'ಫಾಸ್ಟ್ ಫುಡ್ & ಚಾಟ್ಸ್', 'ಮದುವೆ ಕ್ಯಾಟರಿಂಗ್', 'ಟೀ & ಜ್ಯೂಸ್ ಶಾಪ್'],
+                photos: ['https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80']
+            },
+            {
+                name: 'ಮದುವೆ & ಇವೆಂಟ್ಸ್',
+                en: 'Events & Wedding',
+                icon: '🎉',
+                image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80',
+                subs: ['ಫೋಟೋಗ್ರಫಿ & ವಿಡಿಯೋ', 'ಶಾಮಿಯಾನ & ಡೆಕೋರೇಶನ್', 'ಸೌಂಡ್ ಸಿಸ್ಟಮ್ & ಡಿಜೆ', 'ಕಲ್ಯಾಣ ಮಂಟಪ / ಹಾಲ್'],
+                photos: ['https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80']
+            },
+            {
+                name: 'ಶಿಕ್ಷಣ & ಟ್ಯೂಷನ್',
+                en: 'Education & Tuition',
+                icon: '📚',
+                image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80',
+                subs: ['ಶಾಲೆ & ಕಾಲೇಜು', 'ಹೋಮ್ ಟ್ಯೂಷನ್', 'ಕಂಪ್ಯೂಟರ್ ಸೆಂಟರ್', 'ಸ್ಪೋಕನ್ ಇಂಗ್ಲಿಷ್'],
+                photos: ['https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80']
+            },
+            {
+                name: 'ಮನೆ ಬಾಡಿಗೆ & ರಿಯಲ್ ಎಸ್ಟೇಟ್',
+                en: 'Rent & Real Estate',
+                icon: '🏠',
+                image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80',
+                subs: ['ಮನೆ / ರೂಮ್ ಬಾಡಿಗೆ', 'ಅಂಗಡಿ ಬಾಡಿಗೆ', 'ಜಮೀನು / ಸೈಟ್ ಮಾರಾಟ', 'ಮನೆ ಮಾರಾಟ'],
+                photos: ['https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80']
+            }
+        ];
+
+        const DEFAULT_LISTINGS = [
+            {
+                id: 'demo_1',
+                category: 'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ',
+                subOption: 'ಕಿರಾಣಿ ಅಂಗಡಿ',
+                title: 'ಶ್ರೀ ಲಕ್ಷ್ಮಿ ಕಿರಾಣಿ & ಜನರಲ್ ಸ್ಟೋರ್',
+                seller: 'ರಮೇಶ್',
+                phone: '9591649831',
+                village: 'ಗುಬ್ಬಿ, ತುಮಕೂರು',
+                price: '₹10 ರಿಂದ',
+                desc: 'ತಾಜಾ ದಿನಸಿ ವಸ್ತುಗಳು, ತರಕಾರಿ, ಹಾಲು ಮತ್ತು ಮನೆಗೆ ಬೇಕಾದ ಎಲ್ಲಾ ಸಾಮಗ್ರಿಗಳು ಲಭ್ಯ.',
+                image: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80',
+                featured: true,
+                verified: true
+            },
+            {
+                id: 'demo_2',
+                category: 'ರಿಪೇರಿ & ಮೆಕ್ಯಾನಿಕ್',
+                subOption: 'ಮಿಕ್ಸಿ / ಫ್ಯಾನ್ / ಟಿವಿ ರಿಪೇರಿ',
+                title: 'ಶ್ರೀ ಮಂಜುನಾಥ ಮಿಕ್ಸಿ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್ ರಿಪೇರಿ',
+                seller: 'ಮಂಜುನಾಥ್',
+                phone: '9591649831',
+                village: 'ತುಮಕೂರು',
+                price: '₹100 ರಿಂದ',
+                desc: 'ಎಲ್ಲಾ ತರಹದ ಮಿಕ್ಸಿ, ಗ್ರೈಂಡರ್, ಫ್ಯಾನ್, ಟಿವಿ ಮತ್ತು ಗ್ಯಾಸ್ ಸ್ಟೌವ್ ರಿಪೇರಿ ಮಾಡಿಕೊಡಲಾಗುವುದು.',
+                image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80',
+                featured: false,
+                verified: true
+            }
+        ];
+
+        function escapeHtml(t) {
+            return String(t || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastBanner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function t(key) {
+            const dict = {
+                bannerDefaultTitle: 'ನಿಮ್ಮ ಅಂಗಡಿ, ಶಾಲೆ, ಟ್ರಾವೆಲ್ಸ್ ಅಥವಾ ಬ್ಯುಸಿನೆಸ್ ಬ್ಯಾನರ್ ಹಾಕಿ'
+            };
+            return dict[key] || key;
+        }
+
+        function tCat(name) {
+            return name;
+        }
+
+        function detectInitialLanguage() {
+            return localStorage.getItem('nammagrama_lang') || 'kn';
+        }
+
+        function changeLanguage(lang) {
+            localStorage.setItem('nammagrama_lang', lang);
+            renderCategoryGrid();
+            renderListings();
+            loadBanner();
+        }
+
+        function deduplicateListings(list) {
+            const seen = new Set();
+            return (list || []).filter(item => {
+                const key = `${item.phone}_${String(item.title || '').toLowerCase()}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+
+        function getUserProfile() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}') || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveUserProfileObj(p) {
+            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p));
+            syncProfileUI();
+        }
+
+        function syncProfileUI() {
+            const p = getUserProfile();
+            const bal = Number(p.wallet || 0);
+            const navAmt = document.getElementById('navWalletAmt');
+            const modAmt = document.getElementById('modalWalletBalance');
+            if (navAmt) navAmt.textContent = bal;
+            if (modAmt) modAmt.textContent = bal;
+
+            const badge = document.getElementById('headerUserBadge');
+            if (badge) badge.textContent = p.name ? p.name.split(' ')[0] : (p.verified ? 'Verified' : 'Login');
+
+            const refBox = document.getElementById('referralLinkBox');
+            if (refBox) refBox.textContent = `https://nammagrama.vercel.app/?ref=${p.phone || '9591649831'}`;
+
+            const nameIn = document.getElementById('profNameInput');
+            const phoneIn = document.getElementById('profPhoneInput');
+            const dobIn = document.getElementById('profDobInput');
+            const genIn = document.getElementById('profGenderInput');
+            const stIn = document.getElementById('profStateInput');
+            const distIn = document.getElementById('profDistrictInput');
+            const talIn = document.getElementById('profTalukInput');
+            if (nameIn && p.name) nameIn.value = p.name;
+            if (phoneIn && p.phone) phoneIn.value = p.phone;
+            if (dobIn && p.dob) dobIn.value = p.dob;
+            if (genIn && p.gender) genIn.value = p.gender;
+            if (stIn && p.state) stIn.value = p.state;
+            if (distIn && p.district) distIn.value = p.district;
+            if (talIn && p.taluk) talIn.value = p.taluk;
+        }
+
+        function saveProfileSettings() {
+            const p = getUserProfile();
+            p.name = document.getElementById('profNameInput').value.trim();
+            p.dob = document.getElementById('profDobInput').value;
+            p.gender = document.getElementById('profGenderInput').value;
+            p.state = document.getElementById('profStateInput').value.trim();
+            p.district = document.getElementById('profDistrictInput').value.trim();
+            p.taluk = document.getElementById('profTalukInput').value.trim();
+            saveUserProfileObj(p);
+            closeModal('profileModal');
+            showToast('✅ ಪ್ರೊಫೈಲ್ ಸೇವ್ ಆಗಿದೆ!');
+        }
+
+        function selectProfileAvatar(emoji) {
+            const p = getUserProfile();
+            p.avatar = emoji;
+            saveUserProfileObj(p);
+            document.getElementById('profileAvatarPreview').textContent = emoji;
+            document.getElementById('headerUserAvatarWrap').textContent = emoji;
+            showToast('✅ ಅವತಾರ್ ಆಯ್ಕೆಯಾಗಿದೆ!');
+        }
+
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const p = getUserProfile();
+                p.photo = e.target.result;
+                saveUserProfileObj(p);
+                document.getElementById('profileAvatarPreview').innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover">`;
+                document.getElementById('headerUserAvatarWrap').innerHTML = `<img src="${p.photo}" class="w-full h-full object-cover">`;
+                showToast('✅ ಪ್ರೊಫೈಲ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಿದೆ!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openTermsModal() { document.getElementById('termsModal').classList.remove('hidden'); }
+        function triggerAppInstall() { document.getElementById('installHelpModal').classList.remove('hidden'); }
+
+        function copyUpiId() {
+            const temp = document.createElement('input');
+            temp.value = UPI_ID;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`✅ UPI ID ಕಾಪಿ ಆಗಿದೆ: ${UPI_ID}`);
+        }
+
+        function updatePremiumQR() {
+            const amt = document.getElementById('premiumTierSelect').value || '49';
+            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${amt}&cu=INR`;
+            const lbl = document.getElementById('premQrAmountLabel');
+            const img = document.getElementById('premiumQrImg');
+            const btn = document.getElementById('premiumUpiPayBtn');
+            if (lbl) lbl.textContent = amt;
+            if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+            if (btn) btn.href = upiUrl;
+        }
+
+        function updateBannerQR() {
+            const amt = document.getElementById('banPlanSelect').value || '49';
+            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&am=${amt}&cu=INR`;
+            const lbl = document.getElementById('banQrAmountLabel');
+            const img = document.getElementById('bannerQrImg');
+            const btn = document.getElementById('bannerUpiPayBtn');
+            if (lbl) lbl.textContent = amt;
+            if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+            if (btn) btn.href = upiUrl;
+        }
+
+        function openBannerModal() {
+            selectedBannerPhotoData = '';
+            document.getElementById('banPhotoPreview').classList.add('hidden');
+            updateBannerQR();
+            document.getElementById('bannerModal').classList.remove('hidden');
+        }
+
+        function handleBannerPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                selectedBannerPhotoData = e.target.result;
+                const img = document.getElementById('banPhotoPreview');
+                img.src = selectedBannerPhotoData;
+                img.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitBannerAd(event) {
+            event.preventDefault();
+            const b = {
+                shop: document.getElementById('banShopInput').value.trim(),
+                offer: document.getElementById('banOfferInput').value.trim(),
+                phone: document.getElementById('banPhoneInput').value.trim(),
+                village: document.getElementById('banVillageInput').value.trim(),
+                plan: document.getElementById('banPlanSelect').value,
+                utr: document.getElementById('banUtrInput').value.trim(),
+                photo: selectedBannerPhotoData
+            };
+            localStorage.setItem(STORAGE_BANNER, JSON.stringify(b));
+            loadBanner();
+            closeModal('bannerModal');
+            document.getElementById('bannerAdForm').reset();
+            showToast('🎉 ಬ್ಯಾನರ್ ಲೈವ್ ಆಗಿದೆ!');
+        }
+
         function loadListings() {
             try {
                 const saved = JSON.parse(localStorage.getItem(STORAGE_LISTINGS) || 'null');
@@ -811,85 +1168,118 @@
         function renderCategoryGrid() {
             document.getElementById('categoryChipsGrid').innerHTML = CATEGORY_DATA.map(cat => {
                 const active = selectedCategory === cat.name;
-                return `<button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')" class="p-2 rounded-xl border text-left transition flex flex-col justify-between ${active ? 'bg-emerald-800 text-white border-emerald-900 shadow' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-200'}"><span class="text-lg mb-0.5">${cat.icon}</span><span class="text-[11px] font-extrabold leading-tight">${escapeHtml(tCat(cat.name))}</span></button>`;
+                return `
+                    <button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')"
+                        class="group relative rounded-2xl overflow-hidden border-2 text-left transition shadow-sm h-24 sm:h-28 flex flex-col justify-end ${active ? 'border-amber-400 ring-2 ring-emerald-700 scale-[0.98]' : 'border-slate-200 hover:border-emerald-600'}">
+                        <img src="${cat.image}" alt="${escapeHtml(cat.name)}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
+                        <div class="relative z-10 p-2 text-white">
+                            <div class="text-base leading-none mb-0.5">${cat.icon}</div>
+                            <div class="text-[11px] font-black leading-tight drop-shadow">${escapeHtml(tCat(cat.name))}</div>
+                        </div>
+                    </button>
+                `;
             }).join('');
         }
 
         function selectCategory(catName) {
-            selectedCategory = catName;
+            selectedCategory = catName || 'all';
             selectedSubOption = '';
             renderCategoryGrid();
+
             const subBox = document.getElementById('subCategoryBox');
             const filterStrip = document.getElementById('activeFilterStrip');
-            if (catName === 'all') {
+            const filterLabel = document.getElementById('activeFilterLabel');
+
+            if (selectedCategory === 'all') {
                 subBox.classList.add('hidden');
                 filterStrip.classList.add('hidden');
             } else {
-                const catObj = CATEGORY_DATA.find(c => c.name === catName);
-                filterStrip.classList.remove('hidden');
-                document.getElementById('activeFilterLabel').textContent = tCat(catName);
+                const catObj = CATEGORY_DATA.find(c => c.name === selectedCategory);
                 if (catObj) {
+                    document.getElementById('selectedCategoryBanner').textContent = `${catObj.icon} ${catObj.name}`;
+                    document.getElementById('subCategoryButtons').innerHTML = catObj.subs.map(sub => `
+                        <button type="button" onclick="selectSubOption('${escapeHtml(sub)}')"
+                            class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${selectedSubOption === sub ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-100'}">
+                            ${escapeHtml(sub)}
+                        </button>
+                    `).join('');
                     subBox.classList.remove('hidden');
-                    document.getElementById('selectedCategoryBanner').textContent = `${catObj.icon} ${tCat(catObj.name)}:`;
-                    document.getElementById('subCategoryButtons').innerHTML = catObj.subs.map(sub => `<button type="button" onclick="selectSubOption('${escapeHtml(sub)}')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border ${selectedSubOption === sub ? 'bg-emerald-700 text-white border-emerald-800' : 'bg-white text-emerald-950 border-emerald-300'}">${escapeHtml(sub)}</button>`).join('');
                 }
+                filterLabel.textContent = `Showing: ${selectedCategory}`;
+                filterStrip.classList.remove('hidden');
             }
             renderListings();
         }
 
         function selectSubOption(sub) {
-            selectedSubOption = selectedSubOption === sub ? '' : sub;
+            selectedSubOption = (selectedSubOption === sub) ? '' : sub;
+            const catObj = CATEGORY_DATA.find(c => c.name === selectedCategory);
+            if (catObj) {
+                document.getElementById('subCategoryButtons').innerHTML = catObj.subs.map(s => `
+                    <button type="button" onclick="selectSubOption('${escapeHtml(s)}')"
+                        class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${selectedSubOption === s ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-100'}">
+                        ${escapeHtml(s)}
+                    </button>
+                `).join('');
+            }
+            const filterLabel = document.getElementById('activeFilterLabel');
+            if (filterLabel) {
+                filterLabel.textContent = selectedSubOption ? `Showing: ${selectedCategory} → ${selectedSubOption}` : `Showing: ${selectedCategory}`;
+            }
             renderListings();
         }
 
         function renderListings() {
-            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-            const villageQ = (document.getElementById('villageFilterInput').value || '').trim().toLowerCase();
+            const grid = document.getElementById('listingsGrid');
+            const countEl = document.getElementById('listingCount');
+            if (!grid) return;
+
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const vq = (document.getElementById('villageFilterInput')?.value || '').toLowerCase().trim();
             const profile = getUserProfile();
 
-            let filtered = allListings.filter(item => {
+            const filtered = allListings.filter(item => {
                 if (selectedCategory !== 'all' && item.category !== selectedCategory) return false;
                 if (selectedSubOption && item.subOption !== selectedSubOption) return false;
-                if (q && !`${item.title} ${item.desc} ${item.category} ${item.village}`.toLowerCase().includes(q)) return false;
-                if (villageQ && !(item.village || '').toLowerCase().includes(villageQ)) return false;
+                if (q && !`${item.title} ${item.desc} ${item.category} ${item.subOption || ''} ${item.seller} ${item.village}`.toLowerCase().includes(q)) return false;
+                if (vq && !`${item.village}`.toLowerCase().includes(vq)) return false;
                 return true;
             });
 
-            filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-            document.getElementById('listingCount').textContent = filtered.length;
-            const grid = document.getElementById('listingsGrid');
+            if (countEl) countEl.textContent = filtered.length;
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center border border-slate-200 space-y-2"><div class="text-2xl">📭</div><div class="text-xs font-black text-slate-700">No posts found</div></div>`;
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-500 border border-slate-200">ಈ ವಿಭಾಗದಲ್ಲಿ ಸದ್ಯಕ್ಕೆ ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ. <button type="button" onclick="openPostModal()" class="text-emerald-700 underline ml-1">+ ಹೊಸ ಪೋಸ್ಟ್ ಹಾಕಿ</button></div>`;
                 return;
             }
 
-            grid.innerHTML = filtered.map(item => {
-                const canDelete = (profile.verified && profile.phone === item.phone) || isAdminMode;
+            grid.innerHTML = filtered.map(p => {
+                const canDelete = isAdminMode || (profile.verified && profile.phone === p.phone);
+                const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.title} ${p.village}`)}`;
+                const waUrl = `https://wa.me/91${String(p.phone || '').replace(/\D/g, '')}?text=${encodeURIComponent(`ನಮಸ್ಕಾರ, ನಿಮ್ಮ ${p.title} ಪೋಸ್ಟ್ ಅನ್ನು Namma Grama ಆಪ್‌ನಲ್ಲಿ ನೋಡಿದೆ.`)}`;
                 return `
-                    <article class="bg-white rounded-2xl overflow-hidden card-shadow border ${item.featured ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200'} flex flex-col">
-                        <div class="relative bg-slate-100">
-                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-60 sm:h-64 object-cover">
-                            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
-                                ${item.featured ? '<span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">⭐ TOP PREMIUM</span>' : '<span class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">🆓 FREE POST</span>'}
-                            </div>
-                            ${canDelete ? `<button type="button" onclick="deletePostByOwner('${escapeHtml(item.id)}')" class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[11px] font-black px-2.5 py-1 rounded-xl shadow">Delete</button>` : ''}
+                    <article class="bg-white rounded-2xl overflow-hidden card-shadow border ${p.featured ? 'border-amber-400 ring-1 ring-amber-300' : 'border-slate-200/80'} flex flex-col">
+                        <div class="relative">
+                            <img src="${escapeHtml(p.image || 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&q=80')}" alt="${escapeHtml(p.title)}" class="w-full h-44 object-cover cursor-pointer" onclick="openMoreMediaModal('${escapeHtml(p.id)}')">
+                            ${p.featured ? '<span class="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full shadow">⭐ PREMIUM</span>' : ''}
+                            ${p.verified ? '<span class="absolute top-2 right-2 bg-emerald-700 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">✅ Verified</span>' : ''}
                         </div>
-                        <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
-                            <div class="space-y-1">
+                        <div class="p-3 flex-1 flex flex-col justify-between gap-2 text-xs">
+                            <div>
                                 <div class="flex items-start justify-between gap-2">
-                                    <h4 class="text-sm sm:text-base font-black text-slate-900 leading-snug">${escapeHtml(item.title)}</h4>
-                                    ${item.price ? `<span class="shrink-0 bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-black px-2 py-0.5 rounded-lg">${escapeHtml(item.price)}</span>` : ''}
+                                    <h4 class="font-black text-slate-900 text-sm leading-snug">${escapeHtml(p.title)}</h4>
+                                    ${p.price ? `<span class="shrink-0 bg-emerald-50 text-emerald-800 border border-emerald-200 font-black text-[10px] px-2 py-0.5 rounded-lg">${escapeHtml(p.price)}</span>` : ''}
                                 </div>
-                                <div class="text-[11px] font-bold text-slate-700">👤 ${escapeHtml(item.seller)} • 📍 ${escapeHtml(item.village)} ${item.verified ? '<span class="text-emerald-700 font-black">✅ Verified</span>' : ''}</div>
-                                <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(item.desc)}</p>
+                                <div class="text-[11px] font-bold text-slate-600 mt-1">📍 ${escapeHtml(p.village)} • 👤 ${escapeHtml(p.seller)}</div>
+                                <p class="text-[11px] text-slate-600 mt-1 line-clamp-2">${escapeHtml(p.desc)}</p>
                             </div>
-                            <div class="grid grid-cols-4 gap-1.5 pt-1.5 border-t border-slate-100">
-                                <a href="tel:${escapeHtml(item.phone)}" class="bg-emerald-700 text-white text-[11px] font-black py-2 rounded-xl text-center">📞 Call</a>
-                                <a href="https://wa.me/91${escapeHtml(item.phone)}" target="_blank" rel="noopener" class="bg-green-600 text-white text-[11px] font-black py-2 rounded-xl text-center">💬 WA</a>
-                                <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.title + ' ' + item.village)}" target="_blank" rel="noopener" class="bg-blue-600 text-white text-[11px] font-black py-2 rounded-xl text-center">🧭 Map</a>
-                                <button type="button" onclick="openMoreMediaModal('${escapeHtml(item.id)}')" class="bg-amber-400 text-slate-950 text-[11px] font-black py-2 rounded-xl text-center">🖼️ More</button>
+                            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-100">
+                                <a href="tel:${escapeHtml(p.phone)}" class="bg-emerald-700 hover:bg-emerald-800 text-white font-black py-2 rounded-xl text-center text-[11px]">📞 Call</a>
+                                <a href="${waUrl}" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white font-black py-2 rounded-xl text-center text-[11px]">💬 WhatsApp</a>
+                                <a href="${mapUrl}" target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-700 text-white font-black py-2 rounded-xl text-center text-[11px]">🧭 Map</a>
                             </div>
+                            ${canDelete ? `<button type="button" onclick="deletePostByOwner('${escapeHtml(p.id)}')" class="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-black py-1.5 rounded-xl text-[10px]">🗑️ Delete Post</button>` : ''}
                         </div>
                     </article>
                 `;
@@ -900,7 +1290,7 @@
             allListings = allListings.filter(p => p.id !== postId);
             saveListings();
             renderListings();
-            showToast('🗑️ Deleted successfully!');
+            showToast('🗑️ ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ!');
         }
 
         function openPostModal() {
