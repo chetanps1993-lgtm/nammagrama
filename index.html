@@ -23,7 +23,7 @@
 </head>
 <body class="text-slate-800 pb-24 min-h-screen">
 
-    <!-- TOP HEADER WITH APP LOGO & 10 LANGUAGES -->
+    <!-- TOP HEADER WITH APP LOGO, INSTALL BUTTON & 10 LANGUAGES -->
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-40 shadow-xl border-b-2 border-amber-400">
         <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
             <div onclick="resetFilters()" class="flex items-center gap-2.5 cursor-pointer">
@@ -58,6 +58,10 @@
             </div>
 
             <div class="flex items-center gap-1.5">
+                <button type="button" onclick="triggerInstallApp()" title="ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ" class="bg-emerald-700 hover:bg-emerald-600 text-amber-300 border border-amber-400/60 px-2 py-1.5 rounded-xl flex items-center gap-1 text-[10px] font-black shadow">
+                    <i class="fa-solid fa-download"></i>
+                    <span class="hidden sm:inline">Install</span>
+                </button>
                 <select id="langSelect" onchange="changeLanguage(this.value)" title="ಭಾಷೆ ಆಯ್ಕೆ / Language" class="bg-emerald-950/80 text-amber-300 border border-amber-400/60 rounded-xl px-1.5 py-1 text-[10px] font-black outline-none cursor-pointer">
                     <option value="kn">ಕನ್ನಡ</option>
                     <option value="en">English</option>
@@ -264,7 +268,7 @@
         </div>
     </div>
 
-    <!-- COMPACT SIMPLE PROFILE MODAL (Firebase SMS OTP + Multiple Addresses + Emergency + Settings) -->
+    <!-- COMPACT SIMPLE PROFILE MODAL (Firebase SMS OTP + Multiple Addresses + Emergency + Settings + Install App) -->
     <div id="profileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl w-full max-w-xs max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
@@ -317,12 +321,15 @@
                 <a href="tel:101" class="bg-white/15 hover:bg-white/25 rounded-lg py-1">🔥 101</a>
             </div>
 
-            <!-- Profile Settings & My Posts -->
+            <!-- Profile Settings & My Posts & Install App -->
             <div class="border-t pt-2.5 space-y-2 text-xs">
                 <div class="font-black text-slate-800 flex items-center gap-1.5">
                     <i class="fa-solid fa-gear text-slate-600"></i> ಸೆಟ್ಟಿಂಗ್ಸ್ (Settings)
                 </div>
                 <div id="myPostsBox" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
+                <button type="button" id="installAppBtn" onclick="triggerInstallApp()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> 📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (Install App)
+                </button>
                 <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
                     <button type="button" onclick="getUserGPS()" class="bg-emerald-50 border border-emerald-200 text-emerald-900 py-1.5 rounded-lg">📍 GPS ಅಪ್‌ಡೇಟ್</button>
                     <button type="button" onclick="shareApp()" class="bg-blue-50 border border-blue-200 text-blue-900 py-1.5 rounded-lg">📤 Share App</button>
@@ -426,6 +433,9 @@
     <!-- TOAST -->
     <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-emerald-950 text-amber-300 border border-amber-400 text-xs font-black px-4 py-2 rounded-full shadow-2xl z-50 whitespace-nowrap"></div>
 
+    <!-- HIDDEN GOOGLE TRANSLATE ELEMENT -->
+    <div id="google_translate_element" class="hidden"></div>
+
     <!-- FIREBASE CLOUD & REAL SMS OTP MODULE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -470,6 +480,17 @@
                 }
             }, (err) => console.warn("Firestore banners sync error:", err.message));
 
+            // Cloud Sync for Custom Categories (+ ಸೇರಿಸಿ)
+            onSnapshot(collection(db, "customCategories"), (snapshot) => {
+                const cloudCats = [];
+                snapshot.forEach((docSnap) => {
+                    cloudCats.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                if (typeof window._onCloudCustomCats === 'function') {
+                    window._onCloudCustomCats(cloudCats);
+                }
+            }, (err) => console.warn("Firestore customCategories sync error:", err.message));
+
         } catch (e) {
             console.warn("Firebase init warning:", e.message);
         }
@@ -483,6 +504,24 @@
         const STORAGE_PROFILE = 'nammagrama_v5_profile';
         const STORAGE_CUSTOM_CATS = 'nammagrama_v5_custom_cats';
         const FALLBACK_IMG = 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80';
+
+        let deferredInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then((choice) => {
+                    if (choice.outcome === 'accepted') showToast('✅ ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ!');
+                    deferredInstallPrompt = null;
+                });
+            } else {
+                showToast('ℹ️ ಬ್ರೌಸರ್‌ನ ⋮ ಮೆನು ➔ "Install app" / "Add to Home screen" ಒತ್ತಿ!');
+            }
+        }
 
         const AFFILIATE_APPS = [
             { name: 'Amazon', img: 'https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=200&q=70', bg: 'bg-amber-50 border-amber-200', url: 'https://www.amazon.in' },
@@ -551,6 +590,12 @@
         let generatedOtp = null;
         let confirmationResultObj = null;
 
+        function loadFromStorage() {
+            try { listings = JSON.parse(localStorage.getItem(STORAGE_LISTINGS) || '[]'); } catch { listings = []; }
+            try { banners = JSON.parse(localStorage.getItem(STORAGE_BANNERS) || '[]'); } catch { banners = []; }
+            try { customCats = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CATS) || '[]'); } catch { customCats = []; }
+        }
+
         window._onCloudListings = function(cloudList) {
             if (cloudList && cloudList.length > 0) {
                 listings = cloudList;
@@ -564,6 +609,15 @@
                 banners = cloudBanners.sort((a, b) => (Number(b.plan) || 0) - (Number(a.plan) || 0));
                 localStorage.setItem(STORAGE_BANNERS, JSON.stringify(banners));
                 renderBannerSlide();
+            }
+        };
+
+        window._onCloudCustomCats = function(cloudCats) {
+            if (cloudCats && cloudCats.length > 0) {
+                customCats = cloudCats;
+                localStorage.setItem(STORAGE_CUSTOM_CATS, JSON.stringify(customCats));
+                renderCategoryGrids();
+                populateCategorySelect();
             }
         };
 
@@ -592,15 +646,23 @@
         function changeLanguage(lang) {
             localStorage.setItem(STORAGE_LANG, lang);
             const names = { kn: 'ಕನ್ನಡ', en: 'English', hi: 'हिन्दी', te: 'తెలుగు', ta: 'தமிழ்', ml: 'മലയാളം', mr: 'मराठी', bn: 'বাংলা', gu: 'ગુજરાતી', ur: 'اردو' };
-            showToast(`🌐 ಭಾಷೆ ಬದಲಾಗಿದೆ: ${names[lang] || lang}`);
+            showToast(`🌐 ಭಾಷೆ ಬದಲಾಗುತ್ತಿದೆ: ${names[lang] || lang}`);
             document.cookie = `googtrans=/kn/${lang}; path=/`;
+            const gtCombo = document.querySelector('.goog-te-combo');
+            if (gtCombo) {
+                gtCombo.value = lang;
+                gtCombo.dispatchEvent(new Event('change'));
+            } else {
+                setTimeout(() => location.reload(), 400);
+            }
         }
 
-        function loadFromStorage() {
-            try { listings = JSON.parse(localStorage.getItem(STORAGE_LISTINGS) || '[]'); } catch(e) { listings = []; }
-            try { banners = JSON.parse(localStorage.getItem(STORAGE_BANNERS) || '[]'); } catch(e) { banners = []; }
-            try { customCats = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CATS) || '[]'); } catch(e) { customCats = []; }
-            banners.sort((a, b) => (Number(b.plan) || 0) - (Number(a.plan) || 0));
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'kn',
+                includedLanguages: 'kn,en,hi,te,ta,ml,mr,bn,gu,ur',
+                autoDisplay: false
+            }, 'google_translate_element');
         }
 
         function initApp() {
@@ -655,19 +717,31 @@
             document.getElementById('addCategoryModal').classList.remove('hidden');
         }
 
-        function submitNewCategory(e) {
+        async function submitNewCategory(e) {
             e.preventDefault();
             const type = document.getElementById('newCatType').value;
             const name = document.getElementById('newCatName').value.trim();
             const icon = document.getElementById('newCatIcon').value.trim() || (type === 'service' ? '🛠️' : '🏪');
             if (!name) return;
-            customCats.push({ id: 'custom_' + Date.now(), type, name, icon, img: FALLBACK_IMG, subs: [name] });
+            const newCatId = 'custom_' + Date.now();
+            const newCatObj = { id: newCatId, type, name, icon, img: FALLBACK_IMG, subs: [name] };
+            customCats.push(newCatObj);
             localStorage.setItem(STORAGE_CUSTOM_CATS, JSON.stringify(customCats));
+
+            if (window._firebaseReady && window._fb) {
+                try {
+                    const { db, doc, setDoc } = window._fb;
+                    await setDoc(doc(db, "customCategories", newCatId), newCatObj);
+                } catch (err) {
+                    console.warn("Cloud category save failed:", err.message);
+                }
+            }
+
             e.target.reset();
             closeModal('addCategoryModal');
             renderCategoryGrids();
             populateCategorySelect();
-            showToast(`✅ "${name}" ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ!`);
+            showToast(`✅ "${name}" ಎಲ್ಲರ ಫೋನ್‌ನಲ್ಲೂ ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ!`);
         }
 
         function populateCategorySelect() {
@@ -1124,5 +1198,6 @@
             });
         }
     </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
