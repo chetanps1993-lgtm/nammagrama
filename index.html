@@ -318,8 +318,9 @@
                     </select>
                     <div id="postPaymentBox" class="hidden text-center pt-2 space-y-1 border-t border-amber-200">
                         <p class="text-[10px] font-black text-emerald-900">UPI: <span class="underline">chethanps1@ybl</span> (Karnataka Bank)</p>
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama" class="w-28 h-28 mx-auto rounded-lg border border-amber-400">
-                        <input type="text" id="postTxnId" placeholder="Payment UTR / Transaction ID" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
+                        <img id="postQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="w-28 h-28 mx-auto rounded-lg border border-amber-400">
+                        <a id="postUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="inline-block bg-emerald-700 text-amber-300 font-black px-3 py-1 rounded-lg text-[10px]">💳 UPI App ನಲ್ಲಿ ಪಾವತಿ ಮಾಡಿ</a>
+                        <input type="text" id="postTxnId" placeholder="Payment UTR / Transaction ID (ಪ್ರೀಮಿಯಂಗೆ ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
                     </div>
                 </div>
                 <button type="submit" id="submitPostBtn" class="w-full bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black py-2.5 rounded-xl text-xs shadow">
@@ -351,8 +352,9 @@
                 </select>
                 <div id="bannerPaymentBox" class="text-center pt-2 space-y-1 border-t border-purple-200">
                     <p class="text-[10px] font-black text-purple-900">UPI: <span class="underline">chethanps1@ybl</span> (Karnataka Bank)</p>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama" class="w-28 h-28 mx-auto rounded-lg border border-purple-400">
-                    <input type="text" id="bannerTxnId" placeholder="Payment UTR / Transaction ID" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
+                    <img id="bannerQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="w-28 h-28 mx-auto rounded-lg border border-purple-400">
+                    <a id="bannerUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="inline-block bg-purple-700 text-amber-300 font-black px-3 py-1 rounded-lg text-[10px]">💳 UPI App ನಲ್ಲಿ ಪಾವತಿ ಮಾಡಿ</a>
+                    <input type="text" id="bannerTxnId" placeholder="Payment UTR / Transaction ID (ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
                 </div>
                 <button type="submit" id="submitBannerBtn" class="w-full bg-purple-800 hover:bg-purple-900 text-amber-300 font-black py-2.5 rounded-xl text-xs shadow">
                     🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)
@@ -627,8 +629,24 @@
         function togglePaymentBox(boxId, val) {
             const box = document.getElementById(boxId);
             if (!box) return;
-            if (Number(val) > 0) box.classList.remove('hidden');
-            else box.classList.add('hidden');
+            const amount = Number(val) || 0;
+            if (amount > 0) {
+                box.classList.remove('hidden');
+                const upiUrl = `upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=${amount}`;
+                if (boxId === 'postPaymentBox') {
+                    const qr = document.getElementById('postQrImg');
+                    const link = document.getElementById('postUpiPayLink');
+                    if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(upiUrl)}`;
+                    if (link) link.href = upiUrl;
+                } else if (boxId === 'bannerPaymentBox') {
+                    const qr = document.getElementById('bannerQrImg');
+                    const link = document.getElementById('bannerUpiPayLink');
+                    if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(upiUrl)}`;
+                    if (link) link.href = upiUrl;
+                }
+            } else {
+                box.classList.add('hidden');
+            }
         }
 
         function compressImage(file, maxWidth = 720, quality = 0.65) {
@@ -766,8 +784,16 @@
         setInterval(() => { bannerIndex++; renderBanners(); }, 3000);
 
         function openBannerModal() { openModal('bannerModal'); }
+
         async function submitBanner(e) {
             e.preventDefault();
+            const plan = Number(document.getElementById('bannerPlan').value) || 49;
+            const txnId = document.getElementById('bannerTxnId')?.value.trim() || '';
+            if (plan > 0 && txnId.length < 4) {
+                showToast('⚠️ ದಯವಿಟ್ಟು ಮೊದಲು ₹' + plan + ' ಪಾವತಿ ಮಾಡಿ, UTR / Transaction ID ಹಾಕಿ!');
+                document.getElementById('bannerTxnId')?.focus();
+                return;
+            }
             const btn = document.getElementById('submitBannerBtn');
             btn.disabled = true; btn.textContent = '⏳ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...';
             try {
@@ -778,8 +804,8 @@
                     title: document.getElementById('bannerTitle').value.trim(),
                     phone: document.getElementById('bannerPhone').value.trim(),
                     sub: document.getElementById('bannerSub').value.trim(),
-                    plan: Number(document.getElementById('bannerPlan').value) || 49,
-                    txnId: document.getElementById('bannerTxnId')?.value.trim() || '',
+                    plan,
+                    txnId,
                     photo,
                     createdAt: Date.now()
                 };
@@ -789,7 +815,7 @@
                 renderBanners();
                 closeModal('bannerModal');
                 e.target.reset();
-                showToast('🚀 ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಲೈವ್ ಆಗಿದೆ!');
+                showToast('🚀 ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ತಕ್ಷಣ ಲೈವ್ ಆಗಿದೆ!');
             } catch (err) {
                 showToast('⚠️ Error: ' + err.message);
             } finally {
@@ -854,11 +880,19 @@
             document.getElementById('postDesc').value = post.desc || '';
             document.getElementById('postVideoUrl').value = post.videoUrl || '';
             document.getElementById('postPlan').value = post.plan || 0;
+            togglePaymentBox('postPaymentBox', post.plan || 0);
             openModal('postModal');
         }
 
         async function submitPost(e) {
             e.preventDefault();
+            const plan = Number(document.getElementById('postPlan').value) || 0;
+            const txnId = document.getElementById('postTxnId')?.value.trim() || '';
+            if (plan > 0 && txnId.length < 4) {
+                showToast('⚠️ Premium Post ಗೆ ₹' + plan + ' ಪಾವತಿ ಮಾಡಿ UTR / Transaction ID ಹಾಕಿ! (Free Post ಗೆ ₹0 ಆಯ್ಕೆ ಮಾಡಿ)');
+                document.getElementById('postTxnId')?.focus();
+                return;
+            }
             const btn = document.getElementById('submitPostBtn');
             btn.disabled = true; btn.textContent = '⏳ ಪೋಸ್ಟ್ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...';
             try {
@@ -881,8 +915,8 @@
                     village: document.getElementById('postVillage').value.trim(),
                     desc: document.getElementById('postDesc').value.trim(),
                     videoUrl: document.getElementById('postVideoUrl').value.trim(),
-                    plan: Number(document.getElementById('postPlan').value) || 0,
-                    txnId: document.getElementById('postTxnId')?.value.trim() || '',
+                    plan,
+                    txnId,
                     photo: compressedPhotos[0] || (existing ? existing.photo : ''),
                     photos: compressedPhotos.length ? compressedPhotos : (existing ? (existing.photos || []) : []),
                     createdAt: existing ? existing.createdAt : Date.now()
@@ -900,7 +934,7 @@
                 renderMyPosts();
                 closeModal('postModal');
                 e.target.reset();
-                showToast(editId ? '✅ ಪೋಸ್ಟ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ನಿಮ್ಮ ಪೋಸ್ಟ್ ಲೈವ್ ಆಗಿದೆ!');
+                showToast(editId ? '✅ ಪೋಸ್ಟ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : (plan > 0 ? '👑 Premium ಪೋಸ್ಟ್ ಮೊದಲ ಸ್ಥಾನದಲ್ಲಿ ಲೈವ್ ಆಗಿದೆ!' : '🚀 ನಿಮ್ಮ ಉಚಿತ ಪೋಸ್ಟ್ ಲೈವ್ ಆಗಿದೆ!'));
             } catch (err) {
                 showToast('⚠️ Error: ' + err.message);
             } finally {
