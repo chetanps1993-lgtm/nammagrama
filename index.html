@@ -342,15 +342,19 @@
                     <select id="postPlan" onchange="togglePaymentBox('postPaymentBox', this.value)" class="w-full border border-amber-300 rounded-xl px-2 py-1.5 font-black bg-white outline-none">
                         <option value="0">🆓 Free Post (₹0)</option>
                         <option value="49">⭐ Premium (₹49 - 1 ತಿಂಗಳು)</option>
-                        <option value="99">🔥 Super Premium (₹99 - 3 ತಿಂಗಳು)</option>
-                        <option value="149">💎 Gold Post (₹149 - 6 ತಿಂಗಳು)</option>
-                        <option value="199">👑 Diamond #1 Post (₹199 - 1 ವರ್ಷ)</option>
+                        <option value="99">🔥 Premium (₹99 - 3 ತಿಂಗಳು)</option>
+                        <option value="149">💎 Premium (₹149 - 6 ತಿಂಗಳು)</option>
+                        <option value="199">👑 Super Premium (₹199 - 1 ವರ್ಷ)</option>
                     </select>
-                    <div id="postPaymentBox" class="hidden text-center pt-2 space-y-1 border-t border-amber-200">
-                        <p class="text-[10px] font-black text-emerald-900">UPI: <span class="underline">chethanps1@ybl</span> (Karnataka Bank)</p>
-                        <img id="postQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="w-28 h-28 mx-auto rounded-lg border border-amber-400">
-                        <a id="postUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="inline-block bg-emerald-700 text-amber-300 font-black px-3 py-1 rounded-lg text-[10px]">💳 UPI App ನಲ್ಲಿ ಪಾವತಿ ಮಾಡಿ</a>
-                        <input type="text" id="postTxnId" placeholder="Payment UTR / Transaction ID (ಪ್ರೀಮಿಯಂಗೆ ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
+                    <div id="postPaymentBox" class="hidden text-center pt-2 space-y-1.5 border-t border-amber-200">
+                        <div class="flex items-center justify-center gap-1.5">
+                            <p class="text-[10px] font-black text-emerald-900">UPI: <span class="underline">chethanps1@ybl</span></p>
+                            <button type="button" onclick="copyUpiId()" class="bg-slate-200 text-slate-900 font-black px-2 py-0.5 rounded-lg text-[9px]">📋 Copy</button>
+                        </div>
+                        <img id="postQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="w-32 h-32 mx-auto rounded-xl border-2 border-amber-400 shadow-sm">
+                        <a id="postUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="inline-block bg-emerald-700 hover:bg-emerald-800 text-amber-300 font-black px-3 py-1.5 rounded-xl text-[10px] shadow">💳 PhonePe / GPay / Paytm ಓಪನ್ ಮಾಡಿ</a>
+                        <p class="text-[9px] font-bold text-slate-500">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ / UPI ID ಕಾಪಿ ಮಾಡಿ ಪಾವತಿ ಮಾಡಿದ ನಂತರ ಕೆಳಗೆ UTR ನಂಬರ್ ಹಾಕಿ:</p>
+                        <input type="text" id="postTxnId" placeholder="Payment UTR / Transaction ID (ಪ್ರೀಮಿಯಂಗೆ ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-[10px] font-bold bg-white outline-none focus:border-emerald-600">
                     </div>
                 </div>
                 <button type="submit" id="submitPostBtn" class="w-full bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black py-2.5 rounded-xl text-xs shadow">
@@ -382,11 +386,15 @@
                     <option value="149">💎 Gold Banner (₹149 - 6 ತಿಂಗಳು)</option>
                     <option value="199">👑 #1 Year Banner (₹199 - 1 ವರ್ಷ)</option>
                 </select>
-                <div id="bannerPaymentBox" class="text-center pt-2 space-y-1 border-t border-purple-200">
-                    <p class="text-[10px] font-black text-purple-900">UPI: <span class="underline">chethanps1@ybl</span> (Karnataka Bank)</p>
-                    <img id="bannerQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="w-28 h-28 mx-auto rounded-lg border border-purple-400">
-                    <a id="bannerUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49" class="inline-block bg-purple-700 text-amber-300 font-black px-3 py-1 rounded-lg text-[10px]">💳 UPI App ನಲ್ಲಿ ಪಾವತಿ ಮಾಡಿ</a>
-                    <input type="text" id="bannerTxnId" placeholder="Payment UTR / Transaction ID (ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2 py-1 text-[10px] font-bold bg-white">
+                <div id="bannerPaymentBox" class="text-center pt-2 space-y-1.5 border-t border-purple-200">
+                    <div class="flex items-center justify-center gap-1.5">
+                        <p class="text-[10px] font-black text-purple-900">UPI: <span class="underline">chethanps1@ybl</span> (Karnataka Bank)</p>
+                        <button type="button" onclick="copyUpiId()" class="bg-slate-200 text-slate-900 font-black px-2 py-0.5 rounded-lg text-[9px]">📋 Copy</button>
+                    </div>
+                    <img id="bannerQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="w-32 h-32 mx-auto rounded-xl border-2 border-purple-400 shadow-sm">
+                    <a id="bannerUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="inline-block bg-purple-700 hover:bg-purple-800 text-amber-300 font-black px-3 py-1.5 rounded-xl text-[10px] shadow">💳 PhonePe / GPay / Paytm ಓಪನ್ ಮಾಡಿ</a>
+                    <p class="text-[9px] font-bold text-slate-500">ಸ್ಕ್ಯಾನ್ ಮಾಡಿ / UPI ID ಕಾಪಿ ಮಾಡಿ ಪಾವತಿ ಮಾಡಿದ ನಂತರ ಕೆಳಗೆ UTR ನಂಬರ್ ಹಾಕಿ:</p>
+                    <input type="text" id="bannerTxnId" placeholder="Payment UTR / Transaction ID (ಕಡ್ಡಾಯ) *" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-[10px] font-bold bg-white outline-none focus:border-purple-600">
                 </div>
                 <button type="submit" id="submitBannerBtn" class="w-full bg-purple-800 hover:bg-purple-900 text-amber-300 font-black py-2.5 rounded-xl text-xs shadow">
                     🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)
@@ -691,31 +699,66 @@
             const amount = Number(val) || 0;
             if (amount > 0) {
                 box.classList.remove('hidden');
-                const upiUrl = `upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=${amount}`;
+                const upiUrl = `upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=${amount}&cu=INR`;
                 const qr = document.getElementById(boxId === 'postPaymentBox' ? 'postQrImg' : 'bannerQrImg');
                 const link = document.getElementById(boxId === 'postPaymentBox' ? 'postUpiPayLink' : 'bannerUpiPayLink');
-                if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(upiUrl)}`;
+                if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUrl)}`;
                 if (link) link.href = upiUrl;
             } else { box.classList.add('hidden'); }
         }
-
-        function compressImage(file, maxWidth = 720, quality = 0.65) {
-            return new Promise((resolve) => {
-                if (!file) return resolve('');
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const c = document.createElement('canvas');
-                        const s = Math.min(1, maxWidth / img.width);
-                        c.width = img.width * s; c.height = img.height * s;
-                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-                        resolve(c.toDataURL('image/jpeg', quality));
-                    };
-                    img.onerror = () => resolve(''); img.src = e.target.result;
-                };
-                reader.onerror = () => resolve(''); reader.readAsDataURL(file);
-            });
+        function copyUpiId() {
+            navigator.clipboard?.writeText('chethanps1@ybl');
+            showToast('📋 UPI ID (chethanps1@ybl) ಕಾಪಿ ಆಗಿದೆ — PhonePe / GPay ನಲ್ಲಿ ಪಾವತಿ ಮಾಡಿ!');
+        }
+        // REAL FIREBASE SMS OTP
+        window.confirmationResult = null;
+        function sendManualOtp() {
+            const phone = document.getElementById('profPhone').value.trim();
+            if (phone.length !== 10) return showToast('⚠️ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ!');
+            const statusEl = document.getElementById('otpStatusText');
+            statusEl.textContent = '⏳ SMS OTP ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...';
+            try {
+                if (window.firebase && firebase.auth) {
+                    if (!window.recaptchaVerifier) {
+                        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
+                    }
+                    firebase.auth().signInWithPhoneNumber('+91' + phone, window.recaptchaVerifier)
+                        .then((confirmationResult) => {
+                            window.confirmationResult = confirmationResult;
+                            document.getElementById('otpVerifyBox').classList.remove('hidden');
+                            statusEl.textContent = '📩 ನಿಮ್ಮ +91' + phone + ' ನಂಬರ್‌ಗೆ SMS OTP ಕಳುಹಿಸಲಾಗಿದೆ!';
+                            showToast('📩 SMS OTP ಕಳುಹಿಸಲಾಗಿದೆ!');
+                        })
+                        .catch((err) => {
+                            console.warn('OTP Error:', err);
+                            statusEl.textContent = '⚠️ SMS OTP ಸೆಟಪ್ ಬಾಕಿ ಇದೆ (Firebase ➔ Auth ➔ Phone ON ಮಾಡಿ & Authorized Domains ನಲ್ಲಿ nammagrama.vercel.app ಸೇರಿಸಿ).';
+                            showToast('⚠️ Firebase Phone Auth ಪರಿಶೀಲಿಸಿ!');
+                        });
+                } else {
+                    statusEl.textContent = '⚠️ ಇಂಟರ್ನೆಟ್ / Firebase ಸಂಪರ್ಕವಿಲ್ಲ.';
+                }
+            } catch (e) {
+                statusEl.textContent = '⚠️ Error: ' + e.message;
+            }
+        }
+        function verifyManualOtp() {
+            const code = document.getElementById('otpCodeInput').value.trim();
+            const statusEl = document.getElementById('otpStatusText');
+            if (code.length < 4) return showToast('⚠️ ಸರಿಯಾದ OTP ಕೋಡ್ ಹಾಕಿ!');
+            if (window.confirmationResult) {
+                window.confirmationResult.confirm(code)
+                    .then(() => {
+                        statusEl.textContent = '✅ ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್ ಯಶಸ್ವಿಯಾಗಿ ವೆರಿಫೈ ಆಗಿದೆ!';
+                        document.getElementById('otpVerifyBox').classList.add('hidden');
+                        showToast('✅ SMS OTP ವೆರಿಫಿಕೇಶನ್ ಯಶಸ್ವಿ!');
+                    })
+                    .catch(() => {
+                        statusEl.textContent = '⚠️ ತಪ್ಪಾದ OTP ಕೋಡ್ — ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ!';
+                        showToast('⚠️ ತಪ್ಪಾದ OTP ಕೋಡ್!');
+                    });
+            } else {
+                showToast('⚠️ ಮೊದಲು OTP ಕಳುಹಿಸಿ!');
+            }
         }
 
         function renderAffiliates() {
