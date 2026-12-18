@@ -25,9 +25,9 @@
 
     <!-- TOP HEADER WITH APP LOGO, INSTALL BUTTON & 10 LANGUAGES -->
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-40 shadow-xl border-b-2 border-amber-400">
-        <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-            <div onclick="resetFilters()" class="flex items-center gap-2.5 cursor-pointer">
-                <div class="w-11 h-11 rounded-2xl bg-white p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-2.5 py-2 flex items-center justify-between gap-1.5">
+            <div onclick="resetFilters()" class="flex items-center gap-2 cursor-pointer min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-white p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
                     <svg viewBox="0 0 100 100" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -48,23 +48,23 @@
                         <rect x="57" y="70" width="5" height="5" rx="1" fill="#fbbf24"/>
                     </svg>
                 </div>
-                <div>
-                    <h1 class="text-base sm:text-lg font-black text-amber-300 leading-none tracking-tight">ನಮ್ಮ ಗ್ರಾಮ</h1>
-                    <p class="text-[10px] font-bold text-emerald-100 mt-0.5 flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block"></span>
-                        <span id="headerLocationText">📍 ಊರು / ಲೊಕೇಶನ್ ಆಯ್ಕೆ ಮಾಡಿ</span>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-black text-amber-300 leading-none tracking-tight truncate">ನಮ್ಮ ಗ್ರಾಮ</h1>
+                    <p class="text-[9px] font-bold text-emerald-100 mt-0.5 flex items-center gap-1 truncate">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block shrink-0"></span>
+                        <span id="headerLocationText" class="truncate">ಊರು ಆಯ್ಕೆ ಮಾಡಿ</span>
                     </p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="triggerInstallApp()" title="ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ" class="bg-emerald-700 hover:bg-emerald-600 text-amber-300 border border-amber-400/60 px-2 py-1.5 rounded-xl flex items-center gap-1 text-[10px] font-black shadow shrink-0 whitespace-nowrap">
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="triggerInstallApp()" title="ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ" class="bg-emerald-700 hover:bg-emerald-600 text-amber-300 border border-amber-400/60 px-2 py-1.5 rounded-xl flex items-center gap-1 text-[10px] font-black shadow whitespace-nowrap">
                     <i class="fa-solid fa-download"></i>
                     <span class="hidden sm:inline">Install</span>
                 </button>
-                <select id="langSelect" onchange="changeLanguage(this.value)" title="ಭಾಷೆ ಆಯ್ಕೆ / Language" class="bg-emerald-950/80 text-amber-300 border border-amber-400/60 rounded-xl px-1.5 py-1 text-[10px] font-black outline-none cursor-pointer shrink-0">
+                <select id="langSelect" onchange="changeLanguage(this.value)" title="ಭಾಷೆ ಆಯ್ಕೆ / Language" class="bg-emerald-950/80 text-amber-300 border border-amber-400/60 rounded-xl px-1 py-1 text-[10px] font-black outline-none cursor-pointer">
                     <option value="kn">ಕನ್ನಡ</option>
-                    <option value="en">English</option>
+                    <option value="en">EN</option>
                     <option value="hi">हिन्दी</option>
                     <option value="te">తెలుగు</option>
                     <option value="ta">தமிழ்</option>
@@ -74,11 +74,11 @@
                     <option value="gu">ગુજરાતી</option>
                     <option value="ur">اردو</option>
                 </select>
-                <button type="button" onclick="openProfileModal()" class="bg-white/15 hover:bg-white/25 border border-white/20 p-1 sm:px-2.5 sm:py-1.5 rounded-xl flex items-center gap-1.5 text-[11px] font-black shrink-0">
+                <button type="button" onclick="openProfileModal()" class="bg-white/15 hover:bg-white/25 border border-white/20 p-1 rounded-xl flex items-center gap-1 text-[10px] font-black shrink-0">
                     <img id="headerAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-6 h-6 rounded-full object-cover border border-amber-300 shrink-0">
-                    <span id="headerProfileText" class="hidden sm:inline">ಪ್ರೊಫೈಲ್</span>
+                    <span id="headerProfileText" class="hidden sm:inline pr-1">ಪ್ರೊಫೈಲ್</span>
                 </button>
-                <button type="button" onclick="openPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] shadow-md flex items-center gap-1 shrink-0 whitespace-nowrap">
+                <button type="button" onclick="openPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-xl text-[10px] shadow-md flex items-center gap-1 whitespace-nowrap">
                     <i class="fa-solid fa-plus"></i> Post
                 </button>
             </div>
@@ -114,7 +114,23 @@
             </button>
         </section>
 
-        <!-- 2. Bigger, Attractive Auto-Sliding Banner Ads (3 Seconds, Highest Paid First) -->
+        <!-- Install App Banner -->
+        <section class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-md border border-amber-400/40">
+            <div class="flex items-center gap-2 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-white p-0.5 shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-full h-full rounded-lg"><rect width="100" height="100" rx="18" fill="#065f46"/><circle cx="50" cy="40" r="18" fill="#fbbf24"/><polygon points="50,48 30,66 70,66" fill="#f59e0b"/><rect x="35" y="66" width="30" height="22" rx="2" fill="#fff"/></svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs font-black text-amber-300 truncate">ನಮ್ಮ ಗ್ರಾಮ App ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</p>
+                    <p class="text-[9px] text-emerald-100 truncate">ವೇಗವಾಗಿ ಓಪನ್ ಮಾಡಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ</p>
+                </div>
+            </div>
+            <button type="button" onclick="triggerInstallApp()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[10px] shrink-0 shadow">
+                <i class="fa-solid fa-download"></i> Install
+            </button>
+        </section>
+
+        <!-- 2. Local Banners (3 Seconds Auto-Slide, Highest Paid First) -->
         <section class="space-y-1.5">
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-xs font-black text-slate-700 flex items-center gap-1.5">
@@ -124,11 +140,11 @@
                     + Add Banner
                 </button>
             </div>
-            <div id="bannerSliderContainer" class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-emerald-900 text-white min-h-[155px] flex items-center justify-center border border-amber-300/40">
+            <div id="bannerSliderContainer" class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-emerald-900 text-white min-h-[160px] flex items-center justify-center border border-amber-300/40">
             </div>
         </section>
 
-        <!-- 3. Banner-Sized Live Posts (RIGHT BELOW BANNER! Premium First, Nearest First!) -->
+        <!-- 3. Live Posts -->
         <section class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
@@ -158,7 +174,7 @@
             <div id="subOptionsList" class="flex flex-wrap gap-1.5"></div>
         </section>
 
-        <!-- 💰 MONETIZATION / ADVERTISE PROMO BOX -->
+        <!-- Monetization Promo Box -->
         <section class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <div class="space-y-0.5">
                 <h3 class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1.5">
@@ -172,7 +188,7 @@
             </div>
         </section>
 
-        <!-- 4. Online Shopping & Affiliate Apps (Real Photo/Icon Cards - 17 Apps) -->
+        <!-- 4. Online Shopping & Affiliate Apps (17 Apps) -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
                 <h2 class="text-xs sm:text-sm font-black text-slate-800 flex items-center gap-1.5">
@@ -183,7 +199,7 @@
             <div id="affiliateGrid" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </section>
 
-        <!-- 5. Separate Daily Services Section (Real Photos + Add Button!) -->
+        <!-- 5. Daily Services Section -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="text-xs sm:text-sm font-black text-emerald-900 flex items-center gap-1.5">
@@ -196,7 +212,7 @@
             <div id="servicesGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
         </section>
 
-        <!-- 6. Separate Business Categories Section (Real Photos + Add Button!) -->
+        <!-- 6. Business Categories Section -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
                 <h2 class="text-xs sm:text-sm font-black text-indigo-900 flex items-center gap-1.5">
@@ -209,19 +225,19 @@
             <div id="businessGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
         </section>
 
-        <!-- Footer Legal Links (CUSTOMER SERVICE — Number Hidden!) -->
+        <!-- Footer Legal Links -->
         <footer class="pt-4 pb-6 text-center text-[11px] text-slate-500 space-y-2">
             <div class="flex justify-center gap-2">
                 <button type="button" onclick="callOwner()" class="bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black px-4 py-1.5 rounded-xl text-[11px] shadow flex items-center gap-1.5">
-                    <i class="fa-solid fa-headset"></i> ಕಸ್ಟಮರ್ ಸರ್ವಿಸ್ (Customer Service)
+                    <i class="fa-solid fa-headset"></i> ಕಸ್ಟಮರ್ ಸರ್ವಿಸ್
                 </button>
                 <button type="button" onclick="whatsappOwner()" class="bg-green-600 hover:bg-green-700 text-white font-black px-4 py-1.5 rounded-xl text-[11px] shadow flex items-center gap-1.5">
                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                 </button>
             </div>
             <div class="flex justify-center gap-4 font-bold">
-                <a href="privacy.html" class="hover:text-emerald-800 underline">Privacy Policy</a>
-                <button type="button" onclick="openTermsModal()" class="hover:text-emerald-800 underline">Terms & Conditions</button>
+                <button type="button" onclick="openModal('privacyModal')" class="hover:text-emerald-800 underline">Privacy Policy</button>
+                <button type="button" onclick="openModal('termsModal')" class="hover:text-emerald-800 underline">Terms & Conditions</button>
                 <a href="admin.html" class="hover:text-emerald-800 underline">Owner Panel</a>
             </div>
             <p class="font-bold text-slate-600">© 2026 ನಮ್ಮ ಗ್ರಾಮ • Namma Grama</p>
@@ -250,7 +266,7 @@
         </div>
     </nav>
 
-    <!-- ADD NEW SERVICE / BUSINESS CATEGORY MODAL -->
+    <!-- ADD NEW CATEGORY MODAL -->
     <div id="addCategoryModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
         <div class="bg-white rounded-3xl w-full max-w-xs p-4 shadow-2xl space-y-3">
             <div class="flex items-center justify-between border-b pb-2">
@@ -268,953 +284,6 @@
         </div>
     </div>
 
-    <!-- COMPACT SIMPLE PROFILE MODAL (Firebase SMS OTP + Multiple Addresses + Emergency + Settings + Install App) -->
-    <div id="profileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-        <div class="bg-white rounded-3xl w-full max-w-xs max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between border-b pb-2">
-                <h3 class="text-sm font-black text-slate-900">👤 ನನ್ನ ಪ್ರೊಫೈಲ್</h3>
-                <button type="button" onclick="closeModal('profileModal')" class="text-slate-400 hover:text-red-600 text-xl font-black">&times;</button>
-            </div>
-            <div class="flex flex-col items-center gap-2">
-                <img id="profilePreviewImg" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-16 h-16 rounded-full object-cover border-2 border-emerald-700">
-                <label class="text-[10px] font-black text-emerald-800 cursor-pointer underline">
-                    ಫೋಟೋ ಬದಲಿಸಿ
-                    <input type="file" accept="image/*" class="hidden" onchange="updateProfilePhoto(event)">
-                </label>
-            </div>
-            <div class="space-y-2 text-xs">
-                <input type="text" id="profName" placeholder="ನಿಮ್ಮ ಹೆಸರು" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 font-bold outline-none">
-                <div class="flex gap-1.5">
-                    <input type="tel" id="profPhone" placeholder="ಮೊಬೈಲ್ ನಂಬರ್" maxlength="10" class="flex-1 border border-slate-300 rounded-xl px-3 py-1.5 font-bold outline-none">
-                    <button type="button" id="sendOtpBtn" onclick="sendManualOtp()" class="bg-emerald-800 text-amber-300 font-black px-2.5 rounded-xl text-[10px]">OTP ಕಳುಹಿಸಿ</button>
-                </div>
-                <div id="recaptcha-container"></div>
-                <div id="otpVerifyRow" class="hidden flex gap-1.5">
-                    <input type="text" id="profOtpInput" placeholder="SMS OTP ಟೈಪ್ ಮಾಡಿ" maxlength="6" class="flex-1 border border-amber-400 rounded-xl px-3 py-1.5 font-bold outline-none">
-                    <button type="button" onclick="verifyManualOtp()" class="bg-amber-400 text-slate-950 font-black px-2.5 rounded-xl text-[10px]">Verify</button>
-                </div>
-                <input type="text" id="profVillage" placeholder="📍 ನಿಮ್ಮ ಊರು / ವಿಳಾಸ / ಪಿನ್‌ಕೋಡ್ (ಉದಾ: ತಿಪಟೂರು)" class="w-full border border-emerald-400 bg-emerald-50/40 rounded-xl px-3 py-1.5 font-bold outline-none">
-                <div class="flex gap-1.5">
-                    <input type="text" id="extraAddressInput" placeholder="➕ ಇನ್ನೊಂದು ವಿಳಾಸ ಸೇರಿಸಿ (ಮನೆ/ಅಂಗಡಿ)" class="flex-1 border border-slate-300 rounded-xl px-2.5 py-1 text-[10px] font-bold outline-none">
-                    <button type="button" onclick="addExtraAddress()" class="bg-emerald-700 text-white font-black px-2.5 py-1 rounded-xl text-[10px]">Add</button>
-                </div>
-                <div id="savedAddressesList" class="space-y-1 max-h-20 overflow-y-auto"></div>
-                <div class="grid grid-cols-2 gap-2">
-                    <input type="date" id="profDob" class="border border-slate-300 rounded-xl px-2 py-1.5 font-bold outline-none">
-                    <select id="profGender" class="border border-slate-300 rounded-xl px-2 py-1.5 font-bold outline-none bg-slate-50">
-                        <option value="">ಲಿಂಗ (Gender)</option>
-                        <option value="Male">ಪುರುಷ (Male)</option>
-                        <option value="Female">ಮಹಿಳೆ (Female)</option>
-                        <option value="Other">ಇತರೆ (Other)</option>
-                    </select>
-                </div>
-                <button type="button" onclick="saveProfile()" class="w-full bg-emerald-800 text-white font-black py-2 rounded-xl text-xs">
-                    💾 ಸೇವ್ ಮಾಡಿ (Save Profile)
-                </button>
-            </div>
-
-            <!-- Compact Emergency Row -->
-            <div class="bg-red-600 text-white rounded-xl p-1.5 grid grid-cols-4 gap-1 text-[9px] font-black text-center">
-                <a href="tel:112" class="bg-white/15 hover:bg-white/25 rounded-lg py-1">🆘 112</a>
-                <button type="button" onclick="openNearestMap('police station')" class="bg-white/15 hover:bg-white/25 rounded-lg py-1">👮 100</button>
-                <button type="button" onclick="openNearestMap('hospital')" class="bg-white/15 hover:bg-white/25 rounded-lg py-1">🚑 108</button>
-                <a href="tel:101" class="bg-white/15 hover:bg-white/25 rounded-lg py-1">🔥 101</a>
-            </div>
-
-            <!-- Profile Settings & My Posts & Install App -->
-            <div class="border-t pt-2.5 space-y-2 text-xs">
-                <div class="font-black text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-gear text-slate-600"></i> ಸೆಟ್ಟಿಂಗ್ಸ್ (Settings)
-                </div>
-                <div id="myPostsBox" class="space-y-1.5 max-h-32 overflow-y-auto"></div>
-                <button type="button" id="installAppBtn" onclick="triggerInstallApp()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2 rounded-xl text-xs shadow flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-download"></i> 📲 ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ (Install App)
-                </button>
-                <div class="grid grid-cols-2 gap-1.5 text-[10px] font-black">
-                    <button type="button" onclick="getUserGPS()" class="bg-emerald-50 border border-emerald-200 text-emerald-900 py-1.5 rounded-lg">📍 GPS ಅಪ್‌ಡೇಟ್</button>
-                    <button type="button" onclick="shareApp()" class="bg-blue-50 border border-blue-200 text-blue-900 py-1.5 rounded-lg">📤 Share App</button>
-                    <button type="button" onclick="openTermsModal()" class="bg-slate-50 border border-slate-200 text-slate-700 py-1.5 rounded-lg">📜 Terms</button>
-                    <a href="privacy.html" class="bg-slate-50 border border-slate-200 text-slate-700 py-1.5 rounded-lg text-center">🔒 Privacy</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- POST MODAL -->
+    <!-- POST MODAL (With Multiple Photos & Edit Mode Support) -->
     <div id="postModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between border-b pb-2">
-                <h3 class="text-sm font-black text-emerald-950">➕ ಹೊಸ ಪೋಸ್ಟ್ ಹಾಕಿ</h3>
-                <button type="button" onclick="closeModal('postModal')" class="text-slate-400 hover:text-red-600 text-xl font-black">&times;</button>
-            </div>
-            <form onsubmit="submitPost(event)" class="space-y-2.5 text-xs">
-                <input type="text" id="postTitle" required placeholder="ಶೀರ್ಷಿಕೆ / ಅಂಗಡಿ ಹೆಸರು *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                <div class="grid grid-cols-2 gap-2">
-                    <select id="postCategory" required class="border border-slate-300 rounded-xl px-2 py-2 font-bold outline-none bg-slate-50"></select>
-                    <input type="text" id="postPrice" placeholder="ಬೆಲೆ / ಶುಲ್ಕ (₹)" class="border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <input type="text" id="postSeller" required placeholder="ನಿಮ್ಮ ಹೆಸರು *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                    <input type="tel" id="postPhone" required maxlength="10" placeholder="ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                </div>
-                <input type="text" id="postVillage" required placeholder="ಊರು / ತಾಲೂಕು / ಪಿನ್‌ಕೋಡ್ (ಉದಾ: ತಿಪಟೂರು) *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                <textarea id="postDesc" rows="2" placeholder="ವಿವರಣೆ (ಸೇವೆ, ಸಮಯ, ವಿಶೇಷತೆ)..." class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none"></textarea>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2">
-                    <label class="block text-[11px] font-black text-slate-700">📸 ಫೋಟೋಗಳು (1 Main + Multiple Extra)</label>
-                    <input type="file" id="postPhotos" accept="image/*" multiple class="text-[11px] w-full">
-                    <input type="url" id="postVideo" placeholder="🎥 YouTube / Video ಲಿಂಕ್ (ಐಚ್ಛಿಕ)" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 font-bold outline-none bg-white">
-                </div>
-
-                <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 space-y-2">
-                    <label class="block text-[11px] font-black text-amber-950">⭐ ಪ್ಲಾನ್ ಆಯ್ಕೆ ಮಾಡಿ:</label>
-                    <select id="postPlan" onchange="togglePostQR()" class="w-full border border-amber-400 rounded-xl px-2.5 py-2 font-black bg-white outline-none">
-                        <option value="0">🆓 Free Post (₹0)</option>
-                        <option value="49">⭐ Premium Post - Top Priority (₹49)</option>
-                        <option value="99">🔥 Super Featured Post (₹99)</option>
-                    </select>
-                    <div id="postQRBox" class="hidden text-center space-y-1.5 pt-2 border-t border-amber-200">
-                        <p class="text-[11px] font-black text-emerald-900">UPI: <span class="text-purple-800">chethanps1@ybl</span> (Karnataka Bank)</p>
-                        <img id="postQRImg" class="w-36 h-36 mx-auto rounded-xl border-2 border-emerald-700 bg-white p-1">
-                        <input type="text" id="postUtr" placeholder="ಪಾವತಿಸಿದ ನಂತರ UTR / Ref ನಂಬರ್ ಹಾಕಿ" class="w-full border border-emerald-400 rounded-xl px-3 py-1.5 font-bold outline-none bg-white text-center">
-                    </div>
-                </div>
-
-                <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black py-2.5 rounded-xl text-xs shadow-lg">
-                    🚀 ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ (Publish Live)
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- BANNER AD MODAL -->
-    <div id="bannerModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-        <div class="bg-white rounded-3xl w-full max-w-sm max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between border-b pb-2">
-                <h3 class="text-sm font-black text-purple-900">📢 ಬ್ಯಾನರ್ ಜಾಹೀರಾತು ಹಾಕಿ</h3>
-                <button type="button" onclick="closeModal('bannerModal')" class="text-slate-400 hover:text-red-600 text-xl font-black">&times;</button>
-            </div>
-            <form onsubmit="submitBanner(event)" class="space-y-2.5 text-xs">
-                <input type="text" id="bannerShop" required placeholder="ಅಂಗಡಿ / ಬಿಸಿನೆಸ್ ಹೆಸರು *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                <input type="text" id="bannerOffer" required placeholder="ಆಫರ್ / ಘೋಷಣೆ (ಉದಾ: 20% ರಿಯಾಯಿತಿ) *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                <input type="tel" id="bannerPhone" required maxlength="10" placeholder="ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold outline-none">
-                <input type="file" id="bannerPhoto" accept="image/*" class="w-full text-[11px]">
-                <select id="bannerPlan" onchange="updateBannerQR()" class="w-full border border-purple-400 rounded-xl px-2.5 py-2 font-black bg-purple-50 outline-none">
-                    <option value="49">₹49 — 7 Days Banner</option>
-                    <option value="99">₹99 — 15 Days Banner (Higher Priority)</option>
-                    <option value="199">₹199 — 30 Days Top Banner</option>
-                </select>
-                <div class="text-center space-y-1.5 bg-purple-50 border border-purple-200 rounded-xl p-2.5">
-                    <p class="text-[11px] font-black text-purple-950">UPI: chethanps1@ybl (Karnataka Bank)</p>
-                    <img id="bannerQRImg" class="w-36 h-36 mx-auto rounded-xl border-2 border-purple-700 bg-white p-1">
-                    <input type="text" id="bannerUtr" placeholder="UTR / Ref ನಂಬರ್ (ಐಚ್ಛಿಕ)" class="w-full border border-purple-400 rounded-xl px-3 py-1.5 font-bold outline-none bg-white text-center">
-                </div>
-                <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-black py-2.5 rounded-xl text-xs shadow">
-                    📢 ಬ್ಯಾನರ್ ಲೈವ್ ಮಾಡಿ
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MORE DETAILS MODAL -->
-    <div id="moreModal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3">
-        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3" id="moreModalContent"></div>
-    </div>
-
-    <!-- TERMS MODAL -->
-    <div id="termsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
-        <div class="bg-white rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-3 text-xs">
-            <h3 class="text-sm font-black text-emerald-950 border-b pb-2">Terms & Conditions</h3>
-            <p class="text-slate-600 leading-relaxed">ನಮ್ಮ ಗ್ರಾಮ • Namma Grama ಕೇವಲ ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸುವ ವೇದಿಕೆಯಾಗಿದೆ. ಯಾವುದೇ ಹಣಕಾಸು ವ್ಯವಹಾರ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ನೇರವಾಗಿ ಪರಿಶೀಲಿಸಿ.</p>
-            <button type="button" onclick="closeModal('termsModal')" class="w-full bg-emerald-800 text-white font-black py-2 rounded-xl">ಸರಿ (OK)</button>
-        </div>
-    </div>
-
-    <!-- TOAST -->
-    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-emerald-950 text-amber-300 border border-amber-400 text-xs font-black px-4 py-2 rounded-full shadow-2xl z-50 whitespace-nowrap"></div>
-
-    <!-- HIDDEN GOOGLE TRANSLATE ELEMENT -->
-    <div id="google_translate_element" class="hidden"></div>
-
-    <!-- FIREBASE CLOUD & REAL SMS OTP MODULE -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCAO2LcNRGQU-mHamuYVGvIpYCoUstxd8s",
-            authDomain: "namma-grama-a8396.firebaseapp.com",
-            projectId: "namma-grama-a8396",
-            storageBucket: "namma-grama-a8396.firebasestorage.app",
-            messagingSenderId: "58692976669",
-            appId: "1:58692976669:web:8d74c8f25432e4e67b86f4"
-        };
-
-        try {
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const auth = getAuth(app);
-
-            window._firebaseReady = true;
-            window._fb = { db, auth, collection, doc, setDoc, deleteDoc, RecaptchaVerifier, signInWithPhoneNumber };
-
-            const listingsQuery = query(collection(db, "listings"), orderBy("createdAt", "desc"));
-            onSnapshot(listingsQuery, (snapshot) => {
-                const cloudList = [];
-                snapshot.forEach((docSnap) => {
-                    cloudList.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                if (typeof window._onCloudListings === 'function') {
-                    window._onCloudListings(cloudList);
-                }
-            }, (err) => console.warn("Firestore listings sync error:", err.message));
-
-            onSnapshot(collection(db, "banners"), (snapshot) => {
-                const cloudBanners = [];
-                snapshot.forEach((docSnap) => {
-                    cloudBanners.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                if (typeof window._onCloudBanners === 'function') {
-                    window._onCloudBanners(cloudBanners);
-                }
-            }, (err) => console.warn("Firestore banners sync error:", err.message));
-
-            // Cloud Sync for Custom Categories (+ ಸೇರಿಸಿ)
-            onSnapshot(collection(db, "customCategories"), (snapshot) => {
-                const cloudCats = [];
-                snapshot.forEach((docSnap) => {
-                    cloudCats.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                if (typeof window._onCloudCustomCats === 'function') {
-                    window._onCloudCustomCats(cloudCats);
-                }
-            }, (err) => console.warn("Firestore customCategories sync error:", err.message));
-
-        } catch (e) {
-            console.warn("Firebase init warning:", e.message);
-        }
-    </script>
-
-    <script>
-        const UPI_ID = 'chethanps1@ybl';
-        const OWNER_CALL_CODE = atob('OTU5MTY0OTgzMQ==');
-        const STORAGE_LISTINGS = 'nammagrama_v5_clean_listings';
-        const STORAGE_BANNERS = 'nammagrama_v5_banners';
-        const STORAGE_PROFILE = 'nammagrama_v5_profile';
-        const STORAGE_CUSTOM_CATS = 'nammagrama_v5_custom_cats';
-        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&q=80';
-
-        let deferredInstallPrompt = null;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-        });
-
-        function triggerInstallApp() {
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                deferredInstallPrompt.userChoice.then((choice) => {
-                    if (choice.outcome === 'accepted') showToast('✅ ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತಿದೆ!');
-                    deferredInstallPrompt = null;
-                });
-            } else {
-                showToast('ℹ️ ಬ್ರೌಸರ್‌ನ ⋮ ಮೆನು ➔ "Install app" / "Add to Home screen" ಒತ್ತಿ!');
-            }
-        }
-
-        const AFFILIATE_APPS = [
-            { name: 'Amazon', img: 'https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=200&q=70', bg: 'bg-amber-50 border-amber-200', url: 'https://www.amazon.in' },
-            { name: 'Flipkart', img: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200&q=70', bg: 'bg-blue-50 border-blue-200', url: 'https://www.flipkart.com' },
-            { name: 'Meesho', img: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=200&q=70', bg: 'bg-pink-50 border-pink-200', url: 'https://www.meesho.com' },
-            { name: 'Zomato', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=200&q=70', bg: 'bg-red-50 border-red-200', url: 'https://www.zomato.com' },
-            { name: 'Swiggy', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200&q=70', bg: 'bg-orange-50 border-orange-200', url: 'https://www.swiggy.com' },
-            { name: 'BigBasket', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&q=70', bg: 'bg-emerald-50 border-emerald-200', url: 'https://www.bigbasket.com' },
-            { name: 'JioMart', img: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=200&q=70', bg: 'bg-sky-50 border-sky-200', url: 'https://www.jiomart.com' },
-            { name: 'Blinkit', img: 'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=200&q=70', bg: 'bg-yellow-50 border-yellow-200', url: 'https://blinkit.com' },
-            { name: 'Zepto', img: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=200&q=70', bg: 'bg-purple-50 border-purple-200', url: 'https://www.zeptonow.com' },
-            { name: 'Myntra', img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=200&q=70', bg: 'bg-rose-50 border-rose-200', url: 'https://www.myntra.com' },
-            { name: 'Ajio', img: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=200&q=70', bg: 'bg-slate-50 border-slate-200', url: 'https://www.ajio.com' },
-            { name: 'BookMyShow', img: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200&q=70', bg: 'bg-red-50 border-red-200', url: 'https://in.bookmyshow.com' },
-            { name: 'RedBus', img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=200&q=70', bg: 'bg-rose-50 border-rose-200', url: 'https://www.redbus.in' },
-            { name: 'MakeMyTrip', img: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=200&q=70', bg: 'bg-blue-50 border-blue-200', url: 'https://www.makemytrip.com' },
-            { name: 'Recharge', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&q=70', bg: 'bg-indigo-50 border-indigo-200', url: 'https://www.phonepe.com' },
-            { name: 'Bills', img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=200&q=70', bg: 'bg-amber-50 border-amber-200', url: 'https://www.bharatbillpay.com' },
-            { name: 'Insurance', img: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=200&q=70', bg: 'bg-teal-50 border-teal-200', url: 'https://www.policybazaar.com' }
-        ];
-
-        const DAILY_SERVICES = [
-            { id: 'transformer', name: 'ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ & ಎಲೆಕ್ಟ್ರಿಕಲ್', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=250&q=70', icon: '⚡', subs: ['Transformer Service', 'Motor Winding', 'House Wiring', 'Inverter/UPS'] },
-            { id: 'agri_mech_srv', name: 'ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಯಂತ್ರ ಸರ್ವಿಸ್', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=250&q=70', icon: '🚜', subs: ['Tractor Service', 'Power Tiller', 'Chaff Cutter', 'Sprayer Repair', 'Harvester'] },
-            { id: 'agri_elec_srv', name: 'ಕೃಷಿ ಪಂಪ್, ಮೋಟರ್ & ಡ್ರಿಪ್ ಸರ್ವಿಸ್', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=250&q=70', icon: '💧', subs: ['Submersible Pump', 'Starter Panel', 'Drip Irrigation', 'Borewell Repair'] },
-            { id: 'dairy_srv', name: 'ಹೈನುಗಾರಿಕೆ & ಪಶು ವೈದ್ಯ ಸೇವೆ', img: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=250&q=70', icon: '🐄', subs: ['Vet Doctor', 'Artificial Insemination', 'Milking Machine Repair', 'Dairy Consultant'] },
-            { id: 'ac_fridge', name: 'ಫ್ರಿಡ್ಜ್, ವಾಷಿಂಗ್ ಮಿಷನ್ & AC', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=250&q=70', icon: '❄️', subs: ['Fridge Repair', 'Washing Machine', 'AC Service', 'Microwave'] },
-            { id: 'ro_filter', name: 'RO ವಾಟರ್ ಫಿಲ್ಟರ್', img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=250&q=70', icon: '💧', subs: ['RO Installation', 'Filter Change', 'Water Purifier Repair'] },
-            { id: 'auto_service', name: 'ಬೈಕ್, ಕಾರ್ & ಮೆಕ್ಯಾನಿಕ್', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=250&q=70', icon: '🏍️', subs: ['Bike Service', 'Car Repair', 'Puncture Shop', 'Auto Mechanic'] },
-            { id: 'plumbing', name: 'ಪ್ಲಂಬಿಂಗ್ & ಬೋರ್‌ವೆಲ್', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=250&q=70', icon: '🔧', subs: ['Plumber', 'Pipe Fitting', 'Borewell Motor', 'Water Tank Clean'] },
-            { id: 'cctv', name: 'CCTV ಕ್ಯಾಮೆರಾ & ಸೋಲಾರ್', img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=250&q=70', icon: '📹', subs: ['CCTV Installation', 'Solar Panel', 'Home Security'] },
-            { id: 'mobile_pc', name: 'ಮೊಬೈಲ್ & ಕಂಪ್ಯೂಟರ್ ರಿಪೇರಿ', img: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=250&q=70', icon: '💻', subs: ['Screen Change', 'Laptop Repair', 'Printer Service'] },
-            { id: 'cleaning', name: 'ಪೇಂಟಿಂಗ್ & ಕ್ಲೀನಿಂಗ್', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=250&q=70', icon: '🧹', subs: ['House Painting', 'Carpentry', 'Welding', 'Pest Control'] },
-            { id: 'salon', name: 'ಸಲೂನ್ & ಬ್ಯೂಟಿ', img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=250&q=70', icon: '✂️', subs: ['Mens Salon', 'Beauty Parlour', 'Bridal Makeup'] },
-            { id: 'travels', name: 'ಟ್ರಾವೆಲ್ಸ್ & ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=250&q=70', icon: '🚕', subs: ['Taxi/Cab', 'Goods Auto', 'Tempo/Lorry', 'Ambulance'] }
-        ];
-
-        const BUSINESS_CATEGORIES = [
-            { id: 'agri', name: 'ಕೃಷಿ, ಬೀಜ, ಗೊಬ್ಬರ & ನರ್ಸರಿ', img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=250&q=70', icon: '🌾', subs: ['Seeds/Fertilizer', 'Pesticides', 'Nursery Plants', 'Organic Farming'] },
-            { id: 'agri_machinery', name: 'ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=250&q=70', icon: '🚜', subs: ['Tractors', 'Power Tillers', 'Brush Cutters', 'Sprayers', 'Agri Implements'] },
-            { id: 'agri_elec', name: 'ಕೃಷಿ ಮೆಕಾನಿಕಲ್ & ಎಲೆಕ್ಟ್ರಿಕಲ್', img: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=250&q=70', icon: '⚡', subs: ['Submersible Pumps', 'Motors/Starters', 'Drip/Sprinkler', 'HDPE Pipes', 'Solar Pumps'] },
-            { id: 'dairy', name: 'ಹೈನುಗಾರಿಕೆ, ಹಾಲು & ಪಶು ಆಹಾರ', img: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=250&q=70', icon: '🐄', subs: ['Cattle Feed', 'Milking Machines', 'Milk Dairy', 'Cow/Buffalo Sale', 'Poultry'] },
-            { id: 'grocery', name: 'ದಿನಸಿ & ಸ್ಥಳೀಯ ಅಂಗಡಿ', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=250&q=70', icon: '🛒', subs: ['Supermarket', 'Provision Store', 'Bakery', 'Vegetables'] },
-            { id: 'mob_acc', name: 'ಮೊಬೈಲ್ & PC ಆಕ್ಸೆಸರೀಸ್', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=250&q=70', icon: '📱', subs: ['Chargers/Cables', 'Back Cover', 'Headsets', 'PC Parts'] },
-            { id: 'elec_acc', name: 'ಎಲೆಕ್ಟ್ರಿಕಲ್ & ಪ್ಲಂಬಿಂಗ್', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=250&q=70', icon: '💡', subs: ['Wires/Switches', 'LED Lights', 'Pipes/Taps', 'Motors'] },
-            { id: 'auto_parts', name: 'ಮೆಕ್ಯಾನಿಕಲ್ ಸ್ಪೇರ್ ಪಾರ್ಟ್ಸ್', img: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=250&q=70', icon: '⚙️', subs: ['Bike Parts', 'Car Spares', 'Engine Oil', 'Tyres'] },
-            { id: 'sports', name: 'ಸ್ಪೋರ್ಟ್ಸ್ & ಜಿಮ್', img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=250&q=70', icon: '⚽', subs: ['Cricket/Football', 'Gym Equipment', 'Kids Toys'] },
-            { id: 'fuel_ev', name: 'ಪೆಟ್ರೋಲ್, CNG & EV', img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=250&q=70', icon: '⛽', subs: ['Petrol Bunk', 'Gas Agency', 'CNG Station', 'EV Charging'] },
-            { id: 'hardware', name: 'ಹಾರ್ಡ್‌ವೇರ್ & ಪೇಂಟ್ಸ್', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=250&q=70', icon: '🧱', subs: ['Cement/Steel', 'Tiles', 'Paints', 'Timber'] },
-            { id: 'medical', name: 'ಮೆಡಿಕಲ್ & ಕ್ಲಿನಿಕ್', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=250&q=70', icon: '💊', subs: ['Medical Store', 'Clinic', 'Dental', 'Lab/Scan'] },
-            { id: 'fashion', name: 'ಬಟ್ಟೆ & ಜ್ಯುವೆಲರಿ', img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=250&q=70', icon: '👗', subs: ['Sarees', 'Mens Wear', 'Kids Wear', 'Jewellery'] },
-            { id: 'furniture', name: 'ಫರ್ನಿಚರ್ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=250&q=70', icon: '🛋️', subs: ['Sofa/Bed', 'TV/Fridge', 'Kitchen Items'] },
-            { id: 'hotel', name: 'ಹೋಟೆಲ್ & ಕೇಟರಿಂಗ್', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=250&q=70', icon: '🍽️', subs: ['Restaurant', 'Tea Shop', 'Sweets', 'Catering'] },
-            { id: 'events', name: 'ಮದುವೆ & ಇವೆಂಟ್ಸ್', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=250&q=70', icon: '🎉', subs: ['Photography', 'Tent/Lights', 'DJ/Band', 'Flowers'] },
-            { id: 'edu', name: 'ಶಿಕ್ಷಣ & ಕೋಚಿಂಗ್', img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=250&q=70', icon: '📚', subs: ['Tuition', 'Computer Class', 'Driving School'] },
-            { id: 'jobs', name: 'ಉದ್ಯೋಗ ಮಾಹಿತಿ (Jobs)', img: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=250&q=70', icon: '💼', subs: ['Driver Jobs', 'Shop Helper', 'Delivery', 'Office'] },
-            { id: 'realestate', name: 'ಮನೆ ಬಾಡಿಗೆ & ಜಮೀನು', img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=250&q=70', icon: '🏠', subs: ['House Rent', 'Site/Plot Sale', 'Agri Land'] }
-        ];
-
-        let customCats = [];
-        let listings = [];
-        let banners = [];
-        let activeCategoryId = null;
-        let activeBannerIdx = 0;
-        let userLat = null, userLng = null;
-        let generatedOtp = null;
-        let confirmationResultObj = null;
-
-        function loadFromStorage() {
-            try { listings = JSON.parse(localStorage.getItem(STORAGE_LISTINGS) || '[]'); } catch { listings = []; }
-            try { banners = JSON.parse(localStorage.getItem(STORAGE_BANNERS) || '[]'); } catch { banners = []; }
-            try { customCats = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CATS) || '[]'); } catch { customCats = []; }
-        }
-
-        window._onCloudListings = function(cloudList) {
-            if (cloudList && cloudList.length > 0) {
-                listings = cloudList;
-                localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(listings));
-                renderListings();
-            }
-        };
-
-        window._onCloudBanners = function(cloudBanners) {
-            if (cloudBanners && cloudBanners.length > 0) {
-                banners = cloudBanners.sort((a, b) => (Number(b.plan) || 0) - (Number(a.plan) || 0));
-                localStorage.setItem(STORAGE_BANNERS, JSON.stringify(banners));
-                renderBannerSlide();
-            }
-        };
-
-        window._onCloudCustomCats = function(cloudCats) {
-            if (cloudCats && cloudCats.length > 0) {
-                customCats = cloudCats;
-                localStorage.setItem(STORAGE_CUSTOM_CATS, JSON.stringify(customCats));
-                renderCategoryGrids();
-                populateCategorySelect();
-            }
-        };
-
-        function getAllServices() { return [...DAILY_SERVICES, ...customCats.filter(c => c.type === 'service')]; }
-        function getAllBusinesses() { return [...BUSINESS_CATEGORIES, ...customCats.filter(c => c.type === 'business')]; }
-        function getAllCats() { return [...getAllServices(), ...getAllBusinesses()]; }
-
-        function callOwner() { window.location.href = 'tel:' + OWNER_CALL_CODE; }
-        function whatsappOwner() { window.open('https://wa.me/91' + OWNER_CALL_CODE, '_blank'); }
-
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.remove('hidden');
-            setTimeout(() => t.classList.add('hidden'), 3000);
-        }
-
-        function escapeHtml(t) {
-            return String(t || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        }
-
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-        function openTermsModal() { document.getElementById('termsModal').classList.remove('hidden'); }
-
-        const STORAGE_LANG = 'nammagrama_v5_lang';
-        function changeLanguage(lang) {
-            localStorage.setItem(STORAGE_LANG, lang);
-            const names = { kn: 'ಕನ್ನಡ', en: 'English', hi: 'हिन्दी', te: 'తెలుగు', ta: 'தமிழ்', ml: 'മലയാളം', mr: 'मराठी', bn: 'বাংলা', gu: 'ગુજરાતી', ur: 'اردو' };
-            showToast(`🌐 ಭಾಷೆ ಬದಲಾಗುತ್ತಿದೆ: ${names[lang] || lang}`);
-            document.cookie = `googtrans=/kn/${lang}; path=/`;
-            const gtCombo = document.querySelector('.goog-te-combo');
-            if (gtCombo) {
-                gtCombo.value = lang;
-                gtCombo.dispatchEvent(new Event('change'));
-            } else {
-                setTimeout(() => location.reload(), 400);
-            }
-        }
-
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'kn',
-                includedLanguages: 'kn,en,hi,te,ta,ml,mr,bn,gu,ur',
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-
-        function initApp() {
-            loadFromStorage();
-            const savedLang = localStorage.getItem(STORAGE_LANG) || 'kn';
-            const langEl = document.getElementById('langSelect');
-            if (langEl) langEl.value = savedLang;
-            renderAffiliates();
-            renderCategoryGrids();
-            populateCategorySelect();
-            renderBannerSlide();
-            renderListings();
-            loadProfileUI();
-
-            setInterval(() => {
-                if (banners.length > 1) {
-                    activeBannerIdx = (activeBannerIdx + 1) % banners.length;
-                    renderBannerSlide();
-                }
-            }, 3000);
-        }
-
-        function renderAffiliates() {
-            document.getElementById('affiliateGrid').innerHTML = AFFILIATE_APPS.map(a => `
-                <a href="${a.url}" target="_blank" rel="noopener" class="${a.bg} border rounded-2xl w-[86px] p-1.5 flex flex-col items-center gap-1 hover:shadow-md transition shrink-0">
-                    <img src="${a.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${a.name}" class="w-16 h-12 rounded-xl object-cover shadow-sm">
-                    <span class="text-[10px] font-black text-slate-800 whitespace-nowrap">${a.name}</span>
-                </a>
-            `).join('');
-        }
-
-        function renderCategoryGrids() {
-            document.getElementById('servicesGrid').innerHTML = getAllServices().map(c => `
-                <button type="button" onclick="selectCategory('${c.id}')" class="bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200 rounded-2xl p-1.5 flex flex-col items-center text-center gap-1 transition">
-                    <img src="${c.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${escapeHtml(c.name)}" class="w-full h-14 rounded-xl object-cover shadow-sm">
-                    <span class="text-[10px] font-black text-emerald-950 leading-tight line-clamp-2">${escapeHtml(c.name)}</span>
-                </button>
-            `).join('');
-
-            document.getElementById('businessGrid').innerHTML = getAllBusinesses().map(c => `
-                <button type="button" onclick="selectCategory('${c.id}')" class="bg-indigo-50/60 hover:bg-indigo-100 border border-indigo-200 rounded-2xl p-1.5 flex flex-col items-center text-center gap-1 transition">
-                    <img src="${c.img || FALLBACK_IMG}" onerror="this.src='${FALLBACK_IMG}'" alt="${escapeHtml(c.name)}" class="w-full h-14 rounded-xl object-cover shadow-sm">
-                    <span class="text-[10px] font-black text-indigo-950 leading-tight line-clamp-2">${escapeHtml(c.name)}</span>
-                </button>
-            `).join('');
-        }
-
-        function openAddCategoryModal(type) {
-            document.getElementById('newCatType').value = type;
-            document.getElementById('addCatModalTitle').textContent = type === 'service' ? '➕ ಹೊಸ ಸರ್ವಿಸ್ ಸೇರಿಸಿ' : '➕ ಹೊಸ ಬಿಸಿನೆಸ್ ಸೇರಿಸಿ';
-            document.getElementById('newCatIcon').value = type === 'service' ? '🛠️' : '🏪';
-            document.getElementById('addCategoryModal').classList.remove('hidden');
-        }
-
-        async function submitNewCategory(e) {
-            e.preventDefault();
-            const type = document.getElementById('newCatType').value;
-            const name = document.getElementById('newCatName').value.trim();
-            const icon = document.getElementById('newCatIcon').value.trim() || (type === 'service' ? '🛠️' : '🏪');
-            if (!name) return;
-            const newCatId = 'custom_' + Date.now();
-            const newCatObj = { id: newCatId, type, name, icon, img: FALLBACK_IMG, subs: [name] };
-            customCats.push(newCatObj);
-            localStorage.setItem(STORAGE_CUSTOM_CATS, JSON.stringify(customCats));
-
-            if (window._firebaseReady && window._fb) {
-                try {
-                    const { db, doc, setDoc } = window._fb;
-                    await setDoc(doc(db, "customCategories", newCatId), newCatObj);
-                } catch (err) {
-                    console.warn("Cloud category save failed:", err.message);
-                }
-            }
-
-            e.target.reset();
-            closeModal('addCategoryModal');
-            renderCategoryGrids();
-            populateCategorySelect();
-            showToast(`✅ "${name}" ಎಲ್ಲರ ಫೋನ್‌ನಲ್ಲೂ ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ!`);
-        }
-
-        function populateCategorySelect() {
-            document.getElementById('postCategory').innerHTML = getAllCats().map(c => `<option value="${c.id}">${c.icon || '🏪'} ${escapeHtml(c.name)}</option>`).join('');
-        }
-
-        function selectCategory(id) {
-            activeCategoryId = id;
-            const cat = getAllCats().find(x => x.id === id);
-            if (!cat) return;
-            document.getElementById('selectedCatTitle').textContent = `${cat.icon || '🏪'} ${cat.name}`;
-            document.getElementById('subOptionsList').innerHTML = (cat.subs || []).map(s => `
-                <button type="button" onclick="document.getElementById('searchInput').value='${escapeHtml(s)}'; renderListings();" class="bg-white border border-emerald-300 text-emerald-900 text-[10px] font-black px-2.5 py-1 rounded-full">
-                    ${escapeHtml(s)}
-                </button>
-            `).join('');
-            document.getElementById('subCategoryBox').classList.remove('hidden');
-            renderListings();
-            document.getElementById('listingsContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function resetFilters() {
-            activeCategoryId = null;
-            document.getElementById('searchInput').value = '';
-            document.getElementById('subCategoryBox').classList.add('hidden');
-            renderListings();
-        }
-
-        function openPostModal() { document.getElementById('postModal').classList.remove('hidden'); }
-        function openPostModalWithCategory() {
-            if (activeCategoryId) document.getElementById('postCategory').value = activeCategoryId;
-            openPostModal();
-        }
-
-        function openBannerModal() {
-            document.getElementById('bannerModal').classList.remove('hidden');
-            updateBannerQR();
-        }
-
-        function togglePostQR() {
-            const amt = Number(document.getElementById('postPlan').value || 0);
-            const box = document.getElementById('postQRBox');
-            if (amt > 0) {
-                box.classList.remove('hidden');
-                const upiUrl = `upi://pay?pa=${UPI_ID}&pn=NammaGrama&am=${amt}&cu=INR`;
-                document.getElementById('postQRImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-            } else {
-                box.classList.add('hidden');
-            }
-        }
-
-        function updateBannerQR() {
-            const amt = Number(document.getElementById('bannerPlan').value || 49);
-            const upiUrl = `upi://pay?pa=${UPI_ID}&pn=NammaGrama&am=${amt}&cu=INR`;
-            document.getElementById('bannerQRImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-        }
-
-        function renderBannerSlide() {
-            const box = document.getElementById('bannerSliderContainer');
-            if (!banners.length) {
-                box.innerHTML = `
-                    <div class="p-6 text-center space-y-2">
-                        <div class="text-sm sm:text-base font-black text-amber-300">📢 ನಿಮ್ಮ ಅಂಗಡಿಯ ಜಾಹೀರಾತನ್ನು ಇಲ್ಲಿ ಹಾಕಿ!</div>
-                        <div class="text-xs text-purple-100">ಕೇವಲ ₹49 ರಿಂದ ಆರಂಭ — ದೊಡ್ಡ ಬ್ಯಾನರ್, ಪ್ರತಿ 3 ಸೆಕೆಂಡ್‌ಗೆ ಸ್ಲೈಡ್ ಆಗುತ್ತದೆ.</div>
-                        <button type="button" onclick="openBannerModal()" class="mt-1 bg-amber-400 text-slate-950 text-[11px] font-black px-4 py-1.5 rounded-xl shadow">
-                            + Add Banner Now
-                        </button>
-                    </div>`;
-                return;
-            }
-            const b = banners[activeBannerIdx % banners.length];
-            box.innerHTML = `
-                <div class="w-full p-4 flex items-center justify-between gap-3 fade-in">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        ${b.photo ? `<img src="${escapeHtml(b.photo)}" class="w-24 h-24 rounded-2xl object-cover border-2 border-amber-300 shadow-lg shrink-0">` : `<div class="w-20 h-20 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-3xl shadow-lg shrink-0">⭐</div>`}
-                        <div class="min-w-0 space-y-0.5">
-                            <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">SPONSORED • ₹${b.plan}</span>
-                            <div class="text-base sm:text-lg font-black text-white truncate mt-1">${escapeHtml(b.shop)}</div>
-                            <div class="text-xs sm:text-sm text-amber-200 font-bold truncate">${escapeHtml(b.offer)}</div>
-                        </div>
-                    </div>
-                    <a href="tel:${escapeHtml(b.phone)}" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black px-3.5 py-2.5 rounded-2xl shadow shrink-0">
-                        <i class="fa-solid fa-phone"></i> Call
-                    </a>
-                </div>`;
-        }
-
-        function calcDistanceKm(lat1, lon1, lat2, lon2) {
-            if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        }
-
-        function formatDistance(km) {
-            if (km === null) return '';
-            if (km < 1) return `${Math.round(km * 1000)} m`;
-            return `${km.toFixed(1)} km`;
-        }
-
-        function getUserGPS() {
-            if (!navigator.geolocation) return showToast('⚠️ GPS ಲಭ್ಯವಿಲ್ಲ.');
-            showToast('📍 GPS ಪಡೆಯಲಾಗುತ್ತಿದೆ...');
-            navigator.geolocation.getCurrentPosition(pos => {
-                userLat = pos.coords.latitude;
-                userLng = pos.coords.longitude;
-                document.getElementById('gpsBtn').innerHTML = '<i class="fa-solid fa-check"></i> ON';
-                showToast('✅ GPS ಸಕ್ರಿಯವಾಗಿದೆ! ಹತ್ತಿರದ ಪೋಸ್ಟ್‌ಗಳು ಮೊದಲು ಬರುತ್ತವೆ.');
-                renderListings();
-            }, () => showToast('⚠️ GPS Permission ಅನುಮತಿಸಿ.'));
-        }
-
-        function openNearestMap(query) {
-            const q = userLat != null ? `${query}+near+${userLat},${userLng}` : query;
-            window.open(`https://www.google.com/maps/search/${q}`, '_blank');
-        }
-
-        function renderListings() {
-            const q = (document.getElementById('searchInput').value || '').toLowerCase();
-            const maxDist = Number(document.getElementById('distanceFilter').value || 10000);
-            const container = document.getElementById('listingsContainer');
-
-            const withDist = listings.map(p => ({
-                ...p,
-                _dist: calcDistanceKm(userLat, userLng, p.lat, p.lng)
-            }));
-
-            withDist.sort((a, b) => {
-                if ((b.featured ? 1 : 0) !== (a.featured ? 1 : 0)) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-                if (a._dist !== null && b._dist !== null) return a._dist - b._dist;
-                if (a._dist !== null) return -1;
-                if (b._dist !== null) return 1;
-                return (b.createdAt || 0) - (a.createdAt || 0);
-            });
-
-            const filtered = withDist.filter(p => {
-                if (activeCategoryId && p.category !== activeCategoryId) return false;
-                const hay = `${p.title} ${p.seller} ${p.village} ${p.desc} ${p.phone}`.toLowerCase();
-                if (q && !hay.includes(q)) return false;
-                if (p._dist !== null && p._dist > maxDist) return false;
-                return true;
-            });
-
-            document.getElementById('postCountBadge').textContent = filtered.length;
-
-            if (!filtered.length) {
-                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-xs font-bold text-slate-500 border border-dashed border-slate-300">ಈ ದೂರದಲ್ಲಿ/ವಿಭಾಗದಲ್ಲಿ ಯಾವುದೇ ಪೋಸ್ಟ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಮೊದಲ ಪೋಸ್ಟ್ ನೀವೇ ಹಾಕಿ!</div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(p => {
-                const distLabel = formatDistance(p._dist);
-                return `
-                <article onclick="openMoreModal('${escapeHtml(p.id)}')" class="cursor-pointer bg-white rounded-3xl overflow-hidden shadow-md border-2 ${p.featured ? 'border-amber-400 bg-gradient-to-r from-amber-50/50 to-white' : 'border-slate-200'} min-h-[145px] flex items-center gap-3 p-3 hover:shadow-lg transition">
-                    <div class="relative shrink-0">
-                        <img src="${escapeHtml(p.image || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border border-slate-200">
-                        ${p.featured ? `<span class="absolute top-1.5 left-1.5 bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow">⭐ PREMIUM</span>` : ''}
-                    </div>
-                    <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
-                        <div>
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 class="text-sm sm:text-base font-black text-slate-900 leading-snug line-clamp-2">${escapeHtml(p.title)}</h3>
-                                ${distLabel ? `<span class="bg-emerald-900 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full shrink-0">📍 ${distLabel}</span>` : ''}
-                            </div>
-                            <p class="text-[11px] font-bold text-slate-600 mt-1 truncate">👤 ${escapeHtml(p.seller)} • 📍 ${escapeHtml(p.village)}</p>
-                            ${p.price ? `<p class="text-sm font-black text-emerald-700 mt-0.5">${escapeHtml(p.price)}</p>` : ''}
-                        </div>
-                        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-black pt-2" onclick="event.stopPropagation()">
-                            <a href="tel:${escapeHtml(p.phone)}" class="bg-emerald-700 text-white py-2 rounded-xl text-center">📞 Call</a>
-                            <a href="https://wa.me/91${escapeHtml(p.phone)}" target="_blank" class="bg-green-500 text-white py-2 rounded-xl text-center">💬 Chat</a>
-                            <button type="button" onclick="openMoreModal('${escapeHtml(p.id)}')" class="bg-slate-100 border border-slate-300 text-slate-800 py-2 rounded-xl">More ▸</button>
-                        </div>
-                    </div>
-                </article>`;
-            }).join('');
-        }
-
-        function openMoreModal(id) {
-            const p = listings.find(x => x.id === id);
-            if (!p) return;
-            const extra = (p.extraPhotos || []).map(img => `<img src="${escapeHtml(img)}" class="w-20 h-20 rounded-xl object-cover border">`).join('');
-            document.getElementById('moreModalContent').innerHTML = `
-                <div class="flex items-center justify-between border-b pb-2">
-                    <h3 class="text-sm font-black text-slate-900 truncate pr-2">${escapeHtml(p.title)}</h3>
-                    <button type="button" onclick="closeModal('moreModal')" class="text-slate-400 hover:text-red-600 text-xl font-black">&times;</button>
-                </div>
-                <img src="${escapeHtml(p.image || FALLBACK_IMG)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-56 object-cover rounded-2xl border">
-                ${extra ? `<div class="flex gap-2 overflow-x-auto pb-1">${extra}</div>` : ''}
-                <div class="space-y-1 text-xs">
-                    <p class="font-bold text-slate-700">👤 ${escapeHtml(p.seller)} • 📍 ${escapeHtml(p.village)}</p>
-                    ${p.price ? `<p class="text-base font-black text-emerald-700">${escapeHtml(p.price)}</p>` : ''}
-                    ${p.desc ? `<p class="text-slate-600 leading-relaxed pt-1">${escapeHtml(p.desc)}</p>` : ''}
-                    ${p.video ? `<a href="${escapeHtml(p.video)}" target="_blank" class="inline-block mt-2 bg-red-600 text-white text-[11px] font-black px-3 py-1.5 rounded-xl">🎥 ವಿಡಿಯೋ ನೋಡಿ</a>` : ''}
-                </div>
-                <div class="grid grid-cols-2 gap-2 pt-2 text-xs font-black">
-                    <a href="tel:${escapeHtml(p.phone)}" class="bg-emerald-700 text-white py-2.5 rounded-xl text-center">📞 Call Now</a>
-                    <a href="https://wa.me/91${escapeHtml(p.phone)}" target="_blank" class="bg-green-500 text-white py-2.5 rounded-xl text-center">💬 WhatsApp</a>
-                </div>
-            `;
-            document.getElementById('moreModal').classList.remove('hidden');
-        }
-
-        function readFilesAsDataURLs(fileList) {
-            return Promise.all(Array.from(fileList || []).map(f => new Promise(res => {
-                const r = new FileReader();
-                r.onload = e => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const maxW = 700;
-                        const scale = img.width > maxW ? (maxW / img.width) : 1;
-                        canvas.width = img.width * scale;
-                        canvas.height = img.height * scale;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        res(canvas.toDataURL('image/jpeg', 0.65));
-                    };
-                    img.onerror = () => res(e.target.result);
-                    img.src = e.target.result;
-                };
-                r.readAsDataURL(f);
-            })));
-        }
-
-        async function submitPost(e) {
-            e.preventDefault();
-            showToast('⏳ ಪೋಸ್ಟ್ ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...');
-            const photos = await readFilesAsDataURLs(document.getElementById('postPhotos').files);
-            const planAmt = Number(document.getElementById('postPlan').value || 0);
-            const newId = 'p_' + Date.now();
-            const newPost = {
-                id: newId,
-                title: document.getElementById('postTitle').value.trim(),
-                category: document.getElementById('postCategory').value,
-                price: document.getElementById('postPrice').value.trim(),
-                seller: document.getElementById('postSeller').value.trim(),
-                phone: document.getElementById('postPhone').value.trim(),
-                village: document.getElementById('postVillage').value.trim(),
-                desc: document.getElementById('postDesc').value.trim(),
-                image: photos[0] || FALLBACK_IMG,
-                extraPhotos: photos.slice(1, 3),
-                video: document.getElementById('postVideo').value.trim(),
-                featured: planAmt > 0,
-                utr: document.getElementById('postUtr').value.trim(),
-                lat: userLat,
-                lng: userLng,
-                createdAt: Date.now()
-            };
-
-            listings.unshift(newPost);
-            localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(listings));
-
-            if (window._firebaseReady && window._fb) {
-                try {
-                    const { db, doc, setDoc } = window._fb;
-                    await setDoc(doc(db, "listings", newId), newPost);
-                } catch (err) {
-                    console.warn("Cloud post save failed (saved locally):", err.message);
-                    showToast('⚠️ Cloud Error: ' + err.message);
-                }
-            }
-
-            e.target.reset();
-            closeModal('postModal');
-            renderListings();
-            showToast('🚀 ನಿಮ್ಮ ಪೋಸ್ಟ್ ಎಲ್ಲರ ಫೋನ್‌ನಲ್ಲೂ ಲೈವ್ ಆಗಿದೆ!');
-            document.getElementById('listingsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        async function submitBanner(e) {
-            e.preventDefault();
-            const files = document.getElementById('bannerPhoto').files;
-            const photo = files.length ? (await readFilesAsDataURLs(files))[0] : '';
-            const bannerId = 'b_' + Date.now();
-            const newBanner = {
-                id: bannerId,
-                shop: document.getElementById('bannerShop').value.trim(),
-                offer: document.getElementById('bannerOffer').value.trim(),
-                phone: document.getElementById('bannerPhone').value.trim(),
-                plan: Number(document.getElementById('bannerPlan').value || 49),
-                utr: document.getElementById('bannerUtr').value.trim(),
-                photo,
-                createdAt: Date.now()
-            };
-            banners.push(newBanner);
-            banners.sort((a, b) => (Number(b.plan) || 0) - (Number(a.plan) || 0));
-            localStorage.setItem(STORAGE_BANNERS, JSON.stringify(banners));
-
-            if (window._firebaseReady && window._fb) {
-                try {
-                    const { db, doc, setDoc } = window._fb;
-                    await setDoc(doc(db, "banners", bannerId), newBanner);
-                } catch (err) {
-                    console.warn("Cloud banner save failed:", err.message);
-                }
-            }
-
-            activeBannerIdx = 0;
-            e.target.reset();
-            closeModal('bannerModal');
-            renderBannerSlide();
-            showToast('📢 ಬ್ಯಾನರ್ ಎಲ್ಲರ ಫೋನ್‌ನಲ್ಲೂ ಲೈವ್ ಆಗಿದೆ!');
-        }
-
-        function openProfileModal() {
-            renderMyPosts();
-            document.getElementById('profileModal').classList.remove('hidden');
-        }
-        function renderMyPosts() {
-            const box = document.getElementById('myPostsBox');
-            const myPhone = (document.getElementById('profPhone').value || '').trim();
-            const mine = myPhone ? listings.filter(p => String(p.phone || '').trim() === myPhone) : listings.slice(0, 5);
-            if (!mine.length) {
-                box.innerHTML = `<div class="text-[10px] text-slate-400 text-center py-1">ನಿಮ್ಮ ಪೋಸ್ಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</div>`;
-                return;
-            }
-            box.innerHTML = mine.map(p => `
-                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10px]">
-                    <span class="font-bold truncate max-w-[160px]">${escapeHtml(p.title)}</span>
-                    <button type="button" onclick="deleteMyPost('${escapeHtml(p.id)}')" class="text-red-600 font-black px-1.5 py-0.5 rounded hover:bg-red-50">🗑️ Delete</button>
-                </div>
-            `).join('');
-        }
-        async function deleteMyPost(id) {
-            listings = listings.filter(p => p.id !== id);
-            localStorage.setItem(STORAGE_LISTINGS, JSON.stringify(listings));
-            if (window._firebaseReady && window._fb) {
-                try {
-                    const { db, doc, deleteDoc } = window._fb;
-                    await deleteDoc(doc(db, "listings", id));
-                } catch (err) {}
-            }
-            renderMyPosts();
-            renderListings();
-            showToast('🗑️ ಪೋಸ್ಟ್ ಅಳಿಸಲಾಗಿದೆ!');
-        }
-        function loadProfileUI() {
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            if (p.name) {
-                document.getElementById('profName').value = p.name;
-                document.getElementById('headerProfileText').textContent = p.name.split(' ')[0];
-            }
-            if (p.phone) document.getElementById('profPhone').value = p.phone;
-            if (p.village) {
-                document.getElementById('profVillage').value = p.village;
-                document.getElementById('headerLocationText').textContent = `📍 ${p.village}`;
-            }
-            if (p.dob) document.getElementById('profDob').value = p.dob;
-            if (p.gender) document.getElementById('profGender').value = p.gender;
-            if (p.avatar) {
-                document.getElementById('profilePreviewImg').src = p.avatar;
-                document.getElementById('headerAvatar').src = p.avatar;
-            }
-            renderSavedAddresses();
-        }
-        function addExtraAddress() {
-            const inp = document.getElementById('extraAddressInput');
-            const val = inp.value.trim();
-            if (!val) return;
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            p.extraAddresses = p.extraAddresses || [];
-            p.extraAddresses.push(val);
-            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p));
-            inp.value = '';
-            renderSavedAddresses();
-            showToast('📍 ವಿಳಾಸ ಸೇರಿಸಲಾಗಿದೆ!');
-        }
-        function removeExtraAddress(idx) {
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            if (!p.extraAddresses) return;
-            p.extraAddresses.splice(idx, 1);
-            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p));
-            renderSavedAddresses();
-        }
-        function renderSavedAddresses() {
-            const box = document.getElementById('savedAddressesList');
-            if (!box) return;
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            const list = p.extraAddresses || [];
-            box.innerHTML = list.map((addr, i) => `
-                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[10px]">
-                    <span class="font-bold truncate">📍 ${escapeHtml(addr)}</span>
-                    <button type="button" onclick="removeExtraAddress(${i})" class="text-red-500 font-black">✕</button>
-                </div>
-            `).join('');
-        }
-        async function updateProfilePhoto(e) {
-            if (!e.target.files.length) return;
-            const url = (await readFilesAsDataURLs(e.target.files))[0];
-            document.getElementById('profilePreviewImg').src = url;
-            document.getElementById('headerAvatar').src = url;
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            p.avatar = url;
-            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p));
-        }
-
-        async function sendManualOtp() {
-            const ph = document.getElementById('profPhone').value.trim();
-            if (ph.length !== 10) return showToast('⚠️ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ.');
-
-            if (window._firebaseReady && window._fb) {
-                try {
-                    const { auth, RecaptchaVerifier, signInWithPhoneNumber } = window._fb;
-                    if (!window._recaptchaVerifier) {
-                        window._recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'normal' });
-                    }
-                    confirmationResultObj = await signInWithPhoneNumber(auth, '+91' + ph, window._recaptchaVerifier);
-                    document.getElementById('otpVerifyRow').classList.remove('hidden');
-                    showToast('📩 ನಿಜವಾದ SMS OTP ನಿಮ್ಮ ಮೊಬೈಲ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!');
-                    return;
-                } catch (err) {
-                    console.warn("Firebase SMS OTP error:", err.message);
-                    showToast('⚠️ SMS Error: ' + err.message);
-                }
-            }
-
-            generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-            document.getElementById('otpVerifyRow').classList.remove('hidden');
-            showToast('📩 Demo OTP: ' + generatedOtp + ' (Real SMS ಗೆ Blaze/Billing ಚೆಕ್ ಮಾಡಿ)');
-        }
-
-        async function verifyManualOtp() {
-            const entered = document.getElementById('profOtpInput').value.trim();
-            if (!entered) return showToast('⚠️ OTP ಟೈಪ್ ಮಾಡಿ.');
-
-            if (confirmationResultObj) {
-                try {
-                    await confirmationResultObj.confirm(entered);
-                    showToast('✅ ಮೊಬೈಲ್ ನಂಬರ್ ಯಶಸ್ವಿಯಾಗಿ Verified ಆಗಿದೆ!');
-                    document.getElementById('otpVerifyRow').classList.add('hidden');
-                    return;
-                } catch (err) {
-                    return showToast('⚠️ ತಪ್ಪು OTP! ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.');
-                }
-            }
-
-            if (entered === generatedOtp) {
-                showToast('✅ ಮೊಬೈಲ್ ನಂಬರ್ Verified!');
-                document.getElementById('otpVerifyRow').classList.add('hidden');
-            } else {
-                showToast('⚠️ ತಪ್ಪು OTP! ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.');
-            }
-        }
-
-        function saveProfile() {
-            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
-            p.name = document.getElementById('profName').value.trim();
-            p.phone = document.getElementById('profPhone').value.trim();
-            p.village = document.getElementById('profVillage').value.trim();
-            p.dob = document.getElementById('profDob').value;
-            p.gender = document.getElementById('profGender').value;
-            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p));
-            loadProfileUI();
-            closeModal('profileModal');
-            showToast('💾 ಪ್ರೊಫೈಲ್ & ಲೊಕೇಶನ್ ಸೇವ್ ಆಗಿದೆ!');
-        }
-
-        function shareApp() {
-            const text = 'ನಮ್ಮ ಗ್ರಾಮ • Namma Grama ಆಪ್ ಬಳಸಿ — ಸ್ಥಳೀಯ ಅಂಗಡಿಗಳು, ಸೇವೆಗಳು & ಆನ್‌ಲೈನ್ ಶಾಪಿಂಗ್! https://nammagrama.vercel.app';
-            if (navigator.share) navigator.share({ title: 'ನಮ್ಮ ಗ್ರಾಮ', text, url: 'https://nammagrama.vercel.app' });
-            else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-        }
-
-        initApp();
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
-            });
-        }
-    </script>
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-</body>
-</html>
+        <div class="bg-white rounded-3xl w-
