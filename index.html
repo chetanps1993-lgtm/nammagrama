@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ನಮ್ಮ ಗ್ರಾಮ • Namma Grama - Local Shops, Services & Village Connect</title>
-    <meta name="description" content="Our Village, Our Pride — Local Shops, Daily Services, Online Shopping, Farming, Transport & Jobs.">
+    <title>ನಮ್ಮ ಗ್ರಾಮ • Namma Grama - Village Santhe</title>
+    <meta name="description" content="Our Village, Our Pride — Local Shops, Daily Services, Online Shopping, Recharge & Village Connect.">
     <meta name="theme-color" content="#064e3b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ನಮ್ಮ ಗ್ರಾಮ">
     <link rel="manifest" href="/manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -23,233 +25,131 @@
 </head>
 <body class="text-slate-800 pb-24 min-h-screen">
 
-    <!-- TOP HEADER WITH NEW GREEN LEAF LOGO, INSTALL & 10 LANGUAGES -->
+    <!-- TOP HEADER -->
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-40 shadow-xl border-b-2 border-amber-400">
         <div class="max-w-5xl mx-auto px-2.5 py-2 flex items-center justify-between gap-1.5">
             <div onclick="resetFilters()" class="flex items-center gap-2 cursor-pointer min-w-0">
-                <!-- New Namma Grama Village Santhe Logo -->
-                <div class="w-10 h-10 rounded-full bg-[#064e3b] p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
+                <!-- Village Santhe Logo -->
+                <div class="w-10 h-10 rounded-full bg-amber-50 p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
                     <svg viewBox="0 0 100 100" class="w-full h-full rounded-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="santheSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#065f46"/>
-                                <stop offset="65%" stop-color="#10b981"/>
-                                <stop offset="100%" stop-color="#fef3c7"/>
-                            </linearGradient>
-                        </defs>
-                        <circle cx="50" cy="50" r="50" fill="url(#santheSky)"/>
-                        <!-- Rising Village Sun -->
-                        <circle cx="50" cy="30" r="14" fill="#fbbf24"/>
-                        <!-- Green Village Hills -->
-                        <path d="M0 70 Q28 45 55 66 T100 60 L100 100 L0 100 Z" fill="#047857"/>
-                        <path d="M0 80 Q35 62 72 78 T100 74 L100 100 L0 100 Z" fill="#064e3b"/>
-                        <!-- Santhe Market Stall / Canopy -->
-                        <rect x="26" y="54" width="48" height="28" rx="3" fill="#fef3c7" stroke="#064e3b" stroke-width="2"/>
-                        <path d="M20 56 L28 40 L72 40 L80 56 Z" fill="#dc2626"/>
-                        <path d="M32 40 L30 56 L42 56 L41 40 Z" fill="#ffffff"/>
-                        <path d="M50 40 L50 56 L62 56 L59 40 Z" fill="#fbbf24"/>
-                        <path d="M68 40 L70 56 L80 56 L72 40 Z" fill="#dc2626"/>
-                        <!-- Scalloped Canopy Edge -->
-                        <path d="M20 56 Q26 62 32 56 Q38 62 44 56 Q50 62 56 56 Q62 62 68 56 Q74 62 80 56" fill="#dc2626"/>
-                        <!-- Fresh Baskets / Goods -->
-                        <rect x="31" y="64" width="38" height="14" rx="2" fill="#92400e"/>
-                        <circle cx="38" cy="63" r="4" fill="#16a34a"/>
-                        <circle cx="46" cy="62" r="4" fill="#ef4444"/>
-                        <circle cx="54" cy="62" r="4" fill="#facc15"/>
-                        <circle cx="62" cy="63" r="4" fill="#f97316"/>
+                        <rect width="100" height="100" fill="#065f46"/>
+                        <circle cx="50" cy="34" r="16" fill="#fbbf24"/>
+                        <path d="M0 68 Q28 45 55 62 T100 58 L100 100 L0 100 Z" fill="#047857"/>
+                        <path d="M16 48 L84 48 L78 36 L22 36 Z" fill="#dc2626"/>
+                        <path d="M22 36 L34 36 L30 48 L16 48 Z" fill="#fbbf24"/>
+                        <path d="M44 36 L56 36 L56 48 L44 48 Z" fill="#fbbf24"/>
+                        <path d="M66 36 L78 36 L84 48 L70 48 Z" fill="#fbbf24"/>
+                        <rect x="22" y="48" width="56" height="28" fill="#fef3c7"/>
+                        <rect x="28" y="54" width="12" height="10" rx="2" fill="#16a34a"/>
+                        <rect x="44" y="54" width="12" height="10" rx="2" fill="#f59e0b"/>
+                        <rect x="60" y="54" width="12" height="10" rx="2" fill="#ef4444"/>
+                        <rect x="18" y="74" width="64" height="6" rx="2" fill="#92400e"/>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-sm sm:text-base font-black text-amber-300 leading-none tracking-tight truncate">ನಮ್ಮ ಗ್ರಾಮ</h1>
+                    <h1 class="text-sm sm:text-base font-black text-amber-300 leading-none truncate">ನಮ್ಮ ಗ್ರಾಮ</h1>
                     <p class="text-[9px] font-bold text-emerald-100 mt-0.5 flex items-center gap-1 truncate">
                         <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block shrink-0"></span>
-                        <span id="headerLocationText" class="truncate">Live Location • ಊರು</span>
+                        <span id="headerLocationText" class="truncate">Live Location • ಸಂತೆ</span>
                     </p>
                 </div>
             </div>
-
             <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="triggerInstallApp()" title="Install App" class="bg-emerald-700 hover:bg-emerald-600 text-amber-300 border border-amber-400/60 px-2 py-1.5 rounded-xl flex items-center gap-1 text-[10px] font-black shadow whitespace-nowrap">
-                    <i class="fa-solid fa-download"></i>
-                    <span class="hidden sm:inline">Install</span>
+                    <i class="fa-solid fa-download"></i><span class="hidden sm:inline">Install</span>
                 </button>
-                <select id="langSelect" onchange="changeLanguage(this.value)" title="Language" class="bg-emerald-950/80 text-amber-300 border border-amber-400/60 rounded-xl px-1 py-1 text-[10px] font-black outline-none cursor-pointer">
-                    <option value="kn">ಕನ್ನಡ</option>
-                    <option value="en">EN</option>
-                    <option value="hi">हिन्दी</option>
-                    <option value="te">తెలుగు</option>
-                    <option value="ta">தமிழ்</option>
-                    <option value="ml">മലയാളം</option>
-                    <option value="mr">मराठी</option>
-                    <option value="bn">বাংলা</option>
-                    <option value="gu">ગુજરાતી</option>
-                    <option value="ur">اردو</option>
+                <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-emerald-950/80 text-amber-300 border border-amber-400/60 rounded-xl px-1 py-1 text-[10px] font-black outline-none">
+                    <option value="kn">ಕನ್ನಡ</option><option value="en">EN</option><option value="hi">हिन्दी</option>
+                    <option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="ml">മലയാളം</option>
+                    <option value="mr">मराठी</option><option value="bn">বাংলা</option><option value="gu">ગુજરાતી</option><option value="ur">اردو</option>
                 </select>
-                <button type="button" onclick="openProfileModal()" class="bg-white/15 hover:bg-white/25 border border-white/20 p-1 rounded-xl flex items-center gap-1 text-[10px] font-black shrink-0">
-                    <img id="headerAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-6 h-6 rounded-full object-cover border border-amber-300 shrink-0">
+                <button type="button" onclick="openProfileModal()" class="bg-white/15 border border-white/20 p-1 rounded-xl shrink-0">
+                    <img id="headerAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-6 h-6 rounded-full object-cover border border-amber-300">
                 </button>
-                <button type="button" onclick="openPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-xl text-[10px] shadow-md flex items-center gap-1 whitespace-nowrap">
+                <button type="button" onclick="openPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-2.5 py-1.5 rounded-xl text-[10px] shadow flex items-center gap-1">
                     <i class="fa-solid fa-plus"></i> Post
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
     <main class="max-w-5xl mx-auto px-3 pt-3 space-y-4">
-
-        <!-- 1. Search & Exact Distance Filter (0 - 10,000 km) -->
+        <!-- 1. Search & Distance -->
         <section class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 flex flex-wrap gap-2 items-center">
             <div class="relative flex-1 min-w-[150px]">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input type="text" id="searchInput" oninput="renderListings()" placeholder="ಹುಡುಕಿ (ಊರು, ಅಂಗಡಿ, ಸರ್ವಿಸ್, PIN)..."
-                    class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-emerald-600">
+                <input type="text" id="searchInput" oninput="renderListings()" placeholder="ಹುಡುಕಿ (ಊರು, ಅಂಗಡಿ, ಸರ್ವಿಸ್, PIN)..." class="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-emerald-600">
             </div>
             <select id="distanceFilter" onchange="renderListings()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-black text-slate-700 outline-none">
-                <option value="10000">ಎಲ್ಲಾ ದೂರ (0 - 10,000 km)</option>
-                <option value="1">1 km ಒಳಗೆ</option>
-                <option value="5">5 km ಒಳಗೆ</option>
-                <option value="20">20 km ಒಳಗೆ</option>
-                <option value="100">100 km ಒಳಗೆ</option>
-                <option value="500">500 km ಒಳಗೆ</option>
-                <option value="2000">2,000 km ಒಳಗೆ</option>
-                <option value="10000">10,000 km ಒಳಗೆ</option>
+                <option value="10000">ಎಲ್ಲಾ ದೂರ (0 - 10,000 km)</option><option value="1">1 km</option><option value="5">5 km</option><option value="20">20 km</option><option value="100">100 km</option><option value="500">500 km</option><option value="2000">2,000 km</option><option value="10000">10,000 km</option>
             </select>
-            <button type="button" onclick="getUserGPS()" id="gpsBtn" class="bg-emerald-800 hover:bg-emerald-900 text-amber-300 text-xs font-black px-3 py-2 rounded-xl flex items-center gap-1 shadow-sm">
-                <i class="fa-solid fa-location-crosshairs"></i> Live GPS
-            </button>
+            <button type="button" onclick="getUserGPS()" class="bg-emerald-800 text-amber-300 text-xs font-black px-3 py-2 rounded-xl flex items-center gap-1 shadow-sm"><i class="fa-solid fa-location-crosshairs"></i> Live GPS</button>
         </section>
 
-        <!-- Install App Banner -->
+        <!-- Install Banner (Android & iPhone) -->
         <section class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-md border border-amber-400/40">
-            <div class="flex items-center gap-2 min-w-0">
-                <div class="w-9 h-9 rounded-full bg-[#064e3b] border border-amber-400 p-0.5 shrink-0 overflow-hidden">
-                    <svg viewBox="0 0 100 100" class="w-full h-full rounded-full" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="50" cy="50" r="50" fill="#065f46"/>
-                        <circle cx="50" cy="30" r="14" fill="#fbbf24"/>
-                        <path d="M0 72 Q30 50 60 70 T100 66 L100 100 L0 100 Z" fill="#047857"/>
-                        <rect x="26" y="54" width="48" height="28" rx="3" fill="#fef3c7"/>
-                        <path d="M20 56 L28 40 L72 40 L80 56 Z" fill="#dc2626"/>
-                        <path d="M32 40 L30 56 L42 56 L41 40 Z" fill="#ffffff"/>
-                        <path d="M50 40 L50 56 L62 56 L59 40 Z" fill="#fbbf24"/>
-                        <rect x="31" y="64" width="38" height="14" rx="2" fill="#92400e"/>
-                        <circle cx="38" cy="63" r="4" fill="#16a34a"/>
-                        <circle cx="46" cy="62" r="4" fill="#ef4444"/>
-                        <circle cx="54" cy="62" r="4" fill="#facc15"/>
-                        <circle cx="62" cy="63" r="4" fill="#f97316"/>
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <p class="text-xs font-black text-amber-300 truncate">ನಮ್ಮ ಗ್ರಾಮ App ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</p>
-                    <p class="text-[9px] text-emerald-100 truncate">ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ವೇಗವಾಗಿ ಬಳಸಲು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ</p>
-                </div>
+            <div class="min-w-0">
+                <p class="text-xs font-black text-amber-300 truncate">📲 ನಮ್ಮ ಗ್ರಾಮ App ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ</p>
+                <p class="text-[9px] text-emerald-100 truncate">Android & iPhone (iOS) ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ</p>
             </div>
-            <button type="button" onclick="triggerInstallApp()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[10px] shrink-0 shadow">
-                <i class="fa-solid fa-download"></i> Install
-            </button>
+            <button type="button" onclick="triggerInstallApp()" class="bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[10px] shrink-0 shadow"><i class="fa-solid fa-download"></i> Install</button>
         </section>
 
-        <!-- 2. Local Banners (3s Auto-Slide, Paid Plans: ₹49/1M, ₹99/3M, ₹149/6M, ₹199/1Y) -->
+        <!-- 2. Local Banners -->
         <section class="space-y-1.5">
             <div class="flex items-center justify-between px-1">
-                <h2 class="text-xs font-black text-slate-700 flex items-center gap-1.5">
-                    <i class="fa-solid fa-bullhorn text-purple-700"></i> ಸ್ಥಳೀಯ ಜಾಹೀರಾತುಗಳು (Local Banners)
-                </h2>
-                <button type="button" onclick="openBannerModal()" class="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">
-                    + Add Banner
-                </button>
+                <h2 class="text-xs font-black text-slate-700"><i class="fa-solid fa-bullhorn text-purple-700"></i> ಸ್ಥಳೀಯ ಜಾಹೀರಾತುಗಳು (Local Banners)</h2>
+                <button type="button" onclick="openBannerModal()" class="bg-purple-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">+ Add Banner</button>
             </div>
-            <div id="bannerSliderContainer" class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-emerald-900 text-white min-h-[165px] flex items-center justify-center border border-amber-300/40">
-            </div>
+            <div id="bannerSliderContainer" class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-emerald-900 text-white min-h-[165px] flex items-center justify-center border border-amber-300/40"></div>
         </section>
 
-        <!-- 3. Live Posts (Free + Premium ₹49/₹99/₹149/₹199 + In-Feed Deals) -->
+        <!-- 3. Live Posts -->
         <section class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
-                <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
-                    <i class="fa-solid fa-fire text-amber-500"></i> ಲೈವ್ ಪೋಸ್ಟ್‌ಗಳು (Live Posts)
-                    <span id="postCountBadge" class="bg-emerald-800 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
-                </h2>
-                <span id="cloudSyncStatus" class="text-[10px] font-black text-emerald-700 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Live & Offline Ready
-                </span>
+                <h2 class="text-sm font-black text-slate-900"><i class="fa-solid fa-fire text-amber-500"></i> ಲೈವ್ ಪೋಸ್ಟ್‌ಗಳು <span id="postCountBadge" class="bg-emerald-800 text-amber-300 text-[10px] px-2 py-0.5 rounded-full">0</span></h2>
+                <span class="text-[10px] font-black text-emerald-700">Live & Offline Ready</span>
             </div>
             <div id="listingsContainer" class="space-y-3"></div>
         </section>
 
         <!-- Active Category Box -->
-        <section id="subCategoryBox" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 space-y-2 fade-in">
-            <div class="flex items-center justify-between gap-2">
-                <h3 id="selectedCatTitle" class="text-sm font-black text-emerald-950"></h3>
-                <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="openPostModalWithCategory()" class="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-1 rounded-lg shadow">+ Post Here</button>
-                    <button type="button" onclick="resetFilters()" class="bg-white border border-emerald-300 text-emerald-900 text-[11px] font-black px-2.5 py-1 rounded-lg">✕ Close</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Monetization & Plans Box -->
-        <section class="bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
-            <div class="space-y-0.5">
-                <h3 class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1.5">
-                    <i class="fa-solid fa-crown text-amber-500"></i> ನಿಮ್ಮ ವ್ಯಾಪಾರವನ್ನು #1 ಸ್ಥಾನದಲ್ಲಿ ತೋರಿಸಿ!
-                </h3>
-                <p class="text-[10px] font-bold text-slate-600">₹49 (1 ತಿಂಗಳು) • ₹99 (3 ತಿಂಗಳು) • ₹149 (6 ತಿಂಗಳು) • ₹199 (1 ವರ್ಷ)</p>
-            </div>
+        <section id="subCategoryBox" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 flex items-center justify-between gap-2 fade-in">
+            <h3 id="selectedCatTitle" class="text-sm font-black text-emerald-950"></h3>
             <div class="flex gap-1.5">
-                <button type="button" onclick="openPostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] font-black px-3 py-1.5 rounded-xl shadow">⭐ Premium Post</button>
-                <button type="button" onclick="openBannerModal()" class="bg-purple-700 hover:bg-purple-800 text-white text-[10px] font-black px-3 py-1.5 rounded-xl shadow">📢 Banner Ad</button>
+                <button type="button" onclick="openPostModalWithCategory()" class="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-1 rounded-lg">+ Post Here</button>
+                <button type="button" onclick="resetFilters()" class="bg-white border text-[11px] font-black px-2.5 py-1 rounded-lg">✕</button>
             </div>
         </section>
 
-        <!-- 4. Online Shopping & Affiliate Apps (EarnKaro Links + Blinkit, Zepto, Snapdeal, ShopClues, Shopsy) -->
+        <!-- 4. Online Shopping (22+ Apps with Offer Line) -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
-                <h2 class="text-xs sm:text-sm font-black text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-bag-shopping text-amber-500"></i> ಆನ್‌ಲೈನ್ ಶಾಪಿಂಗ್ • Online Shopping
-                </h2>
+                <h2 class="text-xs sm:text-sm font-black text-slate-800"><i class="fa-solid fa-bag-shopping text-amber-500"></i> ಆನ್‌ಲೈನ್ ಶಾಪಿಂಗ್ • Online Shopping</h2>
                 <span class="text-[10px] font-bold text-slate-500">Scroll ▸</span>
             </div>
             <p class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5">
-                🎁 ವಿಶೇಷ ಆಫರ್! ಇಲ್ಲಿಂದ Flipkart, Myntra, Ajio ನಲ್ಲಿ ಶಾಪಿಂಗ್ ಮಾಡಿದರೆ ನಿಮಗೆ ಹೆಚ್ಚಿನ ಡಿಸ್ಕೌಂಟ್ & ಆಫರ್ ಸಿಗುತ್ತದೆ — ಈಗಲೇ ಶಾಪಿಂಗ್ ಮಾಡಿ!
+                🎁 ವಿಶೇಷ ಆಫರ್! ಇಲ್ಲಿಂದ Flipkart, Myntra, Ajio, Blinkit, Zepto ನಲ್ಲಿ ಶಾಪಿಂಗ್ ಮಾಡಿದರೆ ಹೆಚ್ಚಿನ ಡಿಸ್ಕೌಂಟ್ & ಆಫರ್ ಸಿಗುತ್ತದೆ!
             </p>
             <div id="affiliateGrid" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
         </section>
 
-        <!-- 5. Direct Recharge, DTH, Electricity & Insurance -->
+        <!-- 5. Direct Recharge & Bill Pay -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2">
-            <h2 class="text-xs sm:text-sm font-black text-sky-900 flex items-center gap-1.5">
-                <i class="fa-solid fa-bolt text-amber-500"></i> ರೀಚಾರ್ಜ್ & ಬಿಲ್ ಪಾವತಿ (Direct Pay)
-            </h2>
+            <h2 class="text-xs sm:text-sm font-black text-sky-900"><i class="fa-solid fa-bolt text-amber-500"></i> ರೀಚಾರ್ಜ್ & ಬಿಲ್ ಪಾವತಿ (Direct Pay)</h2>
             <div class="grid grid-cols-4 gap-2 text-center">
-                <button type="button" onclick="openBillPayModal('Mobile Recharge')" class="bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl p-2 flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-mobile-screen text-sky-700 text-lg"></i>
-                    <span class="text-[10px] font-black">Mobile</span>
-                </button>
-                <button type="button" onclick="openBillPayModal('DTH Recharge')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl p-2 flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-tv text-purple-700 text-lg"></i>
-                    <span class="text-[10px] font-black">DTH</span>
-                </button>
-                <button type="button" onclick="openBillPayModal('Electricity Bill')" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl p-2 flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-lightbulb text-amber-600 text-lg"></i>
-                    <span class="text-[10px] font-black">Electricity</span>
-                </button>
-                <button type="button" onclick="openBillPayModal('Insurance Pay')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl p-2 flex flex-col items-center gap-1">
-                    <i class="fa-solid fa-shield-halved text-emerald-700 text-lg"></i>
-                    <span class="text-[10px] font-black">Insurance</span>
-                </button>
+                <button type="button" onclick="openBillPayModal('Mobile Recharge')" class="bg-sky-50 border border-sky-200 rounded-xl p-2 flex flex-col items-center gap-1"><i class="fa-solid fa-mobile-screen text-sky-700 text-lg"></i><span class="text-[10px] font-black">Mobile</span></button>
+                <button type="button" onclick="openBillPayModal('DTH Recharge')" class="bg-purple-50 border border-purple-200 rounded-xl p-2 flex flex-col items-center gap-1"><i class="fa-solid fa-tv text-purple-700 text-lg"></i><span class="text-[10px] font-black">DTH</span></button>
+                <button type="button" onclick="openBillPayModal('Electricity Bill')" class="bg-amber-50 border border-amber-200 rounded-xl p-2 flex flex-col items-center gap-1"><i class="fa-solid fa-lightbulb text-amber-600 text-lg"></i><span class="text-[10px] font-black">Electricity</span></button>
+                <button type="button" onclick="openBillPayModal('Insurance Pay')" class="bg-emerald-50 border border-emerald-200 rounded-xl p-2 flex flex-col items-center gap-1"><i class="fa-solid fa-shield-halved text-emerald-700 text-lg"></i><span class="text-[10px] font-black">Insurance</span></button>
             </div>
         </section>
 
-        <!-- 6. Daily Services (Includes Fashion Designer, Mehandi, Beautician) -->
+        <!-- 6. Daily Services -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-                <h2 class="text-xs sm:text-sm font-black text-emerald-900 flex items-center gap-1.5">
-                    <i class="fa-solid fa-screwdriver-wrench text-emerald-700"></i> ದೈನಂದಿನ ಸೇವೆಗಳು (Daily Services)
-                </h2>
-                <button type="button" onclick="openAddCategoryModal('service')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow flex items-center gap-1">
-                    <i class="fa-solid fa-plus"></i> ಸೇರಿಸಿ
-                </button>
+                <h2 class="text-xs sm:text-sm font-black text-emerald-900"><i class="fa-solid fa-screwdriver-wrench text-emerald-700"></i> ದೈನಂದಿನ ಸೇವೆಗಳು (Daily Services)</h2>
+                <button type="button" onclick="openAddCategoryModal('service')" class="bg-emerald-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow"><i class="fa-solid fa-plus"></i> ಸೇರಿಸಿ</button>
             </div>
             <div id="servicesGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
         </section>
@@ -257,22 +157,637 @@
         <!-- 7. Business Categories -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-                <h2 class="text-xs sm:text-sm font-black text-indigo-900 flex items-center gap-1.5">
-                    <i class="fa-solid fa-store text-indigo-700"></i> ವ್ಯಾಪಾರ & ಅಂಗಡಿಗಳು (Business Categories)
-                </h2>
-                <button type="button" onclick="openAddCategoryModal('business')" class="bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow flex items-center gap-1">
-                    <i class="fa-solid fa-plus"></i> ಸೇರಿಸಿ
-                </button>
+                <h2 class="text-xs sm:text-sm font-black text-indigo-900"><i class="fa-solid fa-store text-indigo-700"></i> ವ್ಯಾಪಾರ & ಅಂಗಡಿಗಳು (Business Categories)</h2>
+                <button type="button" onclick="openAddCategoryModal('business')" class="bg-indigo-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow"><i class="fa-solid fa-plus"></i> ಸೇರಿಸಿ</button>
             </div>
             <div id="businessGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
         </section>
 
-        <!-- 8. Social Media Links (Instagram, Facebook, YouTube, WhatsApp, Telegram, Snapchat) -->
+        <!-- 8. Social Media -->
         <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2">
-            <h2 class="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                <i class="fa-solid fa-share-nodes text-pink-600"></i> ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ (Social Media)
-            </h2>
-            <p class="text-[10px] font-bold text-pink-800 bg-pink-50 border border-pink-200 rounded-xl px-2.5 py-1.5">
-                ✨ ನಮ್ಮ Instagram, Facebook & WhatsApp ಫಾಲೋ ಮಾಡಿ — ಪ್ರತಿದಿನ ಬೆಸ್ಟ್ ಶಾಪಿಂಗ್ ಆಫರ್‌ಗಳು & ಡೀಲ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ!
-            </p>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-[10px] font-black text-whit
+            <h2 class="text-xs font-black text-slate-800"><i class="fa-solid fa-share-nodes text-pink-600"></i> ಸೋಶಿಯಲ್ ಮೀಡಿಯಾ (Social Media)</h2>
+            <p class="text-[10px] font-bold text-pink-800 bg-pink-50 border border-pink-200 rounded-xl px-2.5 py-1.5">✨ ನಮ್ಮ Instagram, Facebook & WhatsApp ಫಾಲೋ ಮಾಡಿ — ಪ್ರತಿದಿನ ಬೆಸ್ಟ್ ಶಾಪಿಂಗ್ ಆಫರ್‌ಗಳು ಪಡೆಯಿರಿ!</p>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-[10px] font-black text-white text-center">
+                <a href="https://instagram.com" target="_blank" class="bg-gradient-to-tr from-yellow-500 via-pink-600 to-purple-600 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-instagram text-base"></i>Instagram</a>
+                <a href="https://facebook.com" target="_blank" class="bg-blue-700 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-facebook text-base"></i>Facebook</a>
+                <a href="https://youtube.com" target="_blank" class="bg-red-600 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-youtube text-base"></i>YouTube</a>
+                <a href="https://wa.me/918073746545" target="_blank" class="bg-green-600 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-whatsapp text-base"></i>WhatsApp</a>
+                <a href="https://t.me" target="_blank" class="bg-sky-500 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-telegram text-base"></i>Telegram</a>
+                <a href="https://snapchat.com" target="_blank" class="bg-yellow-400 text-slate-950 py-2 rounded-xl flex flex-col items-center gap-1"><i class="fa-brands fa-snapchat text-base"></i>Snapchat</a>
+            </div>
+        </section>
+
+        <footer class="pt-4 pb-6 text-center text-[11px] text-slate-500 space-y-2">
+            <div class="flex justify-center gap-2">
+                <button type="button" onclick="callOwner()" class="bg-emerald-800 text-amber-300 font-black px-4 py-1.5 rounded-xl text-[11px] shadow"><i class="fa-solid fa-headset"></i> ಕಸ್ಟಮರ್ ಸರ್ವಿಸ್</button>
+                <button type="button" onclick="whatsappOwner()" class="bg-green-600 text-white font-black px-4 py-1.5 rounded-xl text-[11px] shadow"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+            </div>
+            <div class="flex justify-center gap-4 font-bold">
+                <button type="button" onclick="openModal('privacyModal')" class="underline">Privacy Policy</button>
+                <button type="button" onclick="openModal('termsModal')" class="underline">Terms & Conditions</button>
+            </div>
+            <p class="font-bold text-slate-600">© 2026 ನಮ್ಮ ಗ್ರಾಮ • Village Santhe</p>
+        </footer>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 shadow-lg">
+        <div class="max-w-5xl mx-auto grid grid-cols-4 text-[10px] font-black text-slate-600">
+            <button type="button" onclick="resetFilters(); window.scrollTo({top:0,behavior:'smooth'})" class="py-2.5 flex flex-col items-center gap-0.5 text-emerald-800"><i class="fa-solid fa-house text-base"></i><span>Home</span></button>
+            <button type="button" onclick="openPostModal()" class="py-2.5 flex flex-col items-center gap-0.5 text-amber-600"><i class="fa-solid fa-circle-plus text-base"></i><span>Post Now</span></button>
+            <button type="button" onclick="shareApp()" class="py-2.5 flex flex-col items-center gap-0.5 text-blue-600"><i class="fa-solid fa-share-nodes text-base"></i><span>Share</span></button>
+            <button type="button" onclick="openProfileModal()" class="py-2.5 flex flex-col items-center gap-0.5 text-slate-700"><i class="fa-solid fa-user text-base"></i><span>Profile</span></button>
+        </div>
+    </nav>
+
+    <!-- MODALS -->
+    <div id="billPayModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-xs p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="text-sm font-black">⚡ Direct Recharge & Bill Pay</h3><button type="button" onclick="closeModal('billPayModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <form onsubmit="submitBillPayment(event)" class="space-y-3 text-xs">
+                <select id="billType" class="w-full border rounded-xl px-3 py-2 font-black bg-white">
+                    <option value="Mobile Recharge">Mobile Recharge</option><option value="DTH Recharge">DTH Recharge</option><option value="Electricity Bill">Electricity Bill</option><option value="Insurance Pay">Insurance Pay</option>
+                </select>
+                <button type="submit" class="w-full bg-emerald-800 text-amber-300 font-black py-2.5 rounded-xl">🚀 ನೇರವಾಗಿ ಪೇಜ್ ಓಪನ್ ಮಾಡಿ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addCategoryModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-xs p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="text-sm font-black">➕ ಹೊಸ ವಿಭಾಗ ಸೇರಿಸಿ</h3><button type="button" onclick="closeModal('addCategoryModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <form onsubmit="submitNewCategory(event)" class="space-y-2.5 text-xs">
+                <input type="hidden" id="newCatType" value="service">
+                <input type="text" id="newCatName" required placeholder="ಹೆಸರು *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <input type="text" id="newCatIcon" maxlength="4" value="🏪" class="w-full border rounded-xl px-3 py-2 font-bold text-center text-lg">
+                <button type="submit" class="w-full bg-emerald-800 text-amber-300 font-black py-2.5 rounded-xl">✅ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="postModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 id="postModalHeading" class="text-sm font-black">➕ ಹೊಸ ಪೋಸ್ಟ್ ಹಾಕಿ</h3><button type="button" onclick="closeModal('postModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <form onsubmit="submitPost(event)" class="space-y-2.5 text-xs">
+                <input type="hidden" id="editingPostId" value="">
+                <input type="text" id="postTitle" required placeholder="ಅಂಗಡಿ / ಸೇವೆಯ ಹೆಸರು *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="postCategory" class="border rounded-xl px-2 py-2 font-bold bg-white"></select>
+                    <input type="text" id="postPrice" placeholder="ಬೆಲೆ (₹)" class="border rounded-xl px-3 py-2 font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="postOwner" required placeholder="ನಿಮ್ಮ ಹೆಸರು *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                    <input type="tel" id="postPhone" required maxlength="10" placeholder="ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                </div>
+                <input type="text" id="postVillage" required placeholder="ಊರು / ತಾಲ್ಲೂಕು / ಜಿಲ್ಲೆ *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <textarea id="postDesc" rows="2" placeholder="ವಿವರ..." class="w-full border rounded-xl px-3 py-2 font-bold"></textarea>
+                <div class="bg-slate-50 border rounded-xl p-2 space-y-2">
+                    <label class="font-black block">📸 ಫೋಟೋಗಳು:</label>
+                    <input type="file" id="postPhotoInput" accept="image/*" multiple class="text-[11px] w-full">
+                    <input type="url" id="postVideoUrl" placeholder="🎥 YouTube / Video ಲಿಂಕ್" class="w-full border rounded-xl px-3 py-1.5 font-bold bg-white">
+                </div>
+                <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 space-y-1.5">
+                    <label class="font-black block">⭐ ಪ್ಲಾನ್ ಆಯ್ಕೆ:</label>
+                    <select id="postPlan" onchange="togglePaymentBox('postPaymentBox', this.value)" class="w-full border rounded-xl px-2 py-1.5 font-black bg-white">
+                        <option value="0">🆓 Free Post (₹0)</option><option value="49">⭐ ₹49 (1 ತಿಂಗಳು)</option><option value="99">🔥 ₹99 (3 ತಿಂಗಳು)</option><option value="149">💎 ₹149 (6 ತಿಂಗಳು)</option><option value="199">👑 ₹199 (1 ವರ್ಷ)</option>
+                    </select>
+                    <div id="postPaymentBox" class="hidden text-center pt-2 space-y-1.5 border-t border-amber-200">
+                        <div class="flex justify-center gap-1.5"><p class="text-[10px] font-black">UPI: <span class="underline">chethanps1@ybl</span></p><button type="button" onclick="copyUpiId()" class="bg-slate-200 px-2 py-0.5 rounded-lg text-[9px] font-black">📋 Copy</button></div>
+                        <img id="postQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="w-32 h-32 mx-auto rounded-xl border-2 border-amber-400">
+                        <a id="postUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="inline-block bg-emerald-700 text-amber-300 font-black px-3 py-1.5 rounded-xl text-[10px]">💳 PhonePe / GPay / Paytm</a>
+                        <input type="text" id="postTxnId" placeholder="Payment UTR / Transaction ID (ಐಚ್ಛಿಕ)" class="w-full border rounded-xl px-2.5 py-1.5 text-[10px] font-bold bg-white">
+                    </div>
+                </div>
+                <button type="submit" id="submitPostBtn" class="w-full bg-emerald-800 text-amber-300 font-black py-2.5 rounded-xl">🚀 ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ (Publish Live)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="bannerModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 id="bannerModalHeading" class="text-sm font-black text-purple-900">📢 ಸ್ಥಳೀಯ ಬ್ಯಾನರ್ ಜಾಹೀರಾತು</h3><button type="button" onclick="closeModal('bannerModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <form onsubmit="submitBanner(event)" class="space-y-2.5 text-xs">
+                <input type="hidden" id="editingBannerId" value="">
+                <input type="text" id="bannerTitle" required placeholder="ಅಂಗಡಿ / ಜಾಹೀರಾತು ಹೆಸರು *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <input type="tel" id="bannerPhone" required maxlength="10" placeholder="ಸಂಪರ್ಕ ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <input type="text" id="bannerSub" placeholder="ಸಣ್ಣ ವಿವರ / ಆಫರ್" class="w-full border rounded-xl px-3 py-2 font-bold">
+                <div class="bg-slate-50 border rounded-xl p-2"><label class="font-black block mb-1">🖼️ ಬ್ಯಾನರ್ ಫೋಟೋ:</label><input type="file" id="bannerPhotoInput" accept="image/*" class="text-[11px] w-full"></div>
+                <select id="bannerPlan" onchange="togglePaymentBox('bannerPaymentBox', this.value)" class="w-full border border-purple-300 rounded-xl px-2 py-2 font-black bg-purple-50">
+                    <option value="49">📢 Basic (₹49 - 1 ತಿಂಗಳು)</option><option value="99">🔥 Top (₹99 - 3 ತಿಂಗಳು)</option><option value="149">💎 Gold (₹149 - 6 ತಿಂಗಳು)</option><option value="199">👑 #1 Year (₹199 - 1 ವರ್ಷ)</option>
+                </select>
+                <div id="bannerPaymentBox" class="text-center pt-2 space-y-1.5 border-t border-purple-200">
+                    <div class="flex justify-center gap-1.5"><p class="text-[10px] font-black text-purple-900">UPI: <span class="underline">chethanps1@ybl</span></p><button type="button" onclick="copyUpiId()" class="bg-slate-200 px-2 py-0.5 rounded-lg text-[9px] font-black">📋 Copy</button></div>
+                    <img id="bannerQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="w-32 h-32 mx-auto rounded-xl border-2 border-purple-400">
+                    <a id="bannerUpiPayLink" href="upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=49&cu=INR" class="inline-block bg-purple-700 text-amber-300 font-black px-3 py-1.5 rounded-xl text-[10px]">💳 PhonePe / GPay / Paytm</a>
+                    <input type="text" id="bannerTxnId" placeholder="Payment UTR / Transaction ID (ಐಚ್ಛಿಕ)" class="w-full border rounded-xl px-2.5 py-1.5 text-[10px] font-bold bg-white">
+                </div>
+                <button type="submit" id="submitBannerBtn" class="w-full bg-purple-800 text-amber-300 font-black py-2.5 rounded-xl">🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="detailViewModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 id="detailModalTitle" class="text-sm font-black truncate"></h3><button type="button" onclick="closeModal('detailViewModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <div id="detailModalBody" class="space-y-3 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- FULL PROFILE MODAL -->
+    <div id="profileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-sm max-h-[92vh] overflow-y-auto p-4 shadow-2xl space-y-3">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="text-sm font-black">👤 ನನ್ನ ಪ್ರೊಫೈಲ್ & ಸೆಟ್ಟಿಂಗ್ಸ್</h3><button type="button" onclick="closeModal('profileModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <div class="flex flex-col items-center gap-2">
+                <img id="profilePreviewImg" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-28 h-28 rounded-full object-cover border-4 border-emerald-700 shadow-lg">
+                <label class="text-[11px] font-black text-emerald-800 cursor-pointer bg-emerald-50 px-3 py-1 rounded-full border border-emerald-300">📸 ಫೋಟೋ ಬದಲಿಸಿ<input type="file" accept="image/*" class="hidden" onchange="updateProfilePhoto(event)"></label>
+            </div>
+            <div class="space-y-2 text-xs">
+                <input type="text" id="profName" placeholder="ನಿಮ್ಮ ಹೆಸರು" class="w-full border rounded-xl px-3 py-1.5 font-bold">
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input type="number" id="profAge" placeholder="ವಯಸ್ಸು (Age)" class="border rounded-xl px-2.5 py-1.5 font-bold">
+                    <select id="profGender" class="border rounded-xl px-2 py-1.5 font-bold bg-white">
+                        <option value="">ಲಿಂಗ (Sex)</option><option value="Male">ಪುರುಷ (Male)</option><option value="Female">ಮಹಿಳೆ (Female)</option><option value="Other">ಇತರೆ (Other)</option>
+                    </select>
+                </div>
+                <div class="flex gap-1.5">
+                    <input type="tel" id="profPhone" placeholder="ಮೊಬೈಲ್ ನಂಬರ್ (10 ಅಂಕಿ)" maxlength="10" class="flex-1 border rounded-xl px-3 py-1.5 font-bold">
+                    <button type="button" onclick="sendManualOtp()" class="bg-emerald-800 text-amber-300 font-black px-3 py-1.5 rounded-xl text-[10px]">OTP</button>
+                </div>
+                <div id="otpVerifyBox" class="hidden flex gap-1.5">
+                    <input type="text" id="otpCodeInput" placeholder="6 ಅಂಕಿಯ OTP" maxlength="6" class="flex-1 border border-emerald-400 rounded-xl px-3 py-1.5 font-bold">
+                    <button type="button" onclick="verifyManualOtp()" class="bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-xl text-[10px]">Verify</button>
+                </div>
+                <div id="recaptcha-container"></div>
+                <p id="otpStatusText" class="text-[10px] font-bold text-emerald-700"></p>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input type="text" id="profVillage" placeholder="ಊರು (Place/Village) *" class="border rounded-xl px-2.5 py-1.5 font-bold">
+                    <input type="text" id="profTaluk" placeholder="ತಾಲ್ಲೂಕು (Taluk)" class="border rounded-xl px-2.5 py-1.5 font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <input type="text" id="profDistrict" placeholder="ಜಿಲ್ಲೆ (District)" class="border rounded-xl px-2.5 py-1.5 font-bold">
+                    <input type="text" id="profPincode" maxlength="6" placeholder="PIN Code" class="border rounded-xl px-2.5 py-1.5 font-bold">
+                </div>
+                <button type="button" onclick="saveProfile()" class="w-full bg-emerald-800 text-amber-300 font-black py-2 rounded-xl shadow">💾 ಪ್ರೊಫೈಲ್ ಸೇವ್ ಮಾಡಿ</button>
+            </div>
+            <div class="border-t pt-2.5 space-y-2 text-xs">
+                <div class="font-black text-emerald-900">📌 ನನ್ನ ಪೋಸ್ಟ್‌ಗಳು (Edit / Delete):</div>
+                <div id="myPostsList" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+                <div class="font-black text-purple-900 pt-1">📢 ನನ್ನ ಬ್ಯಾನರ್‌ಗಳು (Edit / Delete):</div>
+                <div id="myBannersList" class="space-y-1.5 max-h-28 overflow-y-auto"></div>
+                <div class="pt-2 border-t space-y-1.5">
+                    <div class="font-black text-red-700">🚨 ತುರ್ತು ಸೇವೆಗಳು (Emergency)</div>
+                    <div class="grid grid-cols-4 gap-1 text-center text-[10px] font-black">
+                        <a href="tel:100" class="bg-blue-100 text-blue-900 py-1.5 rounded-xl">100<br>Police</a>
+                        <a href="tel:108" class="bg-emerald-100 text-emerald-900 py-1.5 rounded-xl">108<br>Hospital</a>
+                        <a href="tel:101" class="bg-orange-100 text-orange-900 py-1.5 rounded-xl">101<br>Fire</a>
+                        <a href="tel:112" class="bg-red-100 text-red-900 py-1.5 rounded-xl">112<br>SOS</a>
+                    </div>
+                </div>
+                <div class="pt-2 border-t space-y-1.5">
+                    <div class="font-black text-slate-800">⚙️ ಸೆಟ್ಟಿಂಗ್ಸ್ (Settings)</div>
+                    <button type="button" onclick="toggleNotifSetting()" class="w-full flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-[11px] font-bold"><span>🔔 Notifications</span><span id="notifStatusBadge" class="bg-emerald-700 text-white px-2 py-0.5 rounded-full text-[9px]">ON</span></button>
+                    <button type="button" onclick="openModal('helpSupportModal')" class="w-full flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-[11px] font-bold"><span>🛟 Help & Support</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+                    <button type="button" onclick="openModal('privacyModal')" class="w-full flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-[11px] font-bold"><span>🔒 Security & Privacy</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+                    <button type="button" onclick="openModal('termsModal')" class="w-full flex justify-between bg-slate-50 border rounded-xl px-3 py-2 text-[11px] font-bold"><span>📜 Terms & Conditions</span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="helpSupportModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-xs p-4 shadow-2xl space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="font-black text-sm">🛟 Help & Support</h3><button type="button" onclick="closeModal('helpSupportModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <p class="text-slate-600 font-bold">ಯಾವುದೇ ಸಹಾಯಕ್ಕಾಗಿ ತಕ್ಷಣ ಸಂಪರ್ಕಿಸಿ:</p>
+            <div class="flex gap-2">
+                <button type="button" onclick="callOwner()" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2 rounded-xl"><i class="fa-solid fa-phone"></i> Call</button>
+                <button type="button" onclick="whatsappOwner()" class="flex-1 bg-green-600 text-white font-black py-2 rounded-xl"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" onclick="openModal('aiModal')" class="fixed bottom-20 right-3 z-40 bg-gradient-to-r from-indigo-700 to-purple-700 text-amber-300 border-2 border-amber-300 px-3.5 py-2.5 rounded-full shadow-2xl flex items-center gap-1.5 text-xs font-black">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI Help
+    </button>
+    <div id="aiModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-4 shadow-2xl space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="font-black text-sm text-indigo-950">✨ ನಮ್ಮ ಗ್ರಾಮ AI ಸಹಾಯಕ</h3><button type="button" onclick="closeModal('aiModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <div id="aiChatBox" class="bg-slate-50 border rounded-2xl p-2.5 h-44 overflow-y-auto space-y-2">
+                <div class="bg-indigo-100 text-indigo-950 p-2 rounded-xl font-bold">ನಮಸ್ಕಾರ! ಅಂಗಡಿ, ಸೇವೆ, ಬ್ಯಾನರ್, ಪೋಸ್ಟ್, ಅಥವಾ ಎಮರ್ಜೆನ್ಸಿ ಬಗ್ಗೆ ಕೇಳಿ.</div>
+            </div>
+            <form onsubmit="askNammaAI(event)" class="flex gap-1.5">
+                <input type="text" id="aiInput" required placeholder="ಪ್ರಶ್ನೆ ಕೇಳಿ..." class="flex-1 border rounded-xl px-3 py-2 font-bold">
+                <button type="submit" class="bg-indigo-700 text-white font-black px-3 rounded-xl">Send</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="termsModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-4 shadow-2xl space-y-2 text-xs">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="font-black text-sm">📜 Terms & Conditions</h3><button type="button" onclick="closeModal('termsModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <p class="text-slate-600 leading-relaxed">1. ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸುವ ವೇದಿಕೆಯಾಗಿದೆ.<br>2. ಯಾವುದೇ ಸುಳ್ಳು ಅಥವಾ ಅಕ್ರಮ ಪೋಸ್ಟ್‌ಗಳನ್ನು ಹಾಕುವಂತಿಲ್ಲ.</p>
+        </div>
+    </div>
+    <div id="privacyModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl w-full max-w-sm p-4 shadow-2xl space-y-2 text-xs">
+            <div class="flex justify-between items-center border-b pb-2"><h3 class="font-black text-sm">🔒 Privacy Policy</h3><button type="button" onclick="closeModal('privacyModal')" class="text-xl font-black text-slate-400">&times;</button></div>
+            <p class="text-slate-600 leading-relaxed">ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸ್ಥಳೀಯ ಸಂಪರ್ಕಕ್ಕಾಗಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.</p>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-amber-300 border border-amber-400/50 px-4 py-2 rounded-full text-xs font-black shadow-2xl z-50 max-w-[92vw] text-center"></div>
+
+    <div id="google_translate_element" class="hidden"></div>
+    <script>
+        function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: 'kn', autoDisplay: false }, 'google_translate_element'); }
+        function changeLanguage(lang) {
+            const s = document.querySelector('.goog-te-combo');
+            if (s) { s.value = lang; s.dispatchEvent(new Event('change')); }
+            showToast('🌐 ಭಾಷೆ ಬದಲಾಗುತ್ತಿದೆ...');
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+    <script>
+        const STORAGE_POSTS = 'nammaGrama_posts_v3';
+        const STORAGE_BANNERS = 'nammaGrama_banners_v3';
+        const STORAGE_PROFILE = 'nammaGrama_profile_v3';
+        const STORAGE_CATS = 'nammaGrama_customCats_v3';
+        const OWNER_PHONE = '8073746545';
+        const FALLBACK_CAT_IMG = 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=250&q=70';
+
+        const AFFILIATE_APPS = [
+            { name: 'Flipkart', url: 'https://fktr.in/7fbP8jB', img: 'https://cdn-icons-png.flaticon.com/512/888/888853.png', bg: 'bg-blue-50' },
+            { name: 'Myntra', url: 'https://myntr.it/eoVWrST', img: 'https://cdn-icons-png.flaticon.com/512/892/892458.png', bg: 'bg-rose-50' },
+            { name: 'Ajio', url: 'https://ajiio.in/N4CPdkd', img: 'https://cdn-icons-png.flaticon.com/512/3050/3050253.png', bg: 'bg-slate-50' },
+            { name: 'Best Deals', url: 'https://bitli.in/tjxwiNO', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png', bg: 'bg-amber-50' },
+            { name: 'Blinkit', url: 'https://blinkit.com', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081840.png', bg: 'bg-yellow-50' },
+            { name: 'Zepto', url: 'https://www.zeptonow.com', img: 'https://cdn-icons-png.flaticon.com/512/3144/3144456.png', bg: 'bg-purple-50' },
+            { name: 'Snapdeal', url: 'https://www.snapdeal.com', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png', bg: 'bg-red-50' },
+            { name: 'ShopClues', url: 'https://www.shopclues.com', img: 'https://cdn-icons-png.flaticon.com/512/2331/2331970.png', bg: 'bg-cyan-50' },
+            { name: 'Shopsy', url: 'https://www.shopsy.in', img: 'https://cdn-icons-png.flaticon.com/512/3050/3050253.png', bg: 'bg-indigo-50' },
+            { name: 'Offer 1', url: 'https://bitli.in/KX6nlTM', img: 'https://cdn-icons-png.flaticon.com/512/2331/2331970.png', bg: 'bg-emerald-50' },
+            { name: 'Offer 2', url: 'https://bitli.in/ea3tBMz', img: 'https://cdn-icons-png.flaticon.com/512/3144/3144456.png', bg: 'bg-purple-50' },
+            { name: 'Offer 3', url: 'https://bitli.in/5pW7s3D', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081840.png', bg: 'bg-yellow-50' },
+            { name: 'Offer 4', url: 'https://bitli.in/0Oda9Tm', img: 'https://cdn-icons-png.flaticon.com/512/3050/3050253.png', bg: 'bg-sky-50' },
+            { name: 'Offer 5', url: 'https://bitli.in/AJ73uTG', img: 'https://cdn-icons-png.flaticon.com/512/892/892458.png', bg: 'bg-pink-50' },
+            { name: 'Offer 6', url: 'https://bitli.in/gX2gz3r', img: 'https://cdn-icons-png.flaticon.com/512/3724/3724720.png', bg: 'bg-lime-50' },
+            { name: 'Offer 7', url: 'https://bitli.in/MSqfgar', img: 'https://cdn-icons-png.flaticon.com/512/3075/3075977.png', bg: 'bg-red-50' },
+            { name: 'Offer 8', url: 'https://bitli.in/NZ9chMJ', img: 'https://cdn-icons-png.flaticon.com/512/1046/1046784.png', bg: 'bg-orange-50' },
+            { name: 'Offer 9', url: 'https://bitli.in/vj06O43', img: 'https://cdn-icons-png.flaticon.com/512/2503/2503508.png', bg: 'bg-rose-50' },
+            { name: 'Offer 10', url: 'https://bitli.in/elv4S20', img: 'https://cdn-icons-png.flaticon.com/512/3448/3448339.png', bg: 'bg-indigo-50' },
+            { name: 'Offer 11', url: 'https://bitli.in/RbA4F8s', img: 'https://cdn-icons-png.flaticon.com/512/201/201623.png', bg: 'bg-cyan-50' },
+            { name: 'Offer 12', url: 'https://bitli.in/iDyxvFp', img: 'https://cdn-icons-png.flaticon.com/512/5968/5968202.png', bg: 'bg-amber-50' },
+            { name: 'Amazon', url: 'https://www.amazon.in/?tag=nammagrama-21', img: 'https://cdn-icons-png.flaticon.com/512/5968/5968202.png', bg: 'bg-amber-50' },
+            { name: 'Meesho', url: 'https://www.meesho.com', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png', bg: 'bg-pink-50' },
+            { name: 'Zomato', url: 'https://www.zomato.com', img: 'https://cdn-icons-png.flaticon.com/512/3075/3075977.png', bg: 'bg-red-50' },
+            { name: 'Swiggy', url: 'https://www.swiggy.com', img: 'https://cdn-icons-png.flaticon.com/512/1046/1046784.png', bg: 'bg-orange-50' }
+        ];
+
+        const IN_FEED_DEALS = [
+            { title: '🔥 Flipkart Super Sale - 50-80% Off!', url: 'https://fktr.in/7fbP8jB', badge: 'Flipkart Deal', color: 'from-blue-700 to-indigo-800' },
+            { title: '👗 Myntra Fashion Offer - Heavy Discount!', url: 'https://myntr.it/eoVWrST', badge: 'Myntra Deal', color: 'from-pink-600 to-rose-700' },
+            { title: '🛍️ Ajio Top Brands - Up to 70% Off!', url: 'https://ajiio.in/N4CPdkd', badge: 'Ajio Deal', color: 'from-emerald-700 to-teal-800' },
+            { title: '🎁 ಇಂದಿನ ಬೆಸ್ಟ್ ಆನ್‌ಲೈನ್ ಆಫರ್‌ಗಳು!', url: 'https://bitli.in/tjxwiNO', badge: 'Best Deal', color: 'from-amber-600 to-orange-700' },
+            { title: '💥 Mega Offer #1 - ಈಗಲೇ ಚೆಕ್ ಮಾಡಿ!', url: 'https://bitli.in/KX6nlTM', badge: 'Hot Offer', color: 'from-purple-700 to-indigo-800' },
+            { title: '⚡ Flash Deal #2 - ಸೀಮಿತ ಸಮಯದ ಆಫರ್!', url: 'https://bitli.in/ea3tBMz', badge: 'Flash Deal', color: 'from-teal-700 to-emerald-800' }
+        ];
+
+        const DEFAULT_SERVICES = [
+            { name: 'ಫ್ಯಾಷನ್ ಡಿಸೈನರ್', icon: '👗', img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=250&q=70' },
+            { name: 'ಮೆಹಂದಿ (Mehandi)', icon: '🌿', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=250&q=70' },
+            { name: 'ಬ್ಯೂಟಿಷಿಯನ್ / ಪಾರ್ಲರ್', icon: '💄', img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=250&q=70' },
+            { name: 'ಎಲೆಕ್ಟ್ರೀಷಿಯನ್', icon: '⚡', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=250&q=70' },
+            { name: 'ಪ್ಲಂಬರ್ & ಬೋರ್‌ವೆಲ್', icon: '🔧', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=250&q=70' },
+            { name: 'ಮೇಸ್ತ್ರಿ / ಬಿಲ್ಡಿಂಗ್', icon: '🏗️', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=250&q=70' },
+            { name: 'ಪೇಂಟರ್', icon: '🎨', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=250&q=70' },
+            { name: 'ಕಾರ್ಪೆಂಟರ್', icon: '🪚', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=250&q=70' },
+            { name: 'ಬೈಕ್ / ಕಾರ್ ಮೆಕ್ಯಾನಿಕ್', icon: '🛠️', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=250&q=70' },
+            { name: 'ಡ್ರೈವರ್ / ಆಟೋ / ಟ್ಯಾಕ್ಸಿ', icon: '🛺', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=250&q=70' },
+            { name: 'ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಯಂತ್ರ', icon: '🚜', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=250&q=70' },
+            { name: 'ವೆಲ್ಡಿಂಗ್', icon: '🔥', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=250&q=70' },
+            { name: 'ಫೋಟೋಗ್ರಾಫರ್', icon: '📷', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=250&q=70' },
+            { name: 'ಕೇಟರಿಂಗ್', icon: '🍛', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=250&q=70' },
+            { name: 'CCTV & ಸೋಲಾರ್', icon: '📹', img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=250&q=70' },
+            { name: 'ಪಶು ವೈದ್ಯ & ಡೈರಿ ಸೇವೆ', icon: '🐄', img: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=250&q=70' }
+        ];
+
+        const DEFAULT_BUSINESS = [
+            { name: 'ಕಿರಾಣಿ ಅಂಗಡಿ', icon: '🛒', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=250&q=70' },
+            { name: 'ತರಕಾರಿ / ಹಣ್ಣು', icon: '🥬', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=250&q=70' },
+            { name: 'ಮೆಡಿಕಲ್ / ಆಸ್ಪತ್ರೆ', icon: '🏥', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=250&q=70' },
+            { name: 'ಹೋಟೆಲ್ / ಬೇಕರಿ', icon: '☕', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=250&q=70' },
+            { name: 'ಬಟ್ಟೆ ಅಂಗಡಿ', icon: '👕', img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=250&q=70' },
+            { name: 'ಮೊಬೈಲ್ ಶಾಪ್', icon: '📱', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=250&q=70' },
+            { name: 'ಹಾರ್ಡ್‌ವೇರ್ & ಪೇಂಟ್', icon: '🔩', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=250&q=70' },
+            { name: 'ರಸಗೊಬ್ಬರ / ಬೀಜ', icon: '🌱', img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=250&q=70' },
+            { name: 'ಜ್ಯುವೆಲ್ಲರಿ', icon: '💍', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=250&q=70' },
+            { name: 'ರಿಯಲ್ ಎಸ್ಟೇಟ್', icon: '🏠', img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=250&q=70' },
+            { name: 'ಪೆಟ್ರೋಲ್ ಬಂಕ್ & CNG', icon: '⛽', img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=250&q=70' },
+            { name: 'ಇತರೆ ವ್ಯಾಪಾರ', icon: '🏪', img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=250&q=70' }
+        ];
+
+        function compressImage(file, maxWidth = 720, quality = 0.65) {
+            return new Promise((resolve) => {
+                if (!file) return resolve('');
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const scale = Math.min(1, maxWidth / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.allPosts = JSON.parse(localStorage.getItem(STORAGE_POSTS) || '[]');
+        window.allBanners = JSON.parse(localStorage.getItem(STORAGE_BANNERS) || '[]');
+        let selectedCategory = '';
+        let deferredPrompt = null;
+        let bannerIndex = 0;
+        let db = null;
+
+        try {
+            const firebaseConfig = {
+                apiKey: "AIzaSyCAO2LcNRGQU-mHamuYVGvIpYCoUstxd8s",
+                authDomain: "namma-grama-a8396.firebaseapp.com",
+                projectId: "namma-grama-a8396",
+                storageBucket: "namma-grama-a8396.firebasestorage.app",
+                messagingSenderId: "58692976669",
+                appId: "1:58692976669:web:8d74c8f25432e4e67b86f4"
+            };
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            db = firebase.firestore();
+        } catch (e) { console.warn('Offline mode'); }
+
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+        function triggerInstallApp() {
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; }); }
+            else if (isIOS) { showToast('🍎 iPhone: Safari ನಲ್ಲಿ Share (⬆️) ➔ "Add to Home Screen" ಒತ್ತಿ!'); }
+            else { showToast('📲 Android: ಬ್ರೌಸರ್ ಮೆನು ⋮ ➔ "Add to Home Screen" ಒತ್ತಿ!'); }
+        }
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden');
+            clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 3500);
+        }
+        function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+        function callOwner() { window.location.href = `tel:+91${OWNER_PHONE}`; }
+        function whatsappOwner() { window.open(`https://wa.me/91${OWNER_PHONE}?text=ನಮಸ್ಕಾರ, ನಮ್ಮ ಗ್ರಾಮ ಆಪ್ ಬಗ್ಗೆ ಮಾಹಿತಿ ಬೇಕು`, '_blank'); }
+        function shareApp() {
+            if (navigator.share) navigator.share({ title: 'ನಮ್ಮ ಗ್ರಾಮ', url: window.location.href });
+            else { navigator.clipboard?.writeText(window.location.href); showToast('🔗 ಲಿಂಕ್ ಕಾಪಿ ಆಗಿದೆ!'); }
+        }
+        function openBillPayModal(type) { if (type) document.getElementById('billType').value = type; openModal('billPayModal'); }
+        function submitBillPayment(e) {
+            e.preventDefault();
+            const type = document.getElementById('billType').value;
+            const urls = { 'Mobile Recharge': 'https://paytm.com/recharge', 'DTH Recharge': 'https://paytm.com/dth-recharge', 'Electricity Bill': 'https://paytm.com/electricity-bill-payment', 'Insurance Pay': 'https://www.policybazaar.com' };
+            window.open(urls[type] || 'https://paytm.com/recharge', '_blank', 'noopener');
+            closeModal('billPayModal'); showToast('🚀 ' + type + ' ಪೇಜ್ ಓಪನ್ ಆಗಿದೆ!');
+        }
+        function togglePaymentBox(boxId, val) {
+            const box = document.getElementById(boxId); if (!box) return;
+            const amount = Number(val) || 0;
+            if (amount > 0) {
+                box.classList.remove('hidden');
+                const upiUrl = `upi://pay?pa=chethanps1@ybl&pn=NammaGrama&am=${amount}&cu=INR`;
+                const qr = document.getElementById(boxId === 'postPaymentBox' ? 'postQrImg' : 'bannerQrImg');
+                const link = document.getElementById(boxId === 'postPaymentBox' ? 'postUpiPayLink' : 'bannerUpiPayLink');
+                if (qr) qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUrl)}`;
+                if (link) link.href = upiUrl;
+            } else { box.classList.add('hidden'); }
+        }
+        function copyUpiId() { navigator.clipboard?.writeText('chethanps1@ybl'); showToast('📋 UPI ID (chethanps1@ybl) ಕಾಪಿ ಆಗಿದೆ!'); }
+
+        window.confirmationResult = null;
+        function sendManualOtp() {
+            const phone = document.getElementById('profPhone').value.trim();
+            if (phone.length !== 10) return showToast('⚠️ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಹಾಕಿ!');
+            const statusEl = document.getElementById('otpStatusText');
+            statusEl.textContent = '⏳ SMS OTP ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...';
+            try {
+                if (window.firebase && firebase.auth) {
+                    if (!window.recaptchaVerifier) window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
+                    firebase.auth().signInWithPhoneNumber('+91' + phone, window.recaptchaVerifier)
+                        .then((r) => { window.confirmationResult = r; document.getElementById('otpVerifyBox').classList.remove('hidden'); statusEl.textContent = '📩 +91' + phone + ' ಗೆ SMS OTP ಕಳುಹಿಸಲಾಗಿದೆ!'; })
+                        .catch(() => { statusEl.textContent = '⚠️ Firebase ➔ Auth ➔ Phone ON ಮಾಡಿ & Authorized Domains ಸೇರಿಸಿ.'; });
+                }
+            } catch (e) { statusEl.textContent = '⚠️ Error: ' + e.message; }
+        }
+        function verifyManualOtp() {
+            const code = document.getElementById('otpCodeInput').value.trim();
+            if (!window.confirmationResult) return showToast('⚠️ ಮೊದಲು OTP ಕಳುಹಿಸಿ!');
+            window.confirmationResult.confirm(code)
+                .then(() => { document.getElementById('otpStatusText').textContent = '✅ ವೆರಿಫೈ ಆಗಿದೆ!'; document.getElementById('otpVerifyBox').classList.add('hidden'); })
+                .catch(() => showToast('⚠️ ತಪ್ಪಾದ OTP!'));
+        }
+
+        function renderAffiliates() {
+            const el = document.getElementById('affiliateGrid'); if (!el) return;
+            el.innerHTML = AFFILIATE_APPS.map(a => `<a href="${a.url}" target="_blank" rel="noopener" class="${a.bg} shrink-0 w-20 p-2 rounded-2xl border flex flex-col items-center gap-1 hover:scale-105 transition"><img src="${a.img}" onerror="this.src='${FALLBACK_CAT_IMG}'" class="w-10 h-10 object-contain"><span class="text-[10px] font-black truncate w-full text-center">${a.name}</span></a>`).join('');
+        }
+        function getAllCats() {
+            const c = JSON.parse(localStorage.getItem(STORAGE_CATS) || '{"service":[],"business":[]}');
+            return { services: [...DEFAULT_SERVICES, ...(c.service || [])], business: [...DEFAULT_BUSINESS, ...(c.business || [])] };
+        }
+        function renderCategoryGrids() {
+            const { services, business } = getAllCats();
+            const sGrid = document.getElementById('servicesGrid'), bGrid = document.getElementById('businessGrid');
+            if (sGrid) sGrid.innerHTML = services.map(c => `<button type="button" onclick="selectCategory('${c.name}')" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-1.5 flex flex-col items-center gap-1"><img src="${c.img || FALLBACK_CAT_IMG}" onerror="this.src='${FALLBACK_CAT_IMG}'" class="w-full h-14 rounded-xl object-cover"><span class="text-[10px] font-black leading-tight">${c.name}</span></button>`).join('');
+            if (bGrid) bGrid.innerHTML = business.map(c => `<button type="button" onclick="selectCategory('${c.name}')" class="bg-indigo-50 border border-indigo-200 rounded-2xl p-1.5 flex flex-col items-center gap-1"><img src="${c.img || FALLBACK_CAT_IMG}" onerror="this.src='${FALLBACK_CAT_IMG}'" class="w-full h-14 rounded-xl object-cover"><span class="text-[10px] font-black leading-tight">${c.name}</span></button>`).join('');
+            const sel = document.getElementById('postCategory');
+            if (sel) sel.innerHTML = [...services, ...business].map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
+        }
+        function openAddCategoryModal(type) { document.getElementById('newCatType').value = type; openModal('addCategoryModal'); }
+        function submitNewCategory(e) {
+            e.preventDefault();
+            const type = document.getElementById('newCatType').value, name = document.getElementById('newCatName').value.trim(), icon = document.getElementById('newCatIcon').value.trim() || '🏪';
+            const c = JSON.parse(localStorage.getItem(STORAGE_CATS) || '{"service":[],"business":[]}');
+            c[type] = c[type] || []; c[type].push({ name, icon });
+            localStorage.setItem(STORAGE_CATS, JSON.stringify(c));
+            renderCategoryGrids(); closeModal('addCategoryModal'); showToast(`✅ "${name}" ಸೇರಿಸಲಾಗಿದೆ!`);
+        }
+        function selectCategory(cat) { selectedCategory = cat; document.getElementById('subCategoryBox').classList.remove('hidden'); document.getElementById('selectedCatTitle').textContent = `📂 ${cat}`; renderListings(); }
+        function resetFilters() { selectedCategory = ''; document.getElementById('searchInput').value = ''; document.getElementById('subCategoryBox').classList.add('hidden'); renderListings(); }
+
+        function renderBanners() {
+            const box = document.getElementById('bannerSliderContainer'); if (!box) return;
+            const sorted = [...window.allBanners].sort((a, b) => (Number(b.plan) || 0) - (Number(a.plan) || 0));
+            if (!sorted.length) {
+                box.innerHTML = `<div class="p-5 text-center space-y-2"><p class="text-sm font-black text-amber-300">📢 ನಿಮ್ಮ ಅಂಗಡಿಯ ಬ್ಯಾನರ್ ಇಲ್ಲಿ ಹಾಕಿ!</p><p class="text-[11px] text-emerald-100">₹49 (1M) • ₹99 (3M) • ₹149 (6M) • ₹199 (1Y)</p><button type="button" onclick="openBannerModal()" class="bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-xl text-xs">+ Add Banner</button></div>`;
+                return;
+            }
+            const b = sorted[bannerIndex % sorted.length];
+            box.innerHTML = `<div onclick="openBannerDetails('${b.id}')" class="w-full h-full min-h-[165px] relative cursor-pointer flex items-center p-4">${b.photo ? `<img src="${b.photo}" class="absolute inset-0 w-full h-full object-cover opacity-60">` : ''}<div class="relative z-10 space-y-1"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">★ Local Ad</span><h3 class="text-lg font-black text-white drop-shadow">${b.title}</h3><p class="text-xs font-bold text-amber-200">${b.sub || ''}</p><span class="inline-block bg-emerald-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg">📞 ${b.phone}</span></div></div>`;
+        }
+        setInterval(() => { bannerIndex++; renderBanners(); }, 3000);
+        function openBannerModal() { document.getElementById('editingBannerId').value = ''; openModal('bannerModal'); }
+        function editBanner(id) {
+            const b = window.allBanners.find(x => x.id === id); if (!b) return;
+            closeModal('profileModal'); document.getElementById('editingBannerId').value = b.id;
+            document.getElementById('bannerTitle').value = b.title || ''; document.getElementById('bannerPhone').value = b.phone || '';
+            document.getElementById('bannerSub').value = b.sub || ''; document.getElementById('bannerPlan').value = b.plan || 49;
+            openModal('bannerModal');
+        }
+        function deleteBanner(id) {
+            window.allBanners = window.allBanners.filter(x => x.id !== id);
+            localStorage.setItem(STORAGE_BANNERS, JSON.stringify(window.allBanners));
+            if (db) { try { db.collection('banners').doc(id).delete(); } catch (_) {} }
+            renderBanners(); renderMyBanners(); showToast('🗑️ ಬ್ಯಾನರ್ ಡಿಲೀಟ್ ಆಗಿದೆ!');
+        }
+        async function submitBanner(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBannerBtn'); btn.disabled = true; btn.textContent = '⏳ ಲೈವ್ ಆಗುತ್ತಿದೆ...';
+            try {
+                const editId = document.getElementById('editingBannerId').value, plan = Number(document.getElementById('bannerPlan').value) || 49, txnId = document.getElementById('bannerTxnId').value.trim();
+                const photo = await compressImage(document.getElementById('bannerPhotoInput').files[0], 800, 0.7);
+                const ex = editId ? window.allBanners.find(x => x.id === editId) : null;
+                const b = { id: editId || ('b_' + Date.now()), title: document.getElementById('bannerTitle').value.trim(), phone: document.getElementById('bannerPhone').value.trim(), sub: document.getElementById('bannerSub').value.trim(), plan, txnId: txnId || 'UPI_PENDING', photo: photo || (ex ? ex.photo : ''), createdAt: ex ? ex.createdAt : Date.now() };
+                if (editId) { const i = window.allBanners.findIndex(x => x.id === editId); if (i !== -1) window.allBanners[i] = b; } else { window.allBanners.unshift(b); }
+                localStorage.setItem(STORAGE_BANNERS, JSON.stringify(window.allBanners));
+                if (db) { try { db.collection('banners').doc(b.id).set(b); } catch (_) {} }
+                renderBanners(); renderMyBanners(); closeModal('bannerModal'); e.target.reset(); showToast('🚀 ಬ್ಯಾನರ್ ಲೈವ್ ಆಗಿದೆ!');
+            } finally { btn.disabled = false; btn.textContent = '🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
+        }
+        function openBannerDetails(id) {
+            const b = window.allBanners.find(x => x.id === id); if (!b) return;
+            document.getElementById('detailModalTitle').textContent = `📢 ${b.title}`;
+            document.getElementById('detailModalBody').innerHTML = `${b.photo ? `<img src="${b.photo}" class="w-full h-56 object-cover rounded-2xl border">` : ''}<p class="font-bold text-sm">${b.sub || ''}</p><div class="flex gap-2"><a href="tel:+91${b.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2 rounded-xl text-center">📞 Call</a><a href="https://wa.me/91${b.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-2 rounded-xl text-center">💬 WhatsApp</a></div>`;
+            openModal('detailViewModal');
+        }
+
+        function openPostModal() {
+            document.getElementById('editingPostId').value = '';
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
+            if (p.name) document.getElementById('postOwner').value = p.name;
+            if (p.phone) document.getElementById('postPhone').value = p.phone;
+            if (p.village) document.getElementById('postVillage').value = p.village;
+            openModal('postModal');
+        }
+        function openPostModalWithCategory() { openPostModal(); if (selectedCategory) document.getElementById('postCategory').value = selectedCategory; }
+        function editPost(id) {
+            const p = window.allPosts.find(x => x.id === id); if (!p) return;
+            closeModal('profileModal'); document.getElementById('editingPostId').value = p.id;
+            document.getElementById('postTitle').value = p.title || ''; document.getElementById('postCategory').value = p.category || '';
+            document.getElementById('postPrice').value = p.price || ''; document.getElementById('postOwner').value = p.owner || '';
+            document.getElementById('postPhone').value = p.phone || ''; document.getElementById('postVillage').value = p.village || '';
+            document.getElementById('postDesc').value = p.desc || ''; document.getElementById('postPlan').value = p.plan || 0;
+            openModal('postModal');
+        }
+        function deletePost(id) {
+            window.allPosts = window.allPosts.filter(x => x.id !== id);
+            localStorage.setItem(STORAGE_POSTS, JSON.stringify(window.allPosts));
+            if (db) { try { db.collection('listings').doc(id).delete(); } catch (_) {} }
+            renderListings(); renderMyPosts(); showToast('🗑️ ಪೋಸ್ಟ್ ಡಿಲೀಟ್ ಆಗಿದೆ!');
+        }
+        async function submitPost(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitPostBtn'); btn.disabled = true; btn.textContent = '⏳ ಲೈವ್ ಆಗುತ್ತಿದೆ...';
+            try {
+                const editId = document.getElementById('editingPostId').value, plan = Number(document.getElementById('postPlan').value) || 0, txnId = document.getElementById('postTxnId').value.trim();
+                const files = Array.from(document.getElementById('postPhotoInput').files || []), photos = [];
+                for (const f of files.slice(0, 5)) { const c = await compressImage(f, 720, 0.62); if (c) photos.push(c); }
+                const ex = editId ? window.allPosts.find(x => x.id === editId) : null;
+                const post = { id: editId || ('p_' + Date.now()), title: document.getElementById('postTitle').value.trim(), category: document.getElementById('postCategory').value, price: document.getElementById('postPrice').value.trim(), owner: document.getElementById('postOwner').value.trim(), phone: document.getElementById('postPhone').value.trim(), village: document.getElementById('postVillage').value.trim(), desc: document.getElementById('postDesc').value.trim(), videoUrl: document.getElementById('postVideoUrl').value.trim(), plan, txnId: plan > 0 ? (txnId || 'UPI_PENDING') : '', photo: photos[0] || (ex ? ex.photo : ''), createdAt: ex ? ex.createdAt : Date.now() };
+                if (editId) { const i = window.allPosts.findIndex(x => x.id === editId); if (i !== -1) window.allPosts[i] = post; } else { window.allPosts.unshift(post); }
+                localStorage.setItem(STORAGE_POSTS, JSON.stringify(window.allPosts));
+                if (db) { try { db.collection('listings').doc(post.id).set(post); } catch (_) {} }
+                renderListings(); renderMyPosts(); closeModal('postModal'); e.target.reset(); showToast('🚀 ಪೋಸ್ಟ್ ಲೈವ್ ಆಗಿದೆ!');
+            } finally { btn.disabled = false; btn.textContent = '🚀 ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
+        }
+        function renderListings() {
+            const box = document.getElementById('listingsContainer'), badge = document.getElementById('postCountBadge'); if (!box) return;
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+            const filtered = window.allPosts.filter(p => !selectedCategory || p.category === selectedCategory).filter(p => !q || JSON.stringify(p).toLowerCase().includes(q)).sort((a, b) => (b.plan - a.plan) || (b.createdAt - a.createdAt));
+            if (badge) badge.textContent = filtered.length;
+            if (!filtered.length) {
+                box.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center text-xs font-bold text-slate-500 border">ಈ ವಿಭಾಗದಲ್ಲಿ ಪೋಸ್ಟ್‌ಗಳು ಇಲ್ಲ. ಮೊದಲ ಪೋಸ್ಟ್ ನೀವೇ ಹಾಕಿ!</div><a href="${IN_FEED_DEALS[0].url}" target="_blank" class="block rounded-2xl bg-gradient-to-r ${IN_FEED_DEALS[0].color} text-white p-3.5 shadow-md"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">💰 ${IN_FEED_DEALS[0].badge}</span><p class="text-sm font-black mt-1">${IN_FEED_DEALS[0].title}</p></a>`;
+                return;
+            }
+            box.innerHTML = filtered.map((p, idx) => {
+                const h = `<article class="bg-white rounded-2xl shadow-sm border ${p.plan > 0 ? 'border-amber-400' : 'border-slate-200'} overflow-hidden fade-in">${p.photo ? `<img src="${p.photo}" class="w-full h-48 object-cover">` : ''}<div class="p-3 space-y-1.5"><div class="flex justify-between"><div>${p.plan > 0 ? `<span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">★ Premium</span>` : ''}<h3 class="text-sm font-black mt-0.5">${p.title}</h3><p class="text-[10px] font-bold text-emerald-700">${p.category} • 📍 ${p.village}</p></div>${p.price ? `<span class="bg-emerald-50 font-black text-xs px-2.5 py-1 rounded-xl border">₹${p.price}</span>` : ''}</div>${p.desc ? `<p class="text-[11px] text-slate-600 line-clamp-2">${p.desc}</p>` : ''}<div class="flex gap-2 pt-2 border-t"><a href="tel:+91${p.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-1.5 rounded-xl text-[11px] text-center">📞 Call</a><a href="https://wa.me/91${p.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-1.5 rounded-xl text-[11px] text-center">💬 WhatsApp</a></div></div></article>`;
+                if ((idx + 1) % 2 === 0) { const d = IN_FEED_DEALS[Math.floor(idx / 2) % IN_FEED_DEALS.length]; return h + `<a href="${d.url}" target="_blank" class="block rounded-2xl bg-gradient-to-r ${d.color} text-white p-3.5 shadow-md"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">💰 ${d.badge}</span><p class="text-sm font-black mt-1">${d.title}</p></a>`; }
+                return h;
+            }).join('');
+        }
+        function renderMyPosts() {
+            const box = document.getElementById('myPostsList'); if (!box) return;
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
+            const mine = window.allPosts.filter(x => !p.phone || x.phone === p.phone);
+            box.innerHTML = mine.length ? mine.map(x => `<div class="flex items-center justify-between bg-slate-50 border rounded-xl px-2 py-1.5 gap-1"><span class="text-[10px] font-bold truncate flex-1">${x.title}</span><button type="button" onclick="editPost('${x.id}')" class="text-blue-700 text-[10px] font-black px-1">Edit</button><button type="button" onclick="deletePost('${x.id}')" class="text-red-600 text-[10px] font-black px-1">Delete</button></div>`).join('') : '<p class="text-[10px] text-slate-400">ಯಾವುದೇ ಪೋಸ್ಟ್ ಇಲ್ಲ.</p>';
+        }
+        function renderMyBanners() {
+            const box = document.getElementById('myBannersList'); if (!box) return;
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
+            const mine = window.allBanners.filter(x => !p.phone || x.phone === p.phone);
+            box.innerHTML = mine.length ? mine.map(x => `<div class="flex items-center justify-between bg-purple-50 border rounded-xl px-2 py-1.5 gap-1"><span class="text-[10px] font-bold truncate flex-1">${x.title}</span><button type="button" onclick="editBanner('${x.id}')" class="text-blue-700 text-[10px] font-black px-1">Edit</button><button type="button" onclick="deleteBanner('${x.id}')" class="text-red-600 text-[10px] font-black px-1">Delete</button></div>`).join('') : '<p class="text-[10px] text-slate-400">ಯಾವುದೇ ಬ್ಯಾನರ್ ಇಲ್ಲ.</p>';
+        }
+
+        function openProfileModal() { loadProfileUI(); renderMyPosts(); renderMyBanners(); openModal('profileModal'); }
+        function loadProfileUI() {
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
+            if (p.photo) { document.getElementById('headerAvatar').src = p.photo; document.getElementById('profilePreviewImg').src = p.photo; }
+            if (p.name) document.getElementById('profName').value = p.name;
+            if (p.age) document.getElementById('profAge').value = p.age;
+            if (p.gender) document.getElementById('profGender').value = p.gender;
+            if (p.phone) document.getElementById('profPhone').value = p.phone;
+            if (p.village) { document.getElementById('profVillage').value = p.village; document.getElementById('headerLocationText').textContent = `📍 ${p.village}`; }
+            if (p.taluk) document.getElementById('profTaluk').value = p.taluk;
+            if (p.district) document.getElementById('profDistrict').value = p.district;
+            if (p.pincode) document.getElementById('profPincode').value = p.pincode;
+        }
+        async function updateProfilePhoto(e) {
+            const photo = await compressImage(e.target.files[0], 400, 0.75); if (!photo) return;
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}'); p.photo = photo;
+            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p)); loadProfileUI(); showToast('📸 ಫೋಟೋ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!');
+        }
+        function saveProfile() {
+            const village = document.getElementById('profVillage').value.trim();
+            if (!village) return showToast('⚠️ ಊರು (Place/Village) ಕಡ್ಡಾಯ!');
+            const p = JSON.parse(localStorage.getItem(STORAGE_PROFILE) || '{}');
+            p.name = document.getElementById('profName').value.trim(); p.age = document.getElementById('profAge').value.trim();
+            p.gender = document.getElementById('profGender').value; p.phone = document.getElementById('profPhone').value.trim();
+            p.village = village; p.taluk = document.getElementById('profTaluk').value.trim();
+            p.district = document.getElementById('profDistrict').value.trim(); p.pincode = document.getElementById('profPincode').value.trim();
+            localStorage.setItem(STORAGE_PROFILE, JSON.stringify(p)); loadProfileUI(); closeModal('profileModal'); showToast('💾 ಪ್ರೊಫೈಲ್ ಸೇವ್ ಆಗಿದೆ!');
+        }
+        function getUserGPS() {
+            if (!navigator.geolocation) return showToast('GPS ಬೆಂಬಲವಿಲ್ಲ');
+            navigator.geolocation.getCurrentPosition(() => { document.getElementById('headerLocationText').textContent = '📍 Live GPS Active'; showToast('✅ Live GPS ಸಿಕ್ಕಿದೆ!'); }, () => showToast('⚠️ GPS ಅನುಮತಿ ನೀಡಿ'));
+        }
+        function toggleNotifSetting() {
+            const next = localStorage.getItem('ng_notif') !== 'off' ? 'off' : 'on';
+            localStorage.setItem('ng_notif', next);
+            const b = document.getElementById('notifStatusBadge');
+            if (b) { b.textContent = next.toUpperCase(); b.className = next === 'on' ? 'bg-emerald-700 text-white px-2 py-0.5 rounded-full text-[9px]' : 'bg-slate-400 text-white px-2 py-0.5 rounded-full text-[9px]'; }
+            showToast(next === 'on' ? '🔔 ON' : '🔕 OFF');
+        }
+        function askNammaAI(e) {
+            e.preventDefault(); const inp = document.getElementById('aiInput'), box = document.getElementById('aiChatBox'), q = inp.value.trim(); if (!q) return;
+            box.innerHTML += `<div class="bg-emerald-100 p-2 rounded-xl font-bold text-right">${q}</div>`;
+            const low = q.toLowerCase();
+            let ans = 'ಹೋಮ್ ಪೇಜ್‌ನಿಂದ ಅಂಗಡಿ/ಸೇವೆ ಹುಡುಕಿ, + Post ಒತ್ತಿ ಉಚಿತ ಪೋಸ್ಟ್ ಹಾಕಿ, ಅಥವಾ + Add Banner ಒತ್ತಿ ಜಾಹೀರಾತು ನೀಡಿ.';
+            if (low.includes('banner') || low.includes('ಬ್ಯಾನರ್')) ans = 'ಬ್ಯಾನರ್ ದರಗಳು: ₹49 (1M), ₹99 (3M), ₹149 (6M), ₹199 (1Y).';
+            else if (low.includes('police') || low.includes('emergency')) ans = 'Emergency: Police 100, Hospital 108, Fire 101, SOS 112.';
+            box.innerHTML += `<div class="bg-indigo-100 p-2 rounded-xl font-bold">${ans}</div>`;
+            box.scrollTop = box.scrollHeight; inp.value = '';
+        }
+
+        renderAffiliates(); renderCategoryGrids(); renderBanners(); renderListings(); loadProfileUI();
+    </script>
+</body>
+</html>
