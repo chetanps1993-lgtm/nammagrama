@@ -31,22 +31,32 @@
     <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-40 shadow-xl border-b-2 border-amber-400">
         <div class="max-w-5xl mx-auto px-2.5 py-2 flex items-center justify-between gap-1.5">
             <div onclick="resetFilters()" class="flex items-center gap-2 cursor-pointer min-w-0">
-                <!-- Namma Grama Village Santhe Logo (Protected with notranslate) -->
-                <div class="notranslate w-10 h-10 rounded-2xl bg-emerald-950 p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
+                <!-- Namma Grama Village Santhe (ನಮ್ಮ ಸಂತೆ) Logo (Protected with notranslate) -->
+                <div class="notranslate w-11 h-11 rounded-2xl bg-emerald-950 p-0.5 shadow-lg border-2 border-amber-400 shrink-0 overflow-hidden">
                     <svg viewBox="0 0 100 100" class="w-full h-full rounded-xl" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="100" height="100" rx="18" fill="#065f46"/>
-                        <circle cx="50" cy="30" r="15" fill="#fbbf24"/>
-                        <path d="M0 68 Q25 46 52 64 T100 58 L100 100 L0 100 Z" fill="#047857"/>
-                        <path d="M12 52 L88 52 L80 34 L20 34 Z" fill="#dc2626"/>
-                        <path d="M22 52 L34 52 L37 34 L28 34 Z" fill="#fef3c7"/>
-                        <path d="M44 52 L56 52 L56 34 L44 34 Z" fill="#fef3c7"/>
-                        <path d="M66 52 L78 52 L72 34 L63 34 Z" fill="#fef3c7"/>
-                        <rect x="18" y="52" width="64" height="28" rx="3" fill="#fef3c7"/>
-                        <rect x="16" y="72" width="68" height="10" rx="2" fill="#92400e"/>
-                        <circle cx="30" cy="68" r="5" fill="#16a34a"/>
-                        <circle cx="43" cy="67" r="5" fill="#ea580c"/>
-                        <circle cx="57" cy="68" r="5" fill="#eab308"/>
-                        <circle cx="70" cy="67" r="5" fill="#dc2626"/>
+                        <defs>
+                            <linearGradient id="santheSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#064e3b"/>
+                                <stop offset="60%" stop-color="#059669"/>
+                                <stop offset="100%" stop-color="#fef3c7"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" rx="18" fill="url(#santheSky)"/>
+                        <circle cx="50" cy="24" r="13" fill="#fbbf24"/>
+                        <circle cx="50" cy="24" r="9" fill="#fde68a"/>
+                        <path d="M0 68 Q28 45 55 62 T100 58 L100 100 L0 100 Z" fill="#047857"/>
+                        <!-- Village Santhe Canopy Tent -->
+                        <path d="M10 52 L90 52 L80 32 L20 32 Z" fill="#dc2626"/>
+                        <path d="M22 52 L34 52 L37 32 L28 32 Z" fill="#fef3c7"/>
+                        <path d="M44 52 L56 52 L56 32 L44 32 Z" fill="#fbbf24"/>
+                        <path d="M66 52 L78 52 L72 32 L63 32 Z" fill="#fef3c7"/>
+                        <rect x="16" y="52" width="68" height="30" rx="3" fill="#fef3c7"/>
+                        <!-- Santhe Table & Fresh Produce -->
+                        <rect x="14" y="72" width="72" height="11" rx="2" fill="#92400e"/>
+                        <circle cx="28" cy="68" r="5" fill="#16a34a"/>
+                        <circle cx="42" cy="67" r="5" fill="#ea580c"/>
+                        <circle cx="58" cy="67" r="5" fill="#eab308"/>
+                        <circle cx="72" cy="68" r="5" fill="#dc2626"/>
                     </svg>
                 </div>
                 <div class="min-w-0">
@@ -140,16 +150,41 @@
             <div id="bannerSliderContainer" class="relative rounded-3xl overflow-hidden shadow-lg bg-gradient-to-r from-purple-900 via-indigo-900 to-emerald-900 text-white min-h-[165px] flex items-center justify-center border border-amber-300/40"></div>
         </section>
 
-        <!-- 3. Active Category / Service Box -->
-        <section id="subCategoryBox" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 space-y-2.5 fade-in shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-                <h3 id="selectedCatTitle" class="text-sm sm:text-base font-black text-emerald-950"></h3>
-                <button type="button" onclick="resetFilters()" class="bg-white border border-emerald-300 text-emerald-900 text-[11px] font-black px-2.5 py-1 rounded-lg">✕ Close</button>
+        <!-- 2B. Free & Premium Post Banner (Full Width, Same size as Banner, right below Banner) -->
+        <section class="w-full">
+            <div class="w-full rounded-3xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white min-h-[155px] p-4 shadow-lg border-2 border-amber-400/70 flex flex-col justify-between">
+                <div class="space-y-1">
+                    <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2.5 py-0.5 rounded-full">📢 ಪೋಸ್ಟ್ ಹಾಕಿ • Post Now</span>
+                    <h3 class="text-base sm:text-lg font-black text-amber-300 leading-tight">ನಿಮ್ಮ ಅಂಗಡಿ, ಸೇವೆ ಅಥವಾ ಜಾಬ್ ಪೋಸ್ಟ್ ಮಾಡಿ!</h3>
+                    <p class="text-[11px] font-bold text-emerald-100">🆓 Free Post (₹0) — ಎಲ್ಲರಿಗೂ ಉಚಿತ • ⭐ Premium Post (₹49–₹299) — #1 ಸ್ಥಾನದಲ್ಲಿ ತೋರಿಸಿ!</p>
+                </div>
+                <div class="flex gap-2 pt-3">
+                    <button type="button" onclick="openPostModal()" class="flex-1 bg-white hover:bg-slate-100 text-emerald-950 text-xs font-black py-2.5 rounded-xl shadow flex items-center justify-center gap-1">
+                        🆓 Free Post (₹0)
+                    </button>
+                    <button type="button" onclick="openPostModal()" class="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black py-2.5 rounded-xl shadow flex items-center justify-center gap-1">
+                        ⭐ Premium Post
+                    </button>
+                </div>
             </div>
-            <p class="text-[11px] font-bold text-emerald-800">ಈ ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಅಂಗಡಿ / ಸೇವೆಯ ವಿವರ, ಫೋಟೋ ಮತ್ತು ವಿಡಿಯೋ ಹಾಕಿ ಗ್ರಾಹಕರನ್ನು ಪಡೆಯಿರಿ:</p>
-            <button type="button" onclick="openPostModalWithCategory()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black py-2.5 rounded-xl shadow flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-store"></i> + ಈ ವಿಭಾಗದಲ್ಲಿ ನಿಮ್ಮ ಸ್ಟೋರ್ / ವಿವರ ಸೇರಿಸಿ (Add Store Here)
-            </button>
+        </section>
+
+        <!-- 3. Active Category / Service / Business Store View Box -->
+        <section id="subCategoryBox" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-3xl p-4 space-y-3 fade-in shadow-md">
+            <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+                <div>
+                    <h3 id="selectedCatTitle" class="text-base sm:text-lg font-black text-emerald-950"></h3>
+                    <p id="selectedCatSub" class="text-[10px] font-bold text-emerald-700">ಈ ವಿಭಾಗದಲ್ಲಿ ಯಾರು ಏನು ಪೋಸ್ಟ್ ಮಾಡಿದ್ದಾರೆ ಎಂಬುದನ್ನು ಇಲ್ಲಿ ನೋಡಿ</p>
+                </div>
+                <button type="button" onclick="resetFilters()" class="bg-white border border-emerald-300 text-emerald-900 text-[11px] font-black px-3 py-1.5 rounded-xl shadow-sm">✕ Close</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white/80 rounded-2xl p-2.5 border border-emerald-200">
+                <span class="text-xs font-black text-emerald-900">ಈ ವಿಭಾಗದ ಒಟ್ಟು ಪೋಸ್ಟ್‌ಗಳು: <span id="categoryPostCount" class="bg-emerald-800 text-amber-300 px-2 py-0.5 rounded-full text-[10px]">0</span></span>
+                <button type="button" onclick="openPostModalWithCategory()" class="bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-slate-950 text-xs font-black px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 border border-amber-500/40">
+                    <i class="fa-solid fa-plus"></i> ಇಲ್ಲಿ ನಿಮ್ಮ ಪೋಸ್ಟ್ / ಸ್ಟೋರ್ ಸೇರಿಸಿ
+                </button>
+            </div>
+            <div id="categoryPostsContainer" class="space-y-3 pt-1"></div>
         </section>
 
         <!-- 4. Live Posts (Free + Premium ₹49/₹99/₹149/₹199/₹299 + In-Feed Deals) -->
@@ -332,6 +367,7 @@
                     <input type="tel" id="postPhone" required maxlength="10" placeholder="ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
                 </div>
                 <input type="text" id="postVillage" required placeholder="ಊರು / ತಾಲ್ಲೂಕು / ಜಿಲ್ಲೆ / PIN *" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
+                <input type="url" id="postMapUrl" placeholder="📍 Google Maps ಲೊಕೇಶನ್ ಲಿಂಕ್ (ಐಚ್ಛಿಕ - ಮ್ಯಾಪ್ ತೋರಿಸಲು)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
                 <textarea id="postDesc" rows="3" placeholder="ಪೂರ್ಣ ವಿವರ (Products / ಸೇವೆಗಳು / ಸಮಯ / ಆಫರ್‌ಗಳು)..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none"></textarea>
 
                 <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 space-y-2">
@@ -380,6 +416,7 @@
                 <input type="text" id="bannerTitle" required placeholder="ಅಂಗಡಿ / ಜಾಹೀರಾತು ಹೆಸರು *" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
                 <input type="tel" id="bannerPhone" required maxlength="10" placeholder="ಸಂಪರ್ಕ ಮೊಬೈಲ್ ನಂಬರ್ *" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
                 <input type="text" id="bannerSub" placeholder="ಸಣ್ಣ ವಿವರ / ಆಫರ್ (ಉದಾ: 20% ಡಿಸ್ಕೌಂಟ್)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
+                <input type="url" id="bannerMapUrl" placeholder="📍 Google Maps ಲೊಕೇಶನ್ ಲಿಂಕ್ (ಐಚ್ಛಿಕ - ಮ್ಯಾಪ್ ತೋರಿಸಲು)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold outline-none">
 
                 <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-3 space-y-2">
                     <label class="font-black text-purple-900 block">1️⃣ ಬ್ಯಾನರ್ ಪ್ಲಾನ್ & ಪಾವತಿ (Premium Only):</label>
@@ -669,36 +706,66 @@
         ];
 
         const DEFAULT_SERVICES = [
-            { name: 'ಫ್ಯಾಷನ್ ಡಿಸೈನರ್', icon: '👗', img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=250&q=70' },
-            { name: 'ಮೆಹಂದಿ (Mehandi)', icon: '🌿', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=250&q=70' },
-            { name: 'ಬ್ಯೂಟಿಷಿಯನ್ / ಪಾರ್ಲರ್', icon: '💄', img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=250&q=70' },
-            { name: 'ಎಲೆಕ್ಟ್ರೀಷಿಯನ್', icon: '⚡', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=250&q=70' },
-            { name: 'ಪ್ಲಂಬರ್ & ಬೋರ್‌ವೆಲ್', icon: '🔧', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=250&q=70' },
-            { name: 'ಮೇಸ್ತ್ರಿ / ಬಿಲ್ಡಿಂಗ್', icon: '🏗️', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=250&q=70' },
-            { name: 'ಪೇಂಟರ್', icon: '🎨', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=250&q=70' },
-            { name: 'ಕಾರ್ಪೆಂಟರ್', icon: '🪚', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=250&q=70' },
-            { name: 'ಬೈಕ್ / ಕಾರ್ ಮೆಕ್ಯಾನಿಕ್', icon: '🛠️', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=250&q=70' },
-            { name: 'ಡ್ರೈವರ್ / ಆಟೋ / ಟ್ಯಾಕ್ಸಿ', icon: '🛺', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=250&q=70' },
-            { name: 'ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಯಂತ್ರ', icon: '🚜', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=250&q=70' },
-            { name: 'ವೆಲ್ಡಿಂಗ್', icon: '🔥', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=250&q=70' },
-            { name: 'ಫೋಟೋಗ್ರಾಫರ್', icon: '📷', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=250&q=70' },
-            { name: 'ಕೇಟರಿಂಗ್', icon: '🍛', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=250&q=70' },
-            { name: 'CCTV & ಸೋಲಾರ್', icon: '📹', img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=250&q=70' },
-            { name: 'ಪಶು ವೈದ್ಯ & ಡೈರಿ ಸೇವೆ', icon: '🐄', img: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=250&q=70' }
+            { name: 'ಜಾಬ್ / ಉದ್ಯೋಗ (Jobs)', icon: '💼', img: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=300&q=75' },
+            { name: 'ಕೃಷಿ ಕೂಲಿ / ಕಾರ್ಮಿಕರು', icon: '🌾', img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=300&q=75' },
+            { name: 'ಬೈಕ್ ಸರ್ವಿಸ್ (Bike Service)', icon: '🏍️', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=300&q=75' },
+            { name: 'ಕಾರ್ ಸರ್ವಿಸ್ (Car Service)', icon: '🚗', img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=300&q=75' },
+            { name: 'ಮೆಕ್ಯಾನಿಕ್ (Mechanic)', icon: '🛠️', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&q=75' },
+            { name: 'ಪ್ಲಂಬಿಂಗ್ (Plumbing)', icon: '🔧', img: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=300&q=75' },
+            { name: 'ಎಲೆಕ್ಟ್ರೀಷಿಯನ್ (Electrician)', icon: '⚡', img: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=300&q=75' },
+            { name: 'ಟ್ರಾನ್ಸ್‌ಫಾರ್ಮರ್ ಸರ್ವಿಸ್', icon: '🔌', img: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=300&q=75' },
+            { name: 'ವಾಟರ್ ಫಿಲ್ಟರ್ / RO', icon: '💧', img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=300&q=75' },
+            { name: 'ವಾಷಿಂಗ್ ಮಷಿನ್ ರಿಪೇರಿ', icon: '🧺', img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=300&q=75' },
+            { name: 'ಫ್ರಿಡ್ಜ್ ರಿಪೇರಿ (Fridge)', icon: '❄️', img: 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=300&q=75' },
+            { name: 'TV ಸರ್ವಿಸ್ & ರಿಪೇರಿ', icon: '📺', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=300&q=75' },
+            { name: 'CCTV ಕ್ಯಾಮೆರಾ ಸರ್ವಿಸ್', icon: '📹', img: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=300&q=75' },
+            { name: 'AC ರಿಪೇರಿ & ಸರ್ವಿಸ್', icon: '🌬️', img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=300&q=75' },
+            { name: 'ಫ್ಯಾಷನ್ ಡಿಸೈನರ್', icon: '👗', img: 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=300&q=75' },
+            { name: 'ಟೈಲರಿಂಗ್ / ಬ್ಲೌಸ್', icon: '🧵', img: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=300&q=75' },
+            { name: 'ಮೆಹಂದಿ (Mehandi)', icon: '🌿', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&q=75' },
+            { name: 'ಬ್ಯೂಟಿಷಿಯನ್ / ಪಾರ್ಲರ್', icon: '💄', img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=300&q=75' },
+            { name: 'ಸಲೂನ್ / ಹೇರ್ ಕಟ್', icon: '💇', img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=300&q=75' },
+            { name: 'ಮೇಸ್ತ್ರಿ / ಬಿಲ್ಡಿಂಗ್', icon: '🏗️', img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=300&q=75' },
+            { name: 'ಪೇಂಟರ್', icon: '🎨', img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=300&q=75' },
+            { name: 'ಕಾರ್ಪೆಂಟರ್', icon: '🪚', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=300&q=75' },
+            { name: 'ಡ್ರೈವರ್ / ಆಟೋ / ಟ್ಯಾಕ್ಸಿ', icon: '🛺', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=300&q=75' },
+            { name: 'ಟ್ರ್ಯಾಕ್ಟರ್ & ಕೃಷಿ ಯಂತ್ರ', icon: '🚜', img: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=300&q=75' },
+            { name: 'ವೆಲ್ಡಿಂಗ್', icon: '🔥', img: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=300&q=75' },
+            { name: 'ಫೋಟೋಗ್ರಾಫರ್ / ವಿಡಿಯೋ', icon: '📷', img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=300&q=75' },
+            { name: 'ಕೇಟರಿಂಗ್ / ಅಡುಗೆಯವರು', icon: '🍛', img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=75' },
+            { name: 'ಟೆಂಟ್ ಹೌಸ್ / ಶಾಮಿಯಾನ', icon: '🎪', img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=300&q=75' },
+            { name: 'DJ / ಸೌಂಡ್ ಸಿಸ್ಟಮ್', icon: '🔊', img: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&q=75' },
+            { name: 'ಸೋಲಾರ್ ಸರ್ವಿಸ್', icon: '☀️', img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=300&q=75' },
+            { name: 'ಪಶು ವೈದ್ಯ & ಡೈರಿ ಸೇವೆ', icon: '🐄', img: 'https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=300&q=75' },
+            { name: 'ಪೌರೋಹಿತ್ಯ / ಪೂಜಾ ಸೇವೆ', icon: '🪔', img: 'https://images.unsplash.com/photo-1545127398-14699f92334b?w=300&q=75' },
+            { name: 'ವಾಟರ್ ಟ್ಯಾಂಕರ್ / ಸಪ್ಲೈ', icon: '🚰', img: 'https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=300&q=75' },
+            { name: 'ಲಾಂಡ್ರಿ / ಡ್ರೈ ಕ್ಲೀನಿಂಗ್', icon: '🧼', img: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=300&q=75' },
+            { name: 'ಟ್ಯೂಷನ್ / ಶಿಕ್ಷಣ / ಶಾಲೆ', icon: '📚', img: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=300&q=75' },
+            { name: 'ವಕೀಲರು / ಲೆಕ್ಕಿಗರು / CA', icon: '⚖️', img: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=300&q=75' }
         ];
 
         const DEFAULT_BUSINESS = [
-            { name: 'ಕಿರಾಣಿ ಅಂಗಡಿ', icon: '🛒', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=250&q=70' },
-            { name: 'ತರಕಾರಿ / ಹಣ್ಣು', icon: '🥬', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=250&q=70' },
+            { name: 'ಕಿರಾಣಿ / ದಿನಸಿ ಅಂಗಡಿ', icon: '🛒', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=250&q=70' },
+            { name: 'ತರಕಾರಿ / ಹಣ್ಣು ಅಂಗಡಿ', icon: '🥬', img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=250&q=70' },
             { name: 'ಮೆಡಿಕಲ್ / ಆಸ್ಪತ್ರೆ', icon: '🏥', img: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=250&q=70' },
-            { name: 'ಹೋಟೆಲ್ / ಬೇಕರಿ', icon: '☕', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=250&q=70' },
-            { name: 'ಬಟ್ಟೆ ಅಂಗಡಿ', icon: '👕', img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=250&q=70' },
-            { name: 'ಮೊಬೈಲ್ ಶಾಪ್', icon: '📱', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=250&q=70' },
+            { name: 'ಹೋಟೆಲ್ / ಬೇಕರಿ / ಟೀ', icon: '☕', img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=250&q=70' },
+            { name: 'ಬಟ್ಟೆ / ಗಾರ್ಮೆಂಟ್ಸ್', icon: '👕', img: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=250&q=70' },
+            { name: 'ಫುಟ್‌ವೇರ್ / ಚಪ್ಪಲಿ ಶಾಪ್', icon: '👟', img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=250&q=70' },
+            { name: 'ಮೊಬೈಲ್ & ಎಲೆಕ್ಟ್ರಾನಿಕ್ಸ್', icon: '📱', img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=250&q=70' },
+            { name: 'ಸೈಬರ್ / ಆನ್‌ಲೈನ್ ಸೆಂಟರ್', icon: '💻', img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=250&q=70' },
             { name: 'ಹಾರ್ಡ್‌ವೇರ್ & ಪೇಂಟ್', icon: '🔩', img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?w=250&q=70' },
-            { name: 'ರಸಗೊಬ್ಬರ / ಬೀಜ', icon: '🌱', img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=250&q=70' },
-            { name: 'ಜ್ಯುವೆಲ್ಲರಿ', icon: '💍', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=250&q=70' },
-            { name: 'ರಿಯಲ್ ಎಸ್ಟೇಟ್', icon: '🏠', img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=250&q=70' },
+            { name: 'ರಸಗೊಬ್ಬರ / ಬೀಜ / ಕೃಷಿ', icon: '🌱', img: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=250&q=70' },
+            { name: 'ಜ್ಯುವೆಲ್ಲರಿ / ಚಿನ್ನ ಬೆಳ್ಳಿ', icon: '💍', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=250&q=70' },
+            { name: 'ಫರ್ನಿಚರ್ / ಪೀಠೋಪಕರಣ', icon: '🛋️', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=250&q=70' },
+            { name: 'ಹೂವಿನ ಅಂಗಡಿ / ಹೂಮಾಲೆ', icon: '🌸', img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=250&q=70' },
             { name: 'ಪೆಟ್ರೋಲ್ ಬಂಕ್ & CNG', icon: '⛽', img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=250&q=70' },
+            { name: 'ಆಟೋಮೊಬೈಲ್ & ಶೋರೂಂ', icon: '🏍️', img: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=250&q=70' },
+            { name: 'ರಿಯಲ್ ಎಸ್ಟೇಟ್ / ಬಾಡಿಗೆ', icon: '🏠', img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=250&q=70' },
+            { name: 'ಬ್ಯಾಂಕ್ / ಫೈನಾನ್ಸ್ / CSC', icon: '🏦', img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=250&q=70' },
+            { name: 'ಸ್ಟೇಷನರಿ & ಬುಕ್ ಸ್ಟಾಲ್', icon: '📖', img: 'https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?w=250&q=70' },
+            { name: 'ಮಾಂಸ / ಮೀನು / ಚಿಕನ್', icon: '🍗', img: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=250&q=70' },
+            { name: 'ಜಿಮ್ / ಫಿಟ್ನೆಸ್ / ಯೋಗ', icon: '🏋️', img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=250&q=70' },
+            { name: 'ಸಿಮೆಂಟ್ / ಮರಳು / ಇಟ್ಟಿಗೆ', icon: '🧱', img: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=250&q=70' },
             { name: 'ಇತರೆ ವ್ಯಾಪಾರ', icon: '🏪', img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=250&q=70' }
         ];
 
@@ -861,8 +928,16 @@
             const { services, business } = getAllCats();
             const sGrid = document.getElementById('servicesGrid');
             const bGrid = document.getElementById('businessGrid');
-            if (sGrid) sGrid.innerHTML = services.map(c => `<button type="button" onclick="selectCategory('${c.name}')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-2xl p-1.5 flex flex-col items-center gap-1 text-center"><img src="${c.img || FALLBACK_CAT_IMG}" onerror="this.src='${FALLBACK_CAT_IMG}'" class="w-full h-14 rounded-xl object-cover"><span class="text-[10px] font-black text-emerald-950 leading-tight">${c.name}</span></button>`).join('');
-            if (bGrid) bGrid.innerHTML = business.map(c => `<button type="button" onclick="selectCategory('${c.name}')" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-2xl p-1.5 flex flex-col items-center gap-1 text-center"><img src="${c.img || FALLBACK_CAT_IMG}" onerror="this.src='${FALLBACK_CAT_IMG}'" class="w-full h-14 rounded-xl object-cover"><span class="text-[10px] font-black text-indigo-950 leading-tight">${c.name}</span></button>`).join('');
+            const cardHtml = (c, theme) => `
+                <button type="button" onclick="selectCategory('${c.name}')" class="${theme} rounded-2xl p-1.5 flex flex-col items-center gap-1 text-center shadow-sm hover:shadow-md transition overflow-hidden">
+                    <div class="relative w-full h-16 rounded-xl overflow-hidden bg-white border border-black/5">
+                        <img src="${c.img || FALLBACK_CAT_IMG}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_CAT_IMG}'" class="w-full h-full object-cover">
+                        <span class="absolute bottom-1 right-1 bg-white/95 rounded-full w-6 h-6 flex items-center justify-center text-xs shadow border">${c.icon || '🏪'}</span>
+                    </div>
+                    <span class="text-[10px] font-black leading-tight line-clamp-2 w-full">${c.name}</span>
+                </button>`;
+            if (sGrid) sGrid.innerHTML = services.map(c => cardHtml(c, 'bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950')).join('');
+            if (bGrid) bGrid.innerHTML = business.map(c => cardHtml(c, 'bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-950')).join('');
             const sel = document.getElementById('postCategory');
             if (sel) sel.innerHTML = [...services, ...business].map(c => `<option value="${c.name}">${c.icon} ${c.name}</option>`).join('');
         }
@@ -882,7 +957,7 @@
             document.getElementById('subCategoryBox').classList.remove('hidden');
             document.getElementById('selectedCatTitle').textContent = `📂 ${cat}`;
             renderListings();
-            document.getElementById('subCategoryBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('subCategoryBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         function resetFilters() {
             selectedCategory = ''; document.getElementById('searchInput').value = '';
@@ -898,7 +973,22 @@
                 return;
             }
             const b = sorted[bannerIndex % sorted.length];
-            box.innerHTML = `<div onclick="openBannerDetails('${b.id}')" class="w-full h-full min-h-[165px] relative cursor-pointer flex items-center p-4">${b.photo ? `<img src="${b.photo}" class="absolute inset-0 w-full h-full object-cover opacity-60">` : ''}<div class="relative z-10 space-y-1"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">★ Premium Ad</span><h3 class="text-lg font-black text-white drop-shadow">${b.title}</h3><p class="text-xs font-bold text-amber-200 drop-shadow">${b.sub || ''}</p><span class="inline-block bg-emerald-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg mt-1">📞 ${b.phone} • ವಿವರ ▸</span></div></div>`;
+            const bMapLink = b.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.title || '') + ' ' + (b.sub || ''))}`;
+            box.innerHTML = `
+                <div onclick="openBannerDetails('${b.id}')" class="w-full min-h-[175px] sm:min-h-[200px] relative cursor-pointer flex items-end overflow-hidden bg-emerald-950">
+                    ${b.photo ? `<img src="${b.photo}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+                    <div class="relative z-10 w-full p-3.5 space-y-1">
+                        <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow">★ Premium Banner</span>
+                        <h3 class="text-base sm:text-lg font-black text-white drop-shadow leading-tight">${b.title}</h3>
+                        ${b.sub ? `<p class="text-[11px] font-bold text-amber-200 drop-shadow line-clamp-1">${b.sub}</p>` : ''}
+                        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                            <span class="bg-emerald-700/95 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📞 ${b.phone}</span>
+                            <a href="${bMapLink}" target="_blank" onclick="event.stopPropagation()" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📍 Map</a>
+                            <span class="bg-white/20 backdrop-blur-sm text-amber-200 text-[10px] font-black px-2.5 py-1 rounded-lg border border-white/20">ವಿವರ ▸</span>
+                        </div>
+                    </div>
+                </div>`;
         }
         setInterval(() => { bannerIndex++; renderBanners(); }, 3000);
 
@@ -910,6 +1000,7 @@
             document.getElementById('bannerTitle').value = b.title || '';
             document.getElementById('bannerPhone').value = b.phone || '';
             document.getElementById('bannerSub').value = b.sub || '';
+            document.getElementById('bannerMapUrl').value = b.mapUrl || '';
             document.getElementById('bannerPlan').value = b.plan || 49;
             document.getElementById('bannerTxnId').value = b.txnId || '';
             document.getElementById('bannerVideoUrl').value = b.videoUrl || '';
@@ -940,6 +1031,7 @@
                     title: document.getElementById('bannerTitle').value.trim(),
                     phone: document.getElementById('bannerPhone').value.trim(),
                     sub: document.getElementById('bannerSub').value.trim(),
+                    mapUrl: document.getElementById('bannerMapUrl')?.value.trim() || '',
                     videoUrl: document.getElementById('bannerVideoUrl').value.trim(),
                     plan, txnId: txnId,
                     paymentStatus: 'Verified / Submitted',
@@ -951,13 +1043,14 @@
                 localStorage.setItem(STORAGE_BANNERS, JSON.stringify(window.allBanners));
                 if (db) { try { db.collection('banners').doc(banner.id).set(banner); } catch (_) {} }
                 renderBanners(); renderMyBanners(); closeModal('bannerModal'); e.target.reset();
-                showToast(editId ? '✅ ಬ್ಯಾನರ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ಪಾವತಿ ದೃಢಪಟ್ಟಿದೆ — ಬ್ಯಾನರ್ ಲೈವ್ ಆಗಿದೆ!');
+                showToast(editId ? '✅ ಬ್ಯಾನರ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ಪಾವತಿ ದೃಢಪಟ್ಟಿದೆ — ಬ್ಯಾನರ್ ತಕ್ಷಣ ಲೈವ್ ಆಗಿದೆ!');
             } finally { btn.disabled = false; btn.textContent = '🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
         }
         function openBannerDetails(id) {
             const b = window.allBanners.find(x => x.id === id); if (!b) return;
+            const bMapLink = b.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.title || '') + ' ' + (b.sub || ''))}`;
             document.getElementById('detailModalTitle').textContent = `📢 ${b.title}`;
-            document.getElementById('detailModalBody').innerHTML = `${b.photo ? `<img src="${b.photo}" class="w-full h-56 object-cover rounded-2xl border">` : ''}<p class="font-bold text-sm">${b.sub || ''}</p>${b.videoUrl ? `<a href="${b.videoUrl}" target="_blank" class="block bg-red-600 text-white font-black py-2 rounded-xl text-center">🎥 ವಿಡಿಯೋ ನೋಡಿ</a>` : ''}<div class="flex gap-2"><a href="tel:+91${b.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2 rounded-xl text-center">📞 Call</a><a href="https://wa.me/91${b.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-2 rounded-xl text-center">💬 WhatsApp</a></div>`;
+            document.getElementById('detailModalBody').innerHTML = `${b.photo ? `<img src="${b.photo}" class="w-full h-56 object-cover rounded-2xl border">` : ''}<p class="font-bold text-sm">${b.sub || ''}</p><a href="${bMapLink}" target="_blank" class="block bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl text-center shadow">📍 Google Maps ನಲ್ಲಿ ದಾರಿ ನೋಡಿ</a>${b.videoUrl ? `<a href="${b.videoUrl}" target="_blank" class="block bg-red-600 text-white font-black py-2 rounded-xl text-center">🎥 ವಿಡಿಯೋ ನೋಡಿ</a>` : ''}<div class="flex gap-2"><a href="tel:+91${b.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2 rounded-xl text-center">📞 Call</a><a href="https://wa.me/91${b.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-2 rounded-xl text-center">💬 WhatsApp</a></div>`;
             openModal('detailViewModal');
         }
 
@@ -980,6 +1073,7 @@
             document.getElementById('postOwner').value = post.owner || '';
             document.getElementById('postPhone').value = post.phone || '';
             document.getElementById('postVillage').value = post.village || '';
+            if (document.getElementById('postMapUrl')) document.getElementById('postMapUrl').value = post.mapUrl || '';
             document.getElementById('postDesc').value = post.desc || '';
             document.getElementById('postPlan').value = post.plan || 0;
             document.getElementById('postVideoUrl').value = post.videoUrl || '';
@@ -1014,6 +1108,7 @@
                     owner: document.getElementById('postOwner').value.trim(),
                     phone: document.getElementById('postPhone').value.trim(),
                     village: document.getElementById('postVillage').value.trim(),
+                    mapUrl: document.getElementById('postMapUrl')?.value.trim() || '',
                     desc: document.getElementById('postDesc').value.trim(),
                     videoUrl: document.getElementById('postVideoUrl').value.trim(),
                     plan, txnId: plan > 0 ? txnId : '',
@@ -1030,23 +1125,101 @@
                 showToast(editId ? '✅ ಪೋಸ್ಟ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ನಿಮ್ಮ ದೊಡ್ಡ ಪೋಸ್ಟ್ ಲೈವ್ ಆಗಿದೆ!');
             } finally { btn.disabled = false; btn.textContent = '🚀 ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
         }
+        function openPostDetails(id) {
+            const p = window.allPosts.find(x => x.id === id); if (!p) return;
+            const gallery = (p.photos && p.photos.length) ? p.photos : (p.photo ? [p.photo] : []);
+            const mapLink = p.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.title || '') + ' ' + (p.village || ''))}`;
+            document.getElementById('detailModalTitle').textContent = `🏪 ${p.title}`;
+            document.getElementById('detailModalBody').innerHTML = `
+                <div class="space-y-2">
+                    ${gallery.map(img => `<img src="${img}" class="w-full h-56 object-cover rounded-2xl border shadow-sm">`).join('')}
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-1">
+                    <span class="bg-emerald-700 text-amber-200 text-[10px] font-black px-2 py-0.5 rounded-full">${p.category}</span>
+                    <h4 class="text-base font-black text-emerald-950">${p.title}</h4>
+                    <p class="font-bold text-slate-700">👤 ${p.owner || ''} • 📞 ${p.phone} • 📍 ${p.village}</p>
+                    ${p.price ? `<p class="font-black text-emerald-800 text-sm">ಬೆಲೆ: ₹${p.price}</p>` : ''}
+                </div>
+                ${p.desc ? `<p class="font-bold text-slate-700 leading-relaxed">${p.desc}</p>` : ''}
+                <a href="${mapLink}" target="_blank" class="block bg-blue-600 hover:bg-blue-700 text-white font-black py-2.5 rounded-xl text-center shadow">📍 Google Maps ನಲ್ಲಿ ಲೊಕೇಶನ್ ನೋಡಿ</a>
+                ${p.videoUrl ? `<a href="${p.videoUrl}" target="_blank" class="block bg-red-600 hover:bg-red-700 text-white font-black py-2.5 rounded-xl text-center shadow">🎥 ಅಂಗಡಿ / ಸೇವೆಯ ವಿಡಿಯೋ ನೋಡಿ</a>` : ''}
+                <div class="flex gap-2">
+                    <a href="tel:+91${p.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2.5 rounded-xl text-center shadow">📞 Call</a>
+                    <a href="https://wa.me/91${p.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-2.5 rounded-xl text-center shadow">💬 WhatsApp</a>
+                </div>`;
+            openModal('detailViewModal');
+        }
+        function buildPostCardHtml(p) {
+            const photoCount = (p.photos && p.photos.length) ? p.photos.length : (p.photo ? 1 : 0);
+            const mapLink = p.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.title || '') + ' ' + (p.village || ''))}`;
+            return `
+                <article class="rounded-2xl shadow-md border ${p.plan > 0 ? 'border-amber-400 border-2' : 'border-slate-200'} overflow-hidden fade-in bg-white">
+                    <div onclick="openPostDetails('${p.id}')" class="relative w-full cursor-pointer ${p.photo ? 'min-h-[185px] sm:min-h-[210px]' : 'bg-gradient-to-br from-emerald-900 to-teal-900 p-3.5'} flex items-end overflow-hidden">
+                        ${p.photo ? `<img src="${p.photo}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+                        ${p.photo ? `<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10"></div>` : ''}
+                        ${photoCount > 1 ? `<span class="absolute top-2.5 right-2.5 z-10 bg-black/70 text-amber-300 text-[9px] font-black px-2 py-0.5 rounded-full backdrop-blur-sm">📸 ${photoCount}</span>` : ''}
+                        <div class="relative z-10 w-full p-3 space-y-1 text-white">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="space-y-0.5">
+                                    <div class="flex flex-wrap items-center gap-1">
+                                        ${p.plan > 0 ? `<span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow">★ Premium</span>` : ''}
+                                        <span class="bg-emerald-700/95 text-amber-200 text-[9px] font-black px-2 py-0.5 rounded-full shadow">${p.category || 'ಸೇವೆ / ವ್ಯಾಪಾರ'}</span>
+                                    </div>
+                                    <h3 class="text-base sm:text-lg font-black text-white drop-shadow leading-tight">${p.title}</h3>
+                                </div>
+                                ${p.price ? `<span class="bg-amber-400 text-slate-950 font-black text-xs px-2.5 py-0.5 rounded-lg shadow h-fit shrink-0">₹${p.price}</span>` : ''}
+                            </div>
+                            <p class="text-[11px] font-bold text-emerald-100 drop-shadow flex flex-wrap items-center gap-x-2">
+                                <span>👤 ${p.owner || ''}</span>
+                                <span>• 📞 ${p.phone}</span>
+                                <span>• 📍 ${p.village}</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-2.5 space-y-2 bg-white">
+                        ${p.desc ? `<p class="text-[11px] font-bold text-slate-700 leading-snug line-clamp-2">${p.desc}</p>` : ''}
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <a href="${mapLink}" target="_blank" class="bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-black px-2.5 py-1 rounded-lg">📍 Map (ದಾರಿ)</a>
+                            ${p.videoUrl ? `<a href="${p.videoUrl}" target="_blank" class="bg-red-50 text-red-700 border border-red-200 text-[10px] font-black px-2.5 py-1 rounded-lg">🎥 ವಿಡಿಯೋ</a>` : ''}
+                            <button type="button" onclick="openPostDetails('${p.id}')" class="bg-slate-100 text-slate-800 border text-[10px] font-black px-2.5 py-1 rounded-lg">🔍 ವಿವರ</button>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <a href="tel:+91${p.phone}" class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-amber-300 font-black py-1.5 rounded-xl text-[11px] text-center shadow">📞 Call</a>
+                            <a href="https://wa.me/91${p.phone}" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-black py-1.5 rounded-xl text-[11px] text-center shadow">💬 WhatsApp</a>
+                        </div>
+                    </div>
+                </article>`;
+        }
         function renderListings() {
             const box = document.getElementById('listingsContainer');
+            const catBox = document.getElementById('categoryPostsContainer');
+            const catCount = document.getElementById('categoryPostCount');
             const badge = document.getElementById('postCountBadge');
             if (!box) return;
             const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
-            const filtered = window.allPosts
+            const catFiltered = window.allPosts
                 .filter(p => !selectedCategory || p.category === selectedCategory)
                 .filter(p => !q || JSON.stringify(p).toLowerCase().includes(q))
                 .sort((a, b) => (b.plan - a.plan) || (b.createdAt - a.createdAt));
-            if (badge) badge.textContent = filtered.length;
-            if (filtered.length === 0) {
+
+            if (catCount) catCount.textContent = catFiltered.length;
+            if (catBox && selectedCategory) {
+                catBox.innerHTML = catFiltered.length
+                    ? catFiltered.map(p => buildPostCardHtml(p)).join('')
+                    : `<div class="bg-white rounded-2xl p-5 text-center space-y-2 border border-emerald-200">
+                        <p class="text-xs font-bold text-slate-600">ಈ ವಿಭಾಗದಲ್ಲಿ ಇನ್ನೂ ಯಾರೂ ಪೋಸ್ಟ್ ಹಾಕಿಲ್ಲ.</p>
+                        <button type="button" onclick="openPostModalWithCategory()" class="bg-emerald-800 text-amber-300 text-xs font-black px-4 py-2 rounded-xl shadow">+ ಮೊದಲ ಪೋಸ್ಟ್ ನೀವೇ ಸೇರಿಸಿ</button>
+                       </div>`;
+            }
+
+            if (badge) badge.textContent = catFiltered.length;
+            if (catFiltered.length === 0) {
                 box.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-500 border">ಈ ವಿಭಾಗದಲ್ಲಿ ಪೋಸ್ಟ್‌ಗಳು ಇಲ್ಲ. ಮೊದಲ ಸ್ಟೋರ್ ನೀವೇ ಸೇರಿಸಿ!</div>
                 <a href="${IN_FEED_DEALS[0].url}" target="_blank" class="block rounded-2xl bg-gradient-to-r ${IN_FEED_DEALS[0].color} text-white p-4 shadow-md"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">💰 ${IN_FEED_DEALS[0].badge}</span><p class="text-sm font-black mt-1">${IN_FEED_DEALS[0].title}</p></a>`;
                 return;
             }
-            box.innerHTML = filtered.map((p, idx) => {
-                const postHtml = `<article class="bg-white rounded-3xl shadow-md border ${p.plan > 0 ? 'border-amber-400 border-2' : 'border-slate-200'} overflow-hidden fade-in">${p.photo ? `<img src="${p.photo}" class="w-full h-64 sm:h-72 object-cover">` : ''}<div class="p-4 space-y-2"><div class="flex justify-between gap-2"><div>${p.plan > 0 ? `<span class="bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">★ Premium</span>` : ''}<h3 class="text-base font-black mt-1">${p.title}</h3><p class="text-xs font-bold text-emerald-700">${p.category} • 📍 ${p.village}</p></div>${p.price ? `<span class="bg-emerald-50 text-emerald-900 font-black text-sm px-3 py-1 rounded-xl border h-fit">₹${p.price}</span>` : ''}</div>${p.desc ? `<p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>` : ''}${p.videoUrl ? `<a href="${p.videoUrl}" target="_blank" class="inline-block text-xs font-black text-red-600 underline">🎥 ವಿಡಿಯೋ ನೋಡಿ</a>` : ''}<div class="flex gap-2 pt-2.5 border-t"><a href="tel:+91${p.phone}" class="flex-1 bg-emerald-800 text-amber-300 font-black py-2 rounded-xl text-xs text-center">📞 Call</a><a href="https://wa.me/91${p.phone}" target="_blank" class="flex-1 bg-green-600 text-white font-black py-2 rounded-xl text-xs text-center">💬 WhatsApp</a></div></div></article>`;
+            box.innerHTML = catFiltered.map((p, idx) => {
+                const postHtml = buildPostCardHtml(p);
                 if ((idx + 1) % 2 === 0) {
                     const d = IN_FEED_DEALS[Math.floor(idx / 2) % IN_FEED_DEALS.length];
                     return postHtml + `<a href="${d.url}" target="_blank" class="block rounded-2xl bg-gradient-to-r ${d.color} text-white p-4 shadow-md"><span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full">💰 ${d.badge}</span><p class="text-sm font-black mt-1">${d.title}</p></a>`;
