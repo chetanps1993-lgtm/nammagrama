@@ -972,38 +972,69 @@
                 box.innerHTML = `<div class="p-5 text-center space-y-2"><p class="text-sm font-black text-amber-300">📢 ನಿಮ್ಮ ಅಂಗಡಿಯ Premium ಬ್ಯಾನರ್ ಇಲ್ಲಿ ಹಾಕಿ!</p><p class="text-[11px] text-emerald-100">₹49 (1M) • ₹99 (3M) • ₹149 (6M) • ₹199 (1Y) • ₹299 (VIP)</p><button type="button" onclick="openBannerModal()" class="bg-amber-400 text-slate-950 font-black px-4 py-1.5 rounded-xl text-xs shadow">+ Add Premium Banner</button></div>`;
                 return;
             }
-            const b = sorted[bannerIndex % sorted.length];
-            const bMapLink = b.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.title || '') + ' ' + (b.sub || ''))}`;
-            box.innerHTML = `
-                <div onclick="openBannerDetails('${b.id}')" class="w-full min-h-[175px] sm:min-h-[200px] relative cursor-pointer flex items-end overflow-hidden bg-emerald-950">
-                    ${b.photo ? `<img src="${b.photo}" class="absolute inset-0 w-full h-full object-cover">` : ''}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
-                    <div class="relative z-10 w-full p-3.5 space-y-1">
-                        <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow">★ Premium Banner</span>
-                        <h3 class="text-base sm:text-lg font-black text-white drop-shadow leading-tight">${b.title}</h3>
-                        ${b.sub ? `<p class="text-[11px] font-bold text-amber-200 drop-shadow line-clamp-1">${b.sub}</p>` : ''}
-                        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span class="bg-emerald-700/95 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📞 ${b.phone}</span>
-                            <a href="${bMapLink}" target="_blank" onclick="event.stopPropagation()" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📍 Map</a>
-                            <span class="bg-white/20 backdrop-blur-sm text-amber-200 text-[10px] font-black px-2.5 py-1 rounded-lg border border-white/20">ವಿವರ ▸</span>
+            const currentIdx = ((bannerIndex % sorted.length) + sorted.length) % sorted.length;
+            const slidesHtml = sorted.map((b) => {
+                const bMapLink = b.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.title || '') + ' ' + (b.sub || ''))}`;
+                return `
+                    <div onclick="openBannerDetails('${b.id}')" class="w-full shrink-0 min-h-[175px] sm:min-h-[205px] relative cursor-pointer flex items-end overflow-hidden bg-emerald-950">
+                        ${b.photo ? `<img src="${b.photo}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent"></div>
+                        <div class="relative z-10 w-full p-3.5 pb-6 space-y-1">
+                            <span class="bg-amber-400 text-slate-950 text-[9px] font-black px-2 py-0.5 rounded-full shadow">★ Premium Banner</span>
+                            <h3 class="text-base sm:text-lg font-black text-white drop-shadow leading-tight">${b.title}</h3>
+                            ${b.sub ? `<p class="text-[11px] font-bold text-amber-200 drop-shadow line-clamp-1">${b.sub}</p>` : ''}
+                            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                <span class="bg-emerald-700/95 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📞 ${b.phone}</span>
+                                <a href="${bMapLink}" target="_blank" onclick="event.stopPropagation()" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow">📍 Map</a>
+                                <span class="bg-white/20 backdrop-blur-sm text-amber-200 text-[10px] font-black px-2.5 py-1 rounded-lg border border-white/20">ವಿವರ ▸</span>
+                            </div>
                         </div>
+                    </div>`;
+            }).join('');
+
+            const dotsHtml = sorted.length > 1
+                ? `<div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">${sorted.map((_, i) => `<button type="button" onclick="event.stopPropagation(); bannerIndex=${i}; renderBanners();" class="h-1.5 rounded-full transition-all ${i === currentIdx ? 'w-5 bg-amber-400' : 'w-1.5 bg-white/60'}"></button>`).join('')}</div>`
+                : '';
+            const arrowsHtml = sorted.length > 1
+                ? `<button type="button" onclick="event.stopPropagation(); bannerIndex--; renderBanners();" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-white text-xs font-black flex items-center justify-center">❮</button>
+                   <button type="button" onclick="event.stopPropagation(); bannerIndex++; renderBanners();" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/45 hover:bg-black/70 text-white text-xs font-black flex items-center justify-center">❯</button>`
+                : '';
+
+            box.innerHTML = `
+                <div class="w-full overflow-hidden relative">
+                    <div class="flex transition-transform duration-700 ease-in-out" style="transform: translateX(-${currentIdx * 100}%);">
+                        ${slidesHtml}
                     </div>
+                    ${arrowsHtml}
+                    ${dotsHtml}
                 </div>`;
         }
-        setInterval(() => { bannerIndex++; renderBanners(); }, 3000);
+        setInterval(() => {
+            if (window.allBanners && window.allBanners.length > 1) {
+                bannerIndex++;
+                renderBanners();
+            }
+        }, 3000);
 
-        function openBannerModal() { document.getElementById('editingBannerId').value = ''; openModal('bannerModal'); }
+        function openBannerModal() {
+            document.getElementById('editingBannerId').value = '';
+            document.getElementById('bannerModalHeading').textContent = '📢 Premium ಬ್ಯಾನರ್ ಜಾಹೀರಾತು';
+            document.getElementById('bannerTxnId').value = '';
+            openModal('bannerModal');
+        }
         function editBanner(id) {
             const b = window.allBanners.find(x => x.id === id); if (!b) return;
             closeModal('profileModal');
             document.getElementById('editingBannerId').value = b.id;
+            document.getElementById('bannerModalHeading').textContent = '✏️ ಬ್ಯಾನರ್ ಎಡಿಟ್ ಮಾಡಿ';
             document.getElementById('bannerTitle').value = b.title || '';
             document.getElementById('bannerPhone').value = b.phone || '';
             document.getElementById('bannerSub').value = b.sub || '';
-            document.getElementById('bannerMapUrl').value = b.mapUrl || '';
+            if (document.getElementById('bannerMapUrl')) document.getElementById('bannerMapUrl').value = b.mapUrl || '';
             document.getElementById('bannerPlan').value = b.plan || 49;
             document.getElementById('bannerTxnId').value = b.txnId || '';
             document.getElementById('bannerVideoUrl').value = b.videoUrl || '';
+            togglePaymentBox('bannerPaymentBox', b.plan || 49);
             openModal('bannerModal');
         }
         function deleteBanner(id) {
@@ -1039,10 +1070,11 @@
                     createdAt: existing ? existing.createdAt : Date.now()
                 };
                 if (editId) { const i = window.allBanners.findIndex(x => x.id === editId); if (i !== -1) window.allBanners[i] = banner; }
-                else { window.allBanners.unshift(banner); }
+                else { window.allBanners.unshift(banner); bannerIndex = 0; }
                 localStorage.setItem(STORAGE_BANNERS, JSON.stringify(window.allBanners));
                 if (db) { try { db.collection('banners').doc(banner.id).set(banner); } catch (_) {} }
                 renderBanners(); renderMyBanners(); closeModal('bannerModal'); e.target.reset();
+                document.getElementById('bannerSliderContainer')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 showToast(editId ? '✅ ಬ್ಯಾನರ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ಪಾವತಿ ದೃಢಪಟ್ಟಿದೆ — ಬ್ಯಾನರ್ ತಕ್ಷಣ ಲೈವ್ ಆಗಿದೆ!');
             } finally { btn.disabled = false; btn.textContent = '🚀 ಬ್ಯಾನರ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
         }
@@ -1121,8 +1153,15 @@
                 else { window.allPosts.unshift(post); }
                 localStorage.setItem(STORAGE_POSTS, JSON.stringify(window.allPosts));
                 if (db) { try { db.collection('listings').doc(post.id).set(post); } catch (_) {} }
+                // Make sure new post is immediately visible in Live Posts
+                selectedCategory = '';
+                const sInp = document.getElementById('searchInput');
+                if (sInp) sInp.value = '';
+                document.getElementById('subCategoryBox')?.classList.add('hidden');
                 renderListings(); renderMyPosts(); closeModal('postModal'); e.target.reset();
-                showToast(editId ? '✅ ಪೋಸ್ಟ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ನಿಮ್ಮ ದೊಡ್ಡ ಪೋಸ್ಟ್ ಲೈವ್ ಆಗಿದೆ!');
+                document.getElementById('postPaymentBox')?.classList.add('hidden');
+                document.getElementById('listingsContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast(editId ? '✅ ಪೋಸ್ಟ್ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆ!' : '🚀 ನಿಮ್ಮ ಪೋಸ್ಟ್ ಈಗ ತಕ್ಷಣ ಲೈವ್ ಆಗಿ ಕಾಣುತ್ತಿದೆ!');
             } finally { btn.disabled = false; btn.textContent = '🚀 ಪೋಸ್ಟ್ ಪ್ರಕಟಿಸಿ (Publish Live)'; }
         }
         function openPostDetails(id) {
