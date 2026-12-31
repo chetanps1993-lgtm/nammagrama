@@ -1345,6 +1345,27 @@
         }
 
         renderAffiliates(); renderCategoryGrids(); renderBanners(); renderListings(); loadProfileUI();
+
+        // REAL-TIME CLOUD SYNC (ಬೇರೆಯವರು ಹಾಕಿದ ಪೋಸ್ಟ್ & ಬ್ಯಾನರ್‌ಗಳು ತಕ್ಷಣ ಎಲ್ಲರಿಗೂ ಕಾಣಲು)
+        if (db) {
+            try {
+                db.collection('listings').onSnapshot((snap) => {
+                    const cloudPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    window.allPosts = cloudPosts;
+                    localStorage.setItem(STORAGE_POSTS, JSON.stringify(cloudPosts));
+                    renderListings();
+                    if (typeof renderMyPosts === 'function') renderMyPosts();
+                }, (err) => console.warn('Posts sync:', err));
+
+                db.collection('banners').onSnapshot((snap) => {
+                    const cloudBanners = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    window.allBanners = cloudBanners;
+                    localStorage.setItem(STORAGE_BANNERS, JSON.stringify(cloudBanners));
+                    renderBanners();
+                    if (typeof renderMyBanners === 'function') renderMyBanners();
+                }, (err) => console.warn('Banners sync:', err));
+            } catch (e) { console.warn('Cloud sync error:', e); }
+        }
     </script>
 </body>
 </html>
